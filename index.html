@@ -109,20 +109,43 @@ select,input[type=text],input[type=tel],input[type=number]{font:16px 'DM Sans',s
 .seal{position:absolute;right:12px;bottom:12px;background:#0E0E0E;color:#F0EDE6;border:1px solid #C9A84C;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px}
 .seal b{font:800 28px/1 'Playfair Display',serif;color:#E8C97A}
 .seal small{font-size:12px;line-height:1.25;color:#CFC8BA}
-.lb{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.lb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0E0E0E;color:#E8C97A;font-size:13.5px;font-weight:500;padding:9px 16px}
+.strip svg{width:18px;height:18px;flex:none}
+.strip b{margin-left:auto;font-weight:700;white-space:nowrap}
+.strip.hot{background:#B03A2A;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;background:var(--surf2);border-radius:6px;padding:3px 9px}
+.pricerow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-block:1px dashed var(--line);padding-block:12px}
+.price2{font:800 clamp(24px,2.4vw,28px)/1.1 'Playfair Display',serif;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.off{background:#15734A;color:#fff;font-weight:700;font-size:16px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.lot h3{font-size:18px;line-height:1.25}
+.addr{font-size:13.5px;color:var(--mut);margin-top:4px}
+.pracas{display:grid;gap:4px;font-size:13.5px}
+.pracas div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut)}
+.pracas b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);font-weight:500}
+.pracas .cur b{font-weight:700}
+.elp{background:var(--surf);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.elp-h{font-size:13px;font-weight:700;color:var(--gold)}
+.elp .money{border:0;padding:0}
+.vd{font-size:14px;font-weight:700}
+.mx{font-size:13.5px;color:var(--mut)}
+.mx b{color:var(--ink);white-space:nowrap}
 .code{font-size:13px;color:var(--mut)}
 .spec{display:flex;flex-wrap:wrap;gap:6px}
 .spec span{font-size:13px;background:var(--surf);border-radius:6px;padding:3px 8px}
 .money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-block:1px solid var(--line);padding-block:12px}
 .money dt{font-size:13px;color:var(--mut)}
 .money dd{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
-.money div:last-child dd{color:var(--gold)}
 .profit{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .profit span{font-size:14px;color:var(--mut)}
 .profit b{font-size:20px;color:var(--up);font-variant-numeric:tabular-nums;white-space:nowrap}
 .disc{font-size:13px;color:var(--mut)}
 .disc b{color:var(--ink)}
 .lf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;font-size:13px}
+.lf .btn-line{padding:0 16px}
 .risk{padding:3px 9px;border-radius:999px;font-weight:700;font-size:12px;border:1px solid}
 .r-Baixo{color:var(--up)}.r-Médio{color:var(--warn)}.r-Alto{color:var(--down)}
 .when{color:var(--mut)}
@@ -308,7 +331,7 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
       <div>
         <h2>Oportunidades de investimento</h2>
         <p class="lead-p">Imóveis comprados abaixo do valor de mercado, com reforma orçada e preço de revenda estimado por comparáveis do bairro.</p>
-        <p class="sample">Dados ilustrativos para o protótipo.</p>
+        <p class="sample">Lotes ELP são ilustrativos. Os imóveis Caixa nº 3156115 e 3156116 são leilões reais, com dados do anúncio público e análise estimada pela ELPIDA.</p>
       </div>
       <div class="filters" role="group" aria-label="Filtrar oportunidades">
         <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
@@ -471,13 +494,14 @@ const $=s=>document.querySelector(s);
 const TIPO={leilao:'Leilão',banco:'Retomada bancária',direta:'Venda direta'};
 const t0=Date.now();
 const D=[
- {id:'ELP-031',tipo:'leilao',sub:'Leilão extrajudicial, 2ª praça',titulo:'Casa térrea com edícula',bairro:'Vila Cláudia',area:142,dorm:3,vagas:2,kind:'casa',seed:7,C:200000,R:30000,V:310000,m:6,mensal:450,deb:0,aval:286000,ocup:'Desocupado',risco:'Baixo',dias:3.6,obra:'telhado, piso, cozinha e pintura geral',doc:'Matrícula sem ônus além da alienação fiduciária'},
- {id:'ELP-029',tipo:'direta',sub:'Venda direta, herdeiros com urgência',titulo:'Casa 3 dorm. para modernizar',bairro:'Jardim Glória',area:118,dorm:3,vagas:2,kind:'casa',seed:21,C:200000,R:25000,V:280000,m:6,mensal:600,deb:0,ocup:'Desocupado',risco:'Baixo',obra:'banheiros, elétrica e fachada',doc:'Inventário concluído, escritura pronta para lavrar'},
- {id:'ELP-027',tipo:'leilao',sub:'Leilão judicial',titulo:'Casa com quintal amplo',bairro:'Parque Egisto Ragazzo',area:165,dorm:3,vagas:3,kind:'casa',seed:33,C:145000,R:40000,V:255000,m:8,mensal:350,deb:6000,aval:232000,ocup:'Ocupado pelo antigo dono',risco:'Alto',dias:9.2,obra:'reforma completa e muro',doc:'Penhora a ser baixada pelo juízo após arremate'},
- {id:'ELP-025',tipo:'direta',sub:'Venda direta, abaixo da avaliação',titulo:'Sobrado comercial e residencial',bairro:'Centro',area:240,dorm:4,vagas:2,kind:'sobrado',seed:4,C:320000,R:55000,V:470000,m:7,mensal:700,deb:0,ocup:'Desocupado',risco:'Médio',obra:'adequação do térreo para loja e pintura',doc:'Regular, com área construída a averbar'},
- {id:'ELP-024',tipo:'banco',sub:'Imóvel retomado, venda direta do banco',titulo:'Apartamento 2 dorm. com sacada',bairro:'Jardim Morro Azul',area:62,dorm:2,vagas:1,kind:'apto',seed:12,C:168000,R:18000,V:235000,m:5,mensal:650,deb:0,ocup:'Desocupado',risco:'Baixo',obra:'piso, pintura e armários',doc:'Banco quita débitos anteriores à venda'},
- {id:'ELP-022',tipo:'leilao',sub:'Leilão extrajudicial, 1ª praça',titulo:'Casa térrea de esquina',bairro:'Vila Queiroz',area:126,dorm:2,vagas:2,kind:'casa',seed:45,C:128000,R:22000,V:198000,m:6,mensal:300,deb:2500,aval:181000,ocup:'Ocupado por inquilino',risco:'Médio',dias:5.4,obra:'cobertura, hidráulica e pintura',doc:'IPTU em atraso por conta do arrematante'}
+ {id:'ELP-031',tipo:'leilao',sub:'Leilão extrajudicial, 2ª praça',titulo:'Casa térrea com edícula',bairro:'Vila Cláudia',end:'Rua ilustrativa, 100',area:142,dorm:3,vagas:2,kind:'casa',seed:7,tags:['Banco','Leilão extrajudicial','Financiável'],C:200000,R:30000,V:310000,m:6,mensal:450,deb:0,aval:286000,dias:3.6,ocup:'Desocupado',risco:'Baixo',obra:'telhado, piso, cozinha e pintura geral',doc:'Matrícula sem ônus além da alienação fiduciária'},
+ {id:'3156115',ref:1,tipo:'leilao',sub:'Leilão SFI da Caixa (Lei 9.514), análise no valor da 2ª praça',titulo:'Apartamento em leilão',bairro:'Fazenda Duas Barras',end:'Av. Pedro Perissotto, 2125, apto 401, bloco 10',kind:'apto',seed:12,tags:['Caixa','FGTS','Leilão SFI'],p1:['2027-01-26T10:00:00-03:00',249682.59],p2:['2027-02-01T10:00:00-03:00',190698.56],C:190698.56,R:12000,V:249682.59,m:8,mensal:550,deb:0,aval:249682.59,ocup:'A confirmar no edital',risco:'Médio',obra:'pintura, piso e revisão elétrica (estimativa sem vistoria)',doc:'Propriedade consolidada em nome da Caixa',nota:'Venda estimada igual à avaliação da Caixa. Confirmar com comparáveis do condomínio.'},
+ {id:'3156116',ref:1,tipo:'leilao',sub:'Leilão SFI da Caixa (Lei 9.514), análise no valor da 2ª praça',titulo:'Casa em leilão',bairro:'Vila Cláudia',end:'Rua Alagoas, 730, lotes 10 e 11, quadra 33',kind:'sobrado',seed:41,tags:['Caixa','Leilão SFI'],p1:['2027-01-26T10:00:00-03:00',1660000],p2:['2027-02-01T10:00:00-03:00',1315707.10],C:1315707.10,R:60000,V:1660000,m:8,mensal:1500,deb:0,aval:1660000,ocup:'A confirmar no edital',risco:'Médio',obra:'revisão geral e pintura (estimativa sem vistoria)',doc:'Propriedade consolidada em nome da Caixa',nota:'Venda estimada igual à avaliação da Caixa. Confirmar com comparáveis do bairro.'},
+ {id:'ELP-029',tipo:'direta',sub:'Venda direta, herdeiros com urgência',titulo:'Casa 3 dorm. para modernizar',bairro:'Jardim Glória',end:'Rua ilustrativa, 250',area:118,dorm:3,vagas:2,kind:'casa',seed:21,tags:['Venda direta','Aceita financiamento'],C:200000,R:25000,V:280000,m:6,mensal:600,deb:0,ocup:'Desocupado',risco:'Baixo',obra:'banheiros, elétrica e fachada',doc:'Inventário concluído, escritura pronta para lavrar'},
+ {id:'ELP-025',tipo:'direta',sub:'Venda direta, abaixo da avaliação',titulo:'Sobrado comercial e residencial',bairro:'Centro',end:'Rua ilustrativa, 480',area:240,dorm:4,vagas:2,kind:'sobrado',seed:4,tags:['Venda direta','Uso misto'],C:320000,R:55000,V:470000,m:7,mensal:700,deb:0,ocup:'Desocupado',risco:'Médio',obra:'adequação do térreo para loja e pintura',doc:'Regular, com área construída a averbar'},
+ {id:'ELP-024',tipo:'banco',sub:'Imóvel retomado, venda direta do banco',titulo:'Apartamento 2 dorm. com sacada',bairro:'Jardim Morro Azul',end:'Rua ilustrativa, 75',area:62,dorm:2,vagas:1,kind:'apto',seed:12,tags:['Venda direta','FGTS','Financiável'],C:168000,R:18000,V:235000,m:5,mensal:650,deb:0,aval:221000,ocup:'Desocupado',risco:'Baixo',obra:'piso, pintura e armários',doc:'Banco quita débitos anteriores à venda'}
 ];
+D.forEach(d=>{if(d.tipo==='leilao'&&!d.p2){const dt=new Date(t0+d.dias*864e5);dt.setUTCHours(13,0,0,0);d.p2=[dt.toISOString(),d.C];d.p1=[new Date(+dt-6*864e5).toISOString(),d.aval]}});
 const HOMES=[
  {t:'Casa 3 dorm. com piscina',b:'Jardim Morro Azul',p:690000,a:210,d:3,v:3,kind:'casa',seed:51},
  {t:'Apartamento 2 dorm. mobiliado',b:'Centro',p:320000,a:68,d:2,v:1,kind:'apto',seed:3},
@@ -537,21 +561,31 @@ function facade(seed,kind,cls){
  }
  return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" class="${cls||''}" aria-hidden="true"><defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DDB4"/><stop offset="1" stop-color="#FBF3E4"/></linearGradient></defs><rect width="400" height="240" fill="url(#sk${seed})"/><circle cx="${300+r()*60}" cy="52" r="20" fill="#F7C873"/><path d="M0 170 Q100 ${130+r()*20} 200 160 T400 150 V240 H0z" fill="#C9D3AE"/>${tree(tr,1)}${b}${tree(340,.8)}<rect y="200" width="400" height="12" fill="#8FA86C"/><rect y="212" width="400" height="28" fill="#D8D0C0"/></svg>`;
 }
+const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fdt=iso=>new Date(iso).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',','');
 function status(d){
- if(d.tipo!=='leilao')return [d.tipo==='banco'?'Venda direta do banco':'Aceita proposta',''];
- const ms=t0+d.dias*864e5-Date.now(), dd=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5);
- return [`Leilão em ${dd}d ${hh}h`,dd<5?'hot':''];
+ if(d.tipo!=='leilao')return [d.tipo==='banco'?'Venda direta do banco · aceita proposta':'Aceita proposta','',''];
+ const nx=[d.p1,d.p2].find(p=>new Date(p[0])>Date.now())||d.p2, ms=new Date(nx[0])-Date.now();
+ if(ms<=0)return ['Leilão encerrado','',''];
+ const dd=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5), lab=nx===d.p1?'1ª praça':'2ª praça';
+ return [`${lab}: ${fdt(nx[0])}`, dd<7?`faltam ${dd}d ${hh}h`:`faltam ${dd} dias`, dd<7?'hot':''];
 }
+function tone(r){const q=r.roi/r.cdi;return r.liq<=0||q<1?['var(--down)','Abaixo do CDI neste preço','#E8806F']:q<2?['var(--warn)','Margem apertada','#E2A64B']:['var(--up)','Passa no teste ELPIDA','#55C991']}
+function photo(d,cls){return d.foto?`<img src="${d.foto}" alt="Foto do imóvel: ${d.titulo}, ${d.bairro}" loading="lazy">`:facade(d.seed,d.kind,cls)}
 function card(d){
- const r=calc(d), [st,hot]=status(d);
- const disc=d.aval?`<p class="disc">Avaliação ${brl(d.aval)}: lance <b>${pct((d.aval-d.C)/d.aval,0)} abaixo</b></p>`:'';
- return `<article class="lot"><div class="ph">${facade(d.seed,d.kind)}<span class="tag">${TIPO[d.tipo]}</span><span class="seal"><b>${r.liq>0?'+':''}${pct(r.roi)}</b><small>lucro líquido<br>em ${d.m} meses</small></span></div>
- <div class="lb"><p class="code">Lote ${d.id} · ${d.bairro}</p><h3>${d.titulo}</h3>
- <div class="spec"><span>${d.area} m²</span><span>${d.dorm} dorm.</span><span>${d.vagas} vagas</span><span>${d.ocup}</span></div>${disc}
- <dl class="money"><div><dt>Compra</dt><dd>${brl(d.C)}</dd></div><div><dt>Reforma</dt><dd>${brl(d.R)}</dd></div><div><dt>Venda est.</dt><dd>${brl(d.V)}</dd></div></dl>
- <div class="profit"><span>Lucro líquido estimado</span><b>${brl(r.liq)}</b></div>
- <div class="lf"><span class="risk r-${d.risco}">Risco ${d.risco.toLowerCase()}</span><span class="when ${hot}">${st}</span></div>
- <button class="btn-line" data-open="${d.id}">Ver análise completa</button></div></article>`;
+ const r=calc(d), [st,left,hot]=status(d), [tc,tv,sc]=tone(r), mb=maxBid(d,.2);
+ const disc=d.aval&&d.aval>d.C?`<span class="off">↓ ${Math.round((d.aval-d.C)/d.aval*100)}%</span>`:'';
+ const spec=[d.area&&d.area+' m²',d.dorm&&d.dorm+' dorm.',d.vagas&&d.vagas+(d.vagas>1?' vagas':' vaga')].filter(Boolean);
+ const pr=d.p2?`<div class="pracas">${[['1ª praça',d.p1],['2ª praça',d.p2]].map(([l,p])=>`<div class="${p[1]===d.C?'cur':''}"><span>${l}: ${fdt(p[0])}</span><b>${brl2(p[1])}</b></div>`).join('')}</div>`:'';
+ return `<article class="lot"><div class="ph">${photo(d)}${d.ref?'<span class="tag">Leilão real · análise ELPIDA</span>':''}<span class="seal"><b style="color:${sc}">${r.liq>0?'+':''}${pct(r.roi)}</b><small>lucro líquido<br>em ${d.m} meses</small></span></div>
+ <div class="strip ${hot}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h8M5 9l5-5 4 4-5 5zM10 9l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>${st}</span>${left?`<b>${left}</b>`:''}</div>
+ <div class="lb"><div class="tags">${d.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+ <div class="pricerow"><span class="price2">${brl2(d.C)}</span>${disc}</div>
+ <div><h3>${d.titulo} em Limeira · ${d.bairro}</h3><p class="addr">${d.ref?'Caixa nº '+d.id:'Lote '+d.id} · ${d.end}</p></div>
+ ${spec.length?`<div class="spec">${spec.map(x=>`<span>${x}</span>`).join('')}<span>${d.ocup}</span></div>`:''}${pr}
+ <div class="elp"><p class="elp-h">Análise ELPIDA</p><dl class="money"><div><dt>Reforma est.</dt><dd>${brl(d.R)}</dd></div><div><dt>Venda est.</dt><dd>${brl(d.V)}</dd></div><div><dt>Lucro líquido</dt><dd style="color:${tc}">${brl(r.liq)}</dd></div></dl>
+ <p class="vd" style="color:${tc}">${tv}</p><p class="mx">${d.tipo==='leilao'?'Lance':'Oferta'} máximo para 20% ao ano: <b>${mb>0?brl(mb):'inviável'}</b></p></div>
+ <div class="lf"><span class="risk r-${d.risco}">Risco ${d.risco.toLowerCase()}</span><button class="btn-line" data-open="${d.id}">Ver análise completa</button></div></div></article>`;
 }
 let filt='todos', sortBy='roi';
 function renderLots(){
@@ -563,7 +597,7 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f
 $('#sort').onchange=e=>{sortBy=e.target.value;renderLots()};
 
 // featured
-{const d=D[0], r=calc(d), [c,v]=verdict(r);
+{const d=D.find(x=>x.id==='ELP-031'), r=calc(d), [c,v]=verdict(r);
  $('#feat').innerHTML=`<div class="feat-top"><div><p class="k">Lote em destaque · ${d.id} · ${d.bairro}</p><p style="font-size:18px;font-weight:700;margin-top:2px">${d.titulo}</p><p class="k">${TIPO[d.tipo]} · compra ${brl(d.C)} · venda est. ${brl(d.V)}</p></div><div style="text-align:right"><p class="big">+${pct(r.roi)}</p><p class="k">líquido em ${d.m} meses · ${pct(r.aa)} ao ano</p></div></div>
  <p class="k" style="margin-bottom:10px">Para onde vai cada real da venda</p><div class="wf">${wf(r)}</div>
  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px"><span style="color:${c};font-weight:700;font-size:14px">${v}</span><button class="btn btn-out" data-open="${d.id}" style="min-height:40px">Ver análise completa</button></div>`;}
@@ -577,11 +611,11 @@ const dlg=$('#dlg'); let st=null, base=null;
 const SCN={pess:{V:.92,R:1.2,m:3},base:{V:1,R:1,m:0},otim:{V:1.05,R:1,m:-1}};
 function openDeal(id){
  base=D.find(x=>x.id===id); st={...base};
- const d=base, [s1]=status(d);
+ const d=base, [s1]=status(d), spec=[d.area&&d.area+' m²',d.dorm&&d.dorm+' dorm.',d.vagas&&d.vagas+(d.vagas>1?' vagas':' vaga')].filter(Boolean).join(', ');
  const sl=(k,l,min,max,step,v)=>`<div class="fld"><label for="s${k}">${l} <b id="o${k}"></b></label><input type="range" id="s${k}" min="${min}" max="${max}" step="${step}" value="${v}"></div>`;
  $('#dlgc').innerHTML=`<button class="x" id="xb" aria-label="Fechar">×</button>
- <div class="mh"><div class="ba"><figure>${facade(d.seed,d.kind,'old')}<figcaption>Hoje</figcaption></figure><figure>${facade(d.seed,d.kind)}<figcaption>Após a reforma</figcaption></figure></div>
- <div><p class="code">Lote ${d.id} · ${d.bairro} · ${s1}</p><h3>${d.titulo}</h3><p class="mut">${d.sub}. ${d.area} m², ${d.dorm} dorm., ${d.vagas} vagas.</p><p style="margin-top:8px">Obra prevista: ${d.obra}.</p></div></div>
+ <div class="mh"><div class="ba">${d.foto?`<figure style="grid-column:1/-1">${photo(d)}<figcaption>Foto</figcaption></figure>`:`<figure>${facade(d.seed,d.kind,'old')}<figcaption>Hoje</figcaption></figure><figure>${facade(d.seed,d.kind)}<figcaption>Após a reforma</figcaption></figure>`}</div>
+ <div><p class="code">${d.ref?'Caixa nº '+d.id:'Lote '+d.id} · ${d.bairro} · ${s1}</p><h3>${d.titulo}</h3><p class="mut">${d.sub}.${spec?' '+spec+'.':''} ${d.end}.</p><p style="margin-top:8px">Obra prevista: ${d.obra}.</p>${d.nota?`<p class="mut" style="margin-top:6px;font-size:14px">${d.nota}</p>`:''}</div></div>
  <dl class="kp" id="mk"></dl>
  <div class="mg"><div>
   <h4>Cenário</h4><div class="seg" role="group" aria-label="Cenário"><button data-s="pess" aria-pressed="false">Pessimista</button><button data-s="base" aria-pressed="true">Base</button><button data-s="otim" aria-pressed="false">Otimista</button></div>
@@ -598,7 +632,7 @@ function openDeal(id){
  <div class="mg" style="padding-top:0"><div><h4>Checagens de risco</h4><dl class="chks">
   <div><dt>Ocupação</dt><dd>${d.ocup}</dd></div><div><dt>Documentação</dt><dd>${d.doc}</dd></div>
   <div><dt>Débitos assumidos</dt><dd>${d.deb?brl(d.deb):'Nenhum'}</dd></div><div><dt>Risco geral</dt><dd class="r-${d.risco}" style="font-weight:700">${d.risco}</dd></div>
-  ${d.aval?`<div><dt>Avaliação oficial</dt><dd>${brl(d.aval)}</dd></div>`:''}</dl></div>
+  ${d.aval?`<div><dt>Avaliação oficial</dt><dd>${brl(d.aval)}</dd></div>`:''}${d.p2?`<div><dt>1ª praça</dt><dd>${fdt(d.p1[0])} · ${brl2(d.p1[1])}</dd></div><div><dt>2ª praça</dt><dd>${fdt(d.p2[0])} · ${brl2(d.p2[1])}</dd></div>`:''}</dl></div>
   <div><h4>Detalhamento</h4><table class="tbl" id="mt"></table></div></div>
  <form class="dossie" id="mf"><p class="disp" style="font-size:22px">Receba o dossiê completo deste lote</p><p style="color:#CFC8BA;font-size:15px">Matrícula, edital, vistoria com fotos, orçamento da reforma e comparáveis de venda do bairro.</p>
   <div class="row3"><input type="text" id="dn" placeholder="Seu nome" required aria-label="Seu nome"><input type="tel" id="dt" placeholder="WhatsApp" required aria-label="WhatsApp"><button class="btn btn-gold" type="submit">Quero o dossiê</button></div><div class="ok" id="dok" hidden></div></form>
@@ -607,7 +641,7 @@ function openDeal(id){
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=SCN[b.dataset.s];st={...base,V:Math.round(base.V*s.V/1000)*1000,R:Math.round(base.R*s.R/1000)*1000,m:Math.max(3,base.m+s.m)};
   $('#sC').value=st.C;$('#sR').value=st.R;$('#sV').value=st.V;$('#sM').value=st.m;setSeg(b);upd()});
  $('#tg').onchange=upd; $('#xb').onclick=()=>dlg.close();
- $('#mf').onsubmit=e=>{e.preventDefault();const msg=`Olá, sou ${$('#dn').value}. Quero o dossiê completo do lote ${d.id} (${d.titulo}, ${d.bairro}).`;
+ $('#mf').onsubmit=e=>{e.preventDefault();const msg=`Olá, sou ${$('#dn').value}. Quero o dossiê completo do ${d.ref?'imóvel Caixa nº':'lote'} ${d.id} (${d.titulo}, ${d.bairro}).`;
   const ok=$('#dok');ok.hidden=false;ok.innerHTML=`Mensagem pronta. <a href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Abrir conversa no WhatsApp</a>`};
  upd(); dlg.showModal(); dlg.scrollTop=0;
 }
