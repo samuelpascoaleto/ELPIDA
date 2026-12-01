@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora ELPIDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--card:#fff;--ink:#141311;--mute:#655D50;--line:#E3DACB;--ok:#15734A;--bad:#B03A2A;--brass:#8E6A1F;--field:#FBF9F5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E0E;--card:#171717;--ink:#F0EDE6;--mute:#A39A8B;--line:#2E2B27;--ok:#55C991;--bad:#E8806F;--brass:#C9A84C;--field:#121212}}
+:root[data-theme="dark"]{--bg:#0E0E0E;--card:#171717;--ink:#F0EDE6;--mute:#A39A8B;--line:#2E2B27;--ok:#55C991;--bad:#E8806F;--brass:#C9A84C;--field:#121212}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+header{border-bottom:2px solid var(--brass);padding-bottom:12px;margin-bottom:20px}
+header small{color:var(--mute);font-weight:500}
+h1{margin:2px 0 4px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.back{display:inline-flex;gap:6px;align-items:center;color:var(--brass);font-weight:700;text-decoration:none;font-size:14px}
+header p{margin:0;color:var(--mute);max-width:64ch}
+.grid{display:grid;gap:20px}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr;align-items:start}.res{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.res{order:-1}
+@media(min-width:860px){.res{order:0}}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:6px;margin:0 0 14px;padding:12px 14px 6px;min-width:0}
+legend{padding:0 6px;font-weight:700;font-size:14px;color:var(--brass)}
+.f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.f label{font-size:14px;flex:1}
+.in{display:flex;align-items:center;gap:6px;width:160px}
+.f.s .in{width:58%}
+.in input,.in select{width:100%;min-width:0;padding:8px 8px;border:1px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink);font:inherit}
+.in input{text-align:right}
+.in select{font-size:14px}
+.in input:focus-visible,.in select:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.in span{font-size:12px;color:var(--mute);width:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.verdict{font-size:14px;font-weight:700;margin:0 0 4px}
+.big{font-size:clamp(34px,8vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
+.big.ok,.ok{color:var(--ok)}.big.bad,.bad{color:var(--bad)}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+td,th{padding:6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td:not(:first-child),th:not(:first-child){text-align:right}td:last-child{font-weight:700}
+th{font-weight:500;color:var(--mute);font-size:13px}
+tr.sel td{background:color-mix(in srgb,var(--brass) 12%,transparent)}
+h2{font-size:14px;margin:16px 0 4px;color:var(--brass)}
+.alert{border:1px solid var(--bad);color:var(--bad);border-radius:4px;padding:8px 10px;font-size:13.5px;margin:0 0 12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{font:inherit;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:4px;border:1px solid var(--brass);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--brass) 14%,transparent)}
+svg.chart{width:100%;height:auto;display:block;margin:4px 0 10px}
+.cta{margin-top:16px;border:1px solid var(--brass);border-radius:6px;padding:12px 14px}
+.cta p{margin:0 0 8px;font-size:14px}
+a.btn{display:inline-block;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:4px;background:#C9A84C;color:#141311;text-decoration:none}
+a.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.note{font-size:12.5px;color:var(--mute);margin-top:18px;border-left:3px solid var(--brass);padding-left:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="back" href="index.html">← ELPIDA Imóveis e Investimentos</a>
+<h1>Esse imóvel dá lucro?</h1>
+<p>Simule a compra de um imóvel (leilão ou mercado), reformando para revender ou comprando para alugar, pagando à vista, financiado ou parcelado. Veja lucro, retorno, fluxo de caixa e o que acontece se der errado.</p>
+</header>
+<div class="grid">
+<form id="form" onsubmit="return false"></form>
+<section class="res" aria-live="polite"><div class="card" id="out"></div></section>
+</div>
+<p class="note">Simulação educativa, sem recomendação de investimento e sem promessa de retorno. Todos os percentuais e valores são <b>exemplos editáveis</b> e não foram atualizados com taxas de mercado: confirme juros, custos, impostos e regras no edital, no banco, na prefeitura, no cartório e com contador ou advogado. Simplificações: juros fixos, sem inflação, correção monetária ou valorização do imóvel; ITBI, registro e reforma pagos no mês 0; ganho de capital da pessoa física pela tabela progressiva (15% a 22,5%), sem isenções (imóvel único, reinvestimento) nem outras deduções; PJ por alíquota efetiva estimada sobre o valor da venda, sem adicional de IRPJ; só a parte da reforma com nota fiscal abate o IR; ITBI sobre o maior valor entre lance e valor venal, quando informado; o saldo devedor é quitado na venda. Financiamento e parcelamento em leilão dependem do edital e nem sempre estão disponíveis. Leilão também envolve ocupação, dívidas e problemas de regularização que não cabem em uma planilha.</p>
+</div>
+<script>
+//PURE-START
+function loan(P,i,n,sis){
+  n=Math.max(1,Math.round(n));const pay=[],int=[],bal=[P];let b=P;
+  const pm=sis==="price"?(i?P*i/(1-Math.pow(1+i,-n)):P/n):0;
+  for(let k=1;k<=n;k++){
+    const it=b*i;let am,pg;
+    if(sis==="price"){pg=pm;am=pg-it}else{am=P/n;pg=am+it}
+    b=Math.max(0,b-am);pay.push(pg);int.push(it);bal.push(b);
+  }
+  return{pay,int,bal};
+}
+function irr(fl){
+  const npv=r=>{let s=0;for(let k=0;k<fl.length;k++)s+=fl[k]/Math.pow(1+r,k);return s};
+  let lo=-0.3,hi=1;const a=npv(lo),b=npv(hi);
+  if(!isFinite(a)||!isFinite(b)||a*b>0)return null;
+  for(let i=0;i<80;i++){const m=(lo+hi)/2,v=npv(m);(v>0)===(a>0)?lo=m:hi=m}
+  return(lo+hi)/2;
+}
+function gcap(g){if(g<=0)return 0;let r=0,lo=0;for(const[hi,a]of[[5e6,.15],[1e7,.175],[3e7,.2],[1e15,.225]]){if(g>lo)r+=(Math.min(g,hi)-lo)*a;lo=hi}return r}
+function calc(p){
+  const N=Math.max(1,Math.round(p.estr==="aluguel"?p.hor:p.prazo+p.ocup));
+  const ini=Math.round(p.ini+p.ocup);
+  const acq=p.lance*(p.leil+p.reg)/100+Math.max(p.lance,p.venal)*p.itbi/100;
+  const base=p.lance+acq+p.reforma+p.div+p.jur;
+  let L=null,fee=0,setup=0,P=0;
+  if(p.pag==="financiado"){
+    P=p.lance*(1-p.entf/100);
+    L=loan(P,Math.pow(1+p.txf/100,1/12)-1,p.nf,p.sis);fee=p.seg;setup=p.tar;
+  }else if(p.pag==="parcelado"){
+    P=p.lance*(1-p.entp/100);
+    L=loan(P,p.txp/100,p.np,"price");
+  }
+  const entry=p.lance-P;
+  const flow=new Array(N+1).fill(0);
+  flow[0]=-(entry+acq+p.reforma+p.div+p.jur+setup);
+  const rent=p.alug*(1-p.vac/100)*(1-p.adm/100)*(1-p.iral/100);
+  let credit=setup,hold=0;
+  for(let k=1;k<=N;k++){
+    let f=0;
+    if(L&&k<=L.pay.length){f-=L.pay[k-1]+fee;credit+=L.int[k-1]+fee}
+    if(p.estr==="aluguel"){
+      if(k>ini)f+=rent-p.manut;else{f-=p.mens;hold+=p.mens}
+    }else{f-=p.mens;hold+=p.mens}
+    flow[k]=f;
+  }
+  let cum=0,mn=0;
+  for(let k=0;k<=N;k++){cum+=flow[k];mn=Math.min(mn,cum)}
+  const cap=Math.max(-mn,1);
+  const bal=L?(N>=L.pay.length?0:L.bal[N]):0;
+  const liq=p.venda*(1-p.corr/100),bir=p.lance+acq+p.reforma*p.nfp/100+p.div+p.jur,gain=liq-bir,irv=p.trib==="pj"?p.venda*p.pjt/100:gcap(gain);
+  const sale=liq-bal-irv;
+  flow[N]+=sale;
+  const lucro=flow.reduce((a,b)=>a+b,0);
+  const first=L&&ini<L.pay.length?L.pay[ini]+fee:0;
+  return{N,acq,base,cap,lucro,roi:lucro/cap,flow,tir:irr(flow),credit,hold,P,bal,entry,rent,irv,
+    cf1:rent-p.manut-first,first,yld:base?(rent-p.manut)*12/base:0,ini};
+}
+function solve(f,lo,hi){for(let i=0;i<40;i++){const m=(lo+hi)/2;f(m)>0?hi=m:lo=m}return(lo+hi)/2}
+function monthly(roi,n){return roi>-1?Math.pow(1+roi,1/n)-1:-1}
+//PURE-END
+const OPT={
+ tipo:[["leilao","Leilão"],["comum","Compra comum (mercado)"]],
+ estr:[["revenda","Comprar, reformar e revender"],["aluguel","Comprar e alugar"]],
+ pag:[["avista","À vista (capital próprio)"],["financiado","Financiado (banco)"],["parcelado","Parcelado direto com o vendedor"]],
+ sis:[["sac","SAC (parcela decrescente)"],["price","Price (parcela fixa)"]],
+ trib:[["pf","Pessoa física (ganho de capital)"],["pj","Pessoa jurídica (lucro presumido, estimativa)"]]
+};
+const lei=p=>p.tipo==="leilao",alu=p=>p.estr==="aluguel",rev=p=>p.estr!=="aluguel";
+// grupo: [título, mostrar?, campos]; campo: [id, rótulo|função, padrão, unidade|"sel", mostrar?]
+const F=[
+["Cenário",null,[["tipo","Tipo de compra","leilao","sel"],["estr","Estratégia","revenda","sel"],["pag","Forma de pagamento","avista","sel"]]],
+["Compra",null,[["lance","Preço de compra (lance ou valor negociado)",200000,"R$"],["aval","Avaliação do imóvel hoje (edital ou mercado, no estado atual)",320000,"R$"],["venda",p=>alu(p)?"Valor de venda ao final do período":"Valor de venda após reforma",380000,"R$"]]],
+["Custos de aquisição",null,[["leil","Comissão do leiloeiro",5,"%",lei],["itbi","ITBI",3,"%"],["venal","Valor venal (base do ITBI se for maior que o lance; 0 = usar o lance)",0,"R$"],["reg","Escritura e registro",1.5,"%"]]],
+["Imóvel",null,[["reforma","Reforma",60000,"R$"],["div","Dívidas assumidas (IPTU, condomínio)",8000,"R$",lei],["jur","Jurídico, desocupação e outros",6000,"R$"],["ocup","Meses de desocupação (imóvel ocupado)",0,"meses",lei],["mens",p=>alu(p)?"Custo mensal até começar a alugar":"Custo mensal parado (IPTU, condomínio, energia)",800,"R$"],["prazo","Meses até vender",8,"meses",rev]]],
+["Aluguel",alu,[["alug","Aluguel mensal (cheio)",2200,"R$"],["vac","Vacância (tempo sem inquilino)",8,"%"],["adm","Administração da locação",8,"%"],["iral","IR efetivo sobre o aluguel",10,"%"],["manut","Custos mensais do proprietário com o imóvel alugado",150,"R$"],["ini","Meses até começar a alugar (obra e anúncio)",3,"meses"],["hor","Meses de aluguel antes de vender",60,"meses"]]],
+["Financiamento bancário",null,[["entf","Entrada",30,"%"],["txf","Juros efetivos ao ano",11.5,"% a.a."],["nf","Prazo do financiamento",360,"meses"],["sis","Sistema de amortização",  "sac","sel"],["seg","Seguros e tarifa mensal",120,"R$"],["tar","Taxas de contratação e avaliação",3000,"R$"]]],
+["Parcelamento direto",null,[["entp","Entrada",30,"%"],["np","Número de parcelas",24,"meses"],["txp","Juros ao mês (0 = só parcelas iguais)",0.5,"% a.m."]]],
+["Saída e metas",null,[["corr","Corretagem na venda",6,"%"],["trib","Tributação na venda","pf","sel"],["nfp","Parte da reforma com nota fiscal (só ela abate o IR)",100,"%",p=>p.trib==="pf"],["pjt","Impostos da PJ sobre o valor da venda (estimativa)",5.9,"%",p=>p.trib==="pj"],["rf","Renda fixa, ao mês (líquida de IR)",0.8,"%"],["rv","Renda variável, retorno esperado ao mês",1,"%"],["meta","Retorno mínimo desejado sobre o capital",20,"%"]]]
+];
+const $=id=>document.getElementById(id);
+$("form").innerHTML=F.map(([t,,fs],gi)=>`<fieldset id="g${gi}"><legend>${t}</legend>${fs.map(([k,l,v,u])=>`<div class="f${u==="sel"?" s":""}" id="r_${k}"><label for="${k}" id="l_${k}">${typeof l==="function"?"":l}</label><div class="in">${u==="sel"?`<select id="${k}">${OPT[k].map(([a,b])=>`<option value="${a}"${a===v?" selected":""}>${b}</option>`).join("")}</select>`:`<input id="${k}" type="number" inputmode="decimal" min="0" step="any" value="${v}"><span>${u}</span>`}</div></div>`).join("")}</fieldset>`).join("");
+const KEY="elpida_calc_v3";
+const ZAP="5519999990000";//WhatsApp da ELPIDA com DDI e DDD, ex.: 5519999999999 (vazio = botão oculto)
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)F.forEach(([,,fs])=>fs.forEach(([k])=>{if(s[k]!==undefined&&$(k))$(k).value=s[k]}))}catch(e){}
+try{const q=new URLSearchParams(location.search);if(q.has("lance"))F.forEach(([,,fs])=>fs.forEach(([k])=>{if(q.has(k)&&$(k))$(k).value=q.get(k)}))}catch(e){}
+const R=n=>(isFinite(n)?n:0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const P_=n=>(isFinite(n)?n*100:0).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+const cl=n=>n>0?"ok":"bad";
+const lab=(k,v)=>(OPT[k].find(o=>o[0]===v)||[,v])[1];
+function read(){
+  const p={};
+  F.forEach(([,,fs])=>fs.forEach(([k,,,u])=>{const e=$(k);p[k]=u==="sel"?e.value:Math.max(0,parseFloat(e.value)||0)}));
+  p.entf=Math.min(100,p.entf);p.entp=Math.min(100,p.entp);p.nfp=Math.min(100,p.nfp);
+  if(p.tipo==="comum"){p.leil=0;p.div=0;p.ocup=0}
+  return p;
+}
+function chart(fl,b){
+  const cum=[];let c=0;fl.forEach(x=>{c+=x;cum.push(c)});
+  const W=560,H=150,pl=8,pr=8,pt=18,pb=20,mn=Math.min(0,...cum),mx=Math.max(0,...cum),rg=(mx-mn)||1;
+  const X=i=>pl+(W-pl-pr)*(fl.length>1?i/(fl.length-1):0),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/rg);
+  const pts=cum.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+  const pico=Math.min(...cum);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Saldo acumulado de caixa mês a mês">
+<line x1="${pl}" x2="${W-pr}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--line)" stroke-dasharray="4 4"/>
+<polyline points="${pts}" fill="none" stroke="var(--brass)" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="${pl}" y="11" font-size="11.5" fill="var(--mute)">Pico de caixa: ${R(pico)}</text>
+<text x="${W-pr}" y="11" font-size="11.5" fill="${b.lucro>0?"var(--ok)":"var(--bad)"}" text-anchor="end">Resultado final: ${R(b.lucro)}</text>
+<text x="${pl}" y="${H-5}" font-size="11" fill="var(--mute)">mês 0</text>
+<text x="${W-pr}" y="${H-5}" font-size="11" fill="var(--mute)" text-anchor="end">mês ${b.N}</text></svg>`;
+}
+let resumo="";
+function render(){
+  const p=read();
+  F.forEach(([,sh,fs],gi)=>{$("g"+gi).hidden=sh?!sh(p):false;fs.forEach(([k,l,,,s])=>{$("r_"+k).hidden=s?!s(p):false;if(typeof l==="function")$("l_"+k).textContent=l(p)})});
+  const b=calc(p),N=b.N,rf=p.rf/100,rv=p.rv/100,oc=(c,r,n)=>c*(Math.pow(1+r,n)-1);
+  const ocf=oc(b.cap,rf,N),ocv=oc(b.cap,rv,N),rm=monthly(b.roi,N);
+  // estresse
+  const sp={...p,reforma:p.reforma*1.2,venda:p.venda*.9};
+  let sl;
+  if(alu(p)){sp.alug=p.alug*.85;sp.ini=p.ini+3;sl="Reforma +20%, aluguel −15%, +3 meses sem alugar, venda −10%"}
+  else{sp.prazo=Math.ceil(p.prazo*1.5);sl="Reforma +20%, prazo +50%, venda −10%";if(lei(p)){sp.ocup=p.ocup+3;sl+=", +3 meses de desocupação"}}
+  if(p.pag==="financiado"){sp.txf=p.txf+3;sl+=", juros +3 p.p."}
+  const s=calc(sp),sof=s.lucro-oc(s.cap,rf,s.N);
+  // margem de segurança
+  const v0=calc({...p,venda:0}).lucro;
+  const vmin=v0>0?0:solve(v=>calc({...p,venda:v}).lucro,0,Math.max(p.venda*3,1));
+  const meta=p.meta/100,f=l=>meta-calc({...p,lance:l}).roi;
+  const lmax=f(0)>0?null:solve(f,0,Math.max(p.venda*2,1));
+  const g2=l=>{const q=calc({...p,lance:l});return oc(q.cap,rf,q.N)-q.lucro},lemp=g2(0)>0?null:solve(g2,0,Math.max(p.venda*2,1));
+  // veredito
+  let v,c;
+  if(b.lucro<=0){v="Dá prejuízo neste cenário";c="bad"}
+  else if(s.lucro<=0){v="Lucra na conta base, mas perde se der errado";c="bad"}
+  else if(b.lucro<ocf){v="Lucra, mas menos do que a renda fixa pagaria";c="bad"}
+  else{v="Fecha na conta base e no estresse";c="ok"}
+  // comparativo de formas de pagamento
+  const modos=["avista","financiado","parcelado"],cmp=modos.map(m=>[m,calc({...p,pag:m})]);
+  const av=cmp[0][1];
+  const ins=p.pag==="avista"?"":`<p class="sub">Frente a pagar à vista, esta forma de pagamento muda o retorno sobre o capital de ${P_(av.roi)} para ${P_(b.roi)} e o lucro em ${R(b.lucro-av.lucro)}. Financiar ou parcelar multiplica o retorno quando o imóvel dá certo e também o prejuízo quando não dá: confira o teste de estresse.</p>`;
+  const alerta2=lei(p)&&p.aval>0&&p.lance>=p.aval*.9?`<p class="alert">Margem curta: o lance está em ${P_(p.lance/p.aval)} da avaliação. Leilão traz risco de ocupação, dívidas e regularização, e esse risco pede desconto maior.</p>`:"";const alerta=alerta2+(alu(p)&&b.cf1<0?`<p class="alert">Fluxo mensal negativo: com a primeira parcela, o aluguel líquido não cobre as despesas e faltam ${R(-b.cf1)} por mês do seu bolso.</p>`:"");
+  const rows=[];
+  rows.push(["Capital próprio máximo exposto",R(b.cap)]);
+  rows.push(["Desembolso inicial (entrada, custos e reforma)",R(-b.flow[0])]);
+  if(b.P>0)rows.push(["Valor financiado / parcelado",R(b.P)]);
+  if(b.credit>0)rows.push(["Custo do crédito (juros e tarifas)",R(b.credit)]);
+  if(b.bal>0)rows.push(["Saldo devedor quitado na venda",R(b.bal)]);
+  rows.push(["Custos de aquisição",R(b.acq)]);
+  rows.push([p.trib==="pj"?"Impostos da PJ na venda":"IR sobre o ganho de capital",R(b.irv)]);
+  if(p.aval>0)rows.push(["Lance sobre a avaliação",P_(p.lance/p.aval)+" (desconto de "+P_(1-p.lance/p.aval)+")"]);
+  rows.push([alu(p)?"Custo até começar a alugar":"Custo de manter o imóvel parado",R(b.hold)]);
+  if(alu(p)){
+    rows.push(["Aluguel líquido por mês",R(b.rent-p.manut)]);
+    rows.push(["Rendimento líquido do aluguel ao ano, sobre o imóvel",P_(b.yld)]);
+    if(b.first>0)rows.push(["Primeira parcela (com tarifas)",R(b.first)]);
+    rows.push(["Fluxo mensal após a primeira parcela",`<span class="${b.cf1>=0?"ok":"bad"}">${R(b.cf1)}</span>`]);
+  }
+  rows.push(["Retorno sobre o capital próprio",`<span class="${cl(b.roi)}">${P_(b.roi)}</span>`]);
+  rows.push(["Retorno ao mês (equivalente simples)",P_(rm)]);
+  rows.push(["TIR ao ano (considera o momento de cada fluxo)",b.tir===null?"n/d":P_(Math.pow(1+b.tir,12)-1)]);
+  const tab=rows.map(([a,z])=>`<tr><td>${a}</td><td>${z}</td></tr>`).join("");
+  $("out").innerHTML=`<p class="verdict ${c}">${v}</p>
+<p class="big ${b.lucro>0?"ok":"bad"}">${R(b.lucro)}</p>
+<p class="sub">lucro líquido estimado em ${N} ${N>1?"meses":"mês"}${alu(p)?", somando aluguéis e a venda no fim":""}</p>
+${alerta}
+<table>${tab}</table>
+<h2>Caixa acumulado mês a mês</h2>
+<p class="sub" style="margin-top:0">Quanto dinheiro seu está comprometido ao longo do tempo e quando volta.</p>
+${chart(b.flow,b)}
+<h2>Comparativo de formas de pagamento</h2>
+<p class="sub" style="margin-top:0">Mesmo imóvel e mesma estratégia, usando as condições dos campos de financiamento e parcelamento.</p>
+<table>
+<tr><th>Forma</th><th>Lucro</th><th>Capital próprio</th><th>Retorno</th></tr>
+${cmp.map(([m,q])=>`<tr class="${m===p.pag?"sel":""}"><td>${lab("pag",m).split(" (")[0]}${m===p.pag?" ✓":""}</td><td class="${cl(q.lucro)}">${R(q.lucro)}</td><td>${R(q.cap)}</td><td class="${cl(q.roi)}">${P_(q.roi)}</td></tr>`).join("")}
+</table>${ins}
+<h2>Custo de oportunidade</h2>
+<p class="sub" style="margin-top:0">Se o mesmo capital próprio ficasse aplicado durante o mesmo prazo.</p>
+<table>
+<tr><th>Alternativa</th><th>Rende</th><th>Sobra no imóvel</th></tr>
+<tr><td>Renda fixa (${P_(rf)} a.m.)</td><td>${R(ocf)}</td><td class="${cl(b.lucro-ocf)}">${R(b.lucro-ocf)}</td></tr>
+<tr><td>Renda variável (${P_(rv)} a.m. esperado)</td><td>${R(ocv)}</td><td class="${cl(b.lucro-ocv)}">${R(b.lucro-ocv)}</td></tr>
+</table>
+<p class="sub">"Sobra" é o lucro do imóvel menos o que o capital renderia no mercado. Renda variável oscila e pode perder: o retorno esperado não é garantido, e o imóvel é bem menos líquido.</p>
+<h2>Margem de segurança</h2>
+<table>
+<tr><td>Venda mínima para não ter prejuízo</td><td>${vmin===0?"sem prejuízo mesmo sem vender":R(vmin)}</td></tr>
+<tr><td>Queda de preço de venda tolerada</td><td>${vmin===0?"—":P_(p.venda?1-vmin/p.venda:0)}</td></tr>
+<tr><td>Lance máximo para ${P_(meta)} de retorno</td><td>${lmax===null?"inviável":R(lmax)}</td></tr>
+<tr><td>Lance máximo para empatar com a renda fixa</td><td>${lemp===null?"inviável":R(lemp)}</td></tr>
+</table>
+<h2>Teste de estresse</h2>
+<table>
+<tr><th>Cenário</th><th>Lucro</th><th>Sobra vs renda fixa</th></tr>
+<tr><td>Base</td><td class="${cl(b.lucro)}">${R(b.lucro)}</td><td class="${cl(b.lucro-ocf)}">${R(b.lucro-ocf)}</td></tr>
+<tr><td>${sl}</td><td class="${cl(s.lucro)}">${R(s.lucro)}</td><td class="${cl(sof)}">${R(sof)}</td></tr>
+</table>
+<div class="btns"><button type="button" id="copy">Copiar resumo</button><button type="button" id="reset">Restaurar exemplos</button></div>${ZAP?`<div class="cta"><p><b>Quer conversar sobre um imóvel real?</b> Envie esta simulação para a ELPIDA pelo WhatsApp.</p><a id="wa" class="btn" target="_blank" rel="noopener" href="#">Enviar simulação pelo WhatsApp</a></div>`:""}`;
+  resumo=`ELPIDA | Simulação de lucratividade imobiliária
+${lab("tipo",p.tipo)} | ${lab("estr",p.estr)} | ${lab("pag",p.pag)}
+Compra: ${R(p.lance)} | Venda: ${R(p.venda)} | Prazo: ${N} meses
+Lucro líquido: ${R(b.lucro)} | Capital próprio máximo: ${R(b.cap)} | Retorno: ${P_(b.roi)}
+Venda mínima sem prejuízo: ${vmin===0?"qualquer":R(vmin)} | Cenário de estresse: ${R(s.lucro)}
+Imposto na venda: ${R(b.irv)} (${p.trib==="pj"?"PJ":"PF"})${p.aval>0?` | Lance/avaliação: ${P_(p.lance/p.aval)}`:""}
+Veredito: ${v}
+Simulação educativa com valores de exemplo, sem recomendação de investimento.`;
+}
+document.addEventListener("input",()=>{render();try{const o={};F.forEach(([,,fs])=>fs.forEach(([k])=>o[k]=$(k).value));localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}});
+document.addEventListener("click",e=>{
+  if(e.target.id==="copy"){
+    const t=e.target,ok=()=>{t.textContent="Copiado";setTimeout(()=>{t.textContent="Copiar resumo"},1500)};
+    const fb=()=>{const a=document.createElement("textarea");a.value=resumo;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){}a.remove()};
+    try{navigator.clipboard.writeText(resumo).then(ok,fb)}catch(x){fb()}
+  }
+  if(e.target.id==="wa")e.target.href="https://wa.me/"+ZAP+"?text="+encodeURIComponent(resumo+"\n\nQuero conversar sobre um imóvel com a ELPIDA.");
+  if(e.target.id==="reset"){
+    F.forEach(([,,fs])=>fs.forEach(([k,,v])=>{$(k).value=v}));
+    try{localStorage.removeItem(KEY)}catch(x){}
+    render();
+  }
+});
+render();
+</script>
+</body>
+</html>

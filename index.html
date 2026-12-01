@@ -56,7 +56,8 @@ details.menu{display:none;margin-left:auto;position:relative}
 details.menu summary{list-style:none;cursor:pointer;padding:10px 14px;border:1px solid #3a362f;border-radius:999px;font-size:14px}
 details.menu div{position:absolute;right:0;top:48px;background:#171717;border:1px solid #2E2B27;border-radius:12px;padding:8px;display:grid;min-width:220px}
 details.menu a{padding:10px 12px;text-decoration:none;color:#F0EDE6}
-@media(max-width:900px){nav.main{display:none}details.menu{display:block}.hd .btn{display:none}}
+@media(max-width:1120px){nav.main{display:none}details.menu{display:block}}
+@media(max-width:600px){.hd .btn{display:none}}
 /* hero */
 .hero{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
@@ -90,7 +91,8 @@ details.menu a{padding:10px 12px;text-decoration:none;color:#F0EDE6}
 .svc a b{display:block;font-size:16px;color:#F0EDE6}
 .svc a span{font-size:14px;color:#A39A8B}
 .svc a:hover b{color:#E8C97A}
-@media(min-width:680px){.svc{grid-template-columns:repeat(5,minmax(0,1fr))}.svc a{border-bottom:0;border-right:1px solid #2E2B27;padding:20px 16px}.svc a:last-child{border-right:0}.svc a:first-child{padding-left:0}}
+@media(min-width:680px){.svc{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}}
+@media(min-width:1180px){.svc{grid-template-columns:repeat(6,minmax(0,1fr))}.svc a{border-bottom:0}}
 /* section head */
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
 .sample{font-size:13px;color:var(--mut);margin-top:6px}
@@ -195,7 +197,7 @@ input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:point
 /* invest */
 .inv{display:grid;gap:28px}
 @media(min-width:900px){.inv{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
-.stack{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:16px 0 8px}
+.stack{display:flex;height:56px;border-radius:12px;overflow:hidden;margin:16px 0 8px}
 .stack i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#141311;transition:flex-basis .4s}
 .bk{display:grid;gap:12px;margin-top:16px}
 @media(min-width:620px){.bk{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -204,6 +206,42 @@ input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:point
 .bk .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}
 .bk p{font-size:14px;color:var(--mut)}
 .note{font-size:13px;color:var(--mut);margin-top:16px;max-width:80ch}
+/* invest universe + marketing */
+.alloc{display:grid;gap:8px;margin-top:8px}
+.alloc div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.alloc i{width:12px;height:12px;border-radius:3px}
+.alloc b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.univ{display:grid;gap:12px}
+@media(min-width:560px){.univ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ac{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.ac b{font-size:16px}
+.ac p{font-size:14px;color:var(--mut)}
+.mt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12.5px;color:var(--mut);margin-top:4px}
+.dots{display:flex;gap:3px;margin-top:3px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+.mk{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.mk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.funnel{background:#0E0E0E;color:#F0EDE6;border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;gap:8px}
+.fh{font-size:14px;color:#A39A8B;margin-bottom:6px}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.fb{width:var(--w);background:#3A3328;color:#F0EDE6;border-radius:6px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs.last .fb{background:#C9A84C;color:#141311}
+.fm{font-size:13px;color:#CFC8BA;text-align:right;max-width:13em}
+@media(max-width:480px){.fs{grid-template-columns:1fr}.fm{text-align:left;max-width:none}}
+.svk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.svk b{display:block;font-size:17px;margin-bottom:4px}
+.svk p{font-size:15px;color:var(--mut)}
+.plans{display:grid;gap:16px;margin-top:28px}
+@media(min-width:780px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plan{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.plan.hl{border:2px solid var(--goldbg)}
+.plan b{font-size:18px}
+.pv{font:800 30px/1.2 'Playfair Display',serif;margin:6px 0 10px}
+.pv small{font:500 15px 'DM Sans',sans-serif;color:var(--mut)}
+.plan ul{padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+.rent .wr{grid-template-columns:9.4em minmax(0,1fr) auto}
+.calc-link{display:inline-flex;margin-top:12px;font-weight:700;color:var(--gold)}
 /* lead */
 .leadg{display:grid;gap:32px}
 @media(min-width:900px){.leadg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
@@ -285,14 +323,15 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
     </a>
     <nav class="main" aria-label="Principal">
       <a href="#oportunidades">Oportunidades</a>
+      <a href="calculadora.html">Calculadora</a>
       <a href="#imoveis">Imóveis</a>
       <a href="#credito">Crédito e consórcio</a>
       <a href="#investimentos">Investimentos</a>
-      <a href="#como">Como funciona</a>
+      <a href="#marketing">Marketing</a>
     </nav>
     <a class="btn btn-gold" href="#contato">Falar com especialista</a>
     <details class="menu"><summary>Menu</summary><div>
-      <a href="#oportunidades">Oportunidades</a><a href="#imoveis">Imóveis</a><a href="#credito">Crédito e consórcio</a><a href="#investimentos">Investimentos</a><a href="#como">Como funciona</a><a href="#contato">Falar com especialista</a>
+      <a href="#oportunidades">Oportunidades</a><a href="calculadora.html">Calculadora</a><a href="#imoveis">Imóveis</a><a href="#credito">Crédito e consórcio</a><a href="#investimentos">Investimentos</a><a href="#marketing">Marketing</a><a href="#contato">Falar com especialista</a>
     </div></details>
   </div>
 </header>
@@ -308,7 +347,7 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
           <a class="btn btn-out" href="#credito">Simular crédito</a>
         </div>
         <div class="proof">
-          <div><b>Lucro líquido na capa</b>Já descontados taxas, IR e corretagem</div>
+          <div><b>Lucro líquido na capa</b>Leilão, retomada, mercado e aluguel</div>
           <div><b>Comparado ao CDI</b>Você vê se o risco compensa</div>
           <div><b>Do lance à venda</b>Análise, reforma e revenda</div>
         </div>
@@ -320,7 +359,8 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
       <a href="#imoveis"><b>Imóveis à venda</b><span>Para morar ou alugar</span></a>
       <a href="#credito"><b>Crédito imobiliário</b><span>Comparamos bancos por você</span></a>
       <a href="#credito"><b>Consórcio</b><span>Carta de crédito sem juros</span></a>
-      <a href="#investimentos"><b>Investimentos</b><span>Renda fixa e fundos imobiliários</span></a>
+      <a href="#investimentos"><b>Investimentos</b><span>Renda fixa, bolsa, fundos e exterior</span></a>
+      <a href="#marketing"><b>ELPIDA Marketing</b><span>Tráfego e conteúdo para o seu negócio</span></a>
     </div>
   </div>
 </section>
@@ -330,25 +370,26 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
     <div class="sh">
       <div>
         <h2>Oportunidades de investimento</h2>
-        <p class="lead-p">Imóveis comprados abaixo do valor de mercado, com reforma orçada e preço de revenda estimado por comparáveis do bairro.</p>
+        <p class="lead-p">Leilões, retomadas de banco, imóveis abaixo do preço no mercado e imóveis para renda. Cada um analisado pela Calculadora ELPIDA: custos, IR, prazo, teste de estresse e comparação com a renda fixa.</p>
         <p class="sample">Lotes ELP são ilustrativos. Os imóveis Caixa nº 3156115 e 3156116 são leilões reais, com dados do anúncio público e análise estimada pela ELPIDA.</p>
       </div>
       <div class="filters" role="group" aria-label="Filtrar oportunidades">
         <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
         <button class="chip" data-f="leilao" aria-pressed="false">Leilão</button>
-        <button class="chip" data-f="banco" aria-pressed="false">Retomada bancária</button>
-        <button class="chip" data-f="direta" aria-pressed="false">Venda direta</button>
+        <button class="chip" data-f="banco" aria-pressed="false">Retomada</button>
+        <button class="chip" data-f="mercado" aria-pressed="false">Mercado</button>
+        <button class="chip" data-f="renda" aria-pressed="false">Renda de aluguel</button>
         <select id="sort" aria-label="Ordenar">
-          <option value="roi">Maior lucro %</option>
-          <option value="inv">Menor investimento</option>
+          <option value="tir">Maior TIR ao ano</option>
+          <option value="inv">Menor capital</option>
           <option value="m">Menor prazo</option>
         </select>
       </div>
     </div>
     <div class="grid3" id="lots"></div>
     <div class="math">
-      <div><p class="disp">Por que mostramos o lucro líquido, e não o bruto</p><p class="mut" style="margin-top:6px;font-size:15px">Exemplo: comprar por R$ 200 mil, reformar com R$ 25 mil e vender por R$ 280 mil.</p></div>
-      <div><p class="mut" style="font-size:14px">Conta simples</p><p class="n mut" id="mathA"></p><p class="mut" style="font-size:14px">Ignora ITBI, registro, manutenção, corretagem e IR</p></div>
+      <div><p class="disp">Por que mostramos o lucro líquido, e não o bruto</p><p class="mut" style="margin-top:6px;font-size:15px">Exemplo: comprar por R$ 200 mil, reformar com R$ 25 mil e vender por R$ 280 mil.</p><a href="calculadora.html" style="display:inline-block;margin-top:10px;font-weight:700;color:var(--gold)">Simule o seu imóvel na Calculadora ELPIDA →</a></div>
+      <div><p class="mut" style="font-size:14px">Conta simples</p><p class="n mut" id="mathA"></p><p class="mut" style="font-size:14px">Ignora ITBI, registro, custo parado, corretagem e IR</p></div>
       <div><p class="mut" style="font-size:14px">Conta ELPIDA, em 6 meses</p><p class="n" style="color:var(--up)" id="mathB"></p><p class="mut" style="font-size:14px" id="mathC"></p></div>
     </div>
   </div>
@@ -414,23 +455,75 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
 </section>
 
 <section class="band" id="investimentos">
-  <div class="wrap inv">
-    <div>
-      <h2>Patrimônio em tijolo e em papel</h2>
-      <p class="lead-p">Nem todo capital deve ir para um imóvel. A parte que precisa de liquidez fica em renda fixa; a que busca renda vai para fundos imobiliários; a que aceita prazo vai para as oportunidades.</p>
-      <div class="filters" role="group" aria-label="Perfil" style="margin-top:22px">
-        <button class="chip" data-p="0" aria-pressed="false">Conservador</button>
-        <button class="chip" data-p="1" aria-pressed="true">Moderado</button>
-        <button class="chip" data-p="2" aria-pressed="false">Arrojado</button>
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <h2>Mercado de capitais, do Tesouro à bolsa</h2>
+        <p class="lead-p">Renda fixa, ações, fundos imobiliários, ETFs, BDRs, fundos, previdência e exterior em uma carteira que conversa com o seu patrimônio em imóveis.</p>
       </div>
-      <div class="fld" style="margin-top:18px"><label for="ia">Capital disponível <b id="iao"></b></label><input type="range" id="ia" min="50000" max="2000000" step="10000" value="300000"></div>
-      <a class="btn btn-gold" href="#contato">Montar minha carteira</a>
+      <a class="btn btn-gold" href="#contato">Agendar análise de carteira</a>
     </div>
-    <div>
-      <div class="stack" id="stk" aria-hidden="true"></div>
-      <div class="bk" id="bk"></div>
-      <p class="note">Alocação ilustrativa, não é recomendação. Produtos financeiros distribuídos por parceiro credenciado na CVM, após análise do seu perfil de investidor.</p>
+    <div class="inv">
+      <div class="panel">
+        <h3 style="margin-bottom:6px">Como ficaria a sua carteira</h3>
+        <div class="filters" role="group" aria-label="Perfil" style="margin-top:12px">
+          <button class="chip" data-p="0" aria-pressed="false">Conservador</button>
+          <button class="chip" data-p="1" aria-pressed="true">Moderado</button>
+          <button class="chip" data-p="2" aria-pressed="false">Arrojado</button>
+        </div>
+        <div class="fld" style="margin-top:18px"><label for="ia">Patrimônio a investir <b id="iao"></b></label><input type="range" id="ia" min="50000" max="3000000" step="10000" value="400000"></div>
+        <div class="stack" id="stk" aria-hidden="true"></div>
+        <div class="alloc" id="bk"></div>
+      </div>
+      <div class="univ" id="univ"></div>
     </div>
+    <ol class="route" style="margin-top:36px">
+      <li><b>Perfil de investidor</b><p>Questionário de suitability: objetivo, prazo e tolerância a perdas.</p></li>
+      <li><b>Raio-x da carteira</b><p>Analisamos o que você já tem em bancos e corretoras, inclusive taxas escondidas.</p></li>
+      <li><b>Proposta</b><p>Carteira por classe de ativo, integrada aos seus imóveis e ao seu caixa.</p></li>
+      <li><b>Execução</b><p>Aplicações feitas em corretora parceira, em seu nome e sob a sua custódia.</p></li>
+      <li><b>Acompanhamento</b><p>Relatório mensal e rebalanceamento quando o mercado muda.</p></li>
+    </ol>
+    <p class="note">Alocações ilustrativas, não são recomendação. Atendimento por profissional certificado, com ativos custodiados em instituição autorizada pela CVM e pelo Banco Central. Rentabilidade passada não garante rentabilidade futura; renda variável pode ter perdas.</p>
+  </div>
+</section>
+
+<section class="band" id="marketing" style="background:var(--surf)">
+  <div class="wrap">
+    <div class="mk">
+      <div>
+        <h2>ELPIDA Marketing</h2>
+        <p class="lead-p" style="font-size:19px;color:var(--ink)">O mesmo motor que traz os nossos clientes, trabalhando para imobiliárias, corretores, construtoras e negócios locais.</p>
+        <p class="lead-p" style="margin-top:10px">Tráfego pago, conteúdo e atendimento no WhatsApp montados como um funil só, medido do anúncio até a venda. Sem relatório de curtidas.</p>
+        <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
+          <a class="btn btn-gold" href="#contato" data-obj="Marketing para meu negócio">Quero um diagnóstico gratuito</a>
+          <a class="btn btn-out" href="#planos">Ver planos</a>
+        </div>
+      </div>
+      <div class="funnel" aria-label="Funil de aquisição medido pela ELPIDA Marketing">
+        <p class="fh">O funil que medimos, etapa por etapa</p>
+        <div class="fs" style="--w:100%"><span class="fb">Anúncio</span><span class="fm">CPM e taxa de clique</span></div>
+        <div class="fs" style="--w:86%"><span class="fb">Reels e conteúdo</span><span class="fm">Retenção nos 3 primeiros segundos</span></div>
+        <div class="fs" style="--w:72%"><span class="fb">Direct e WhatsApp</span><span class="fm">Custo por conversa</span></div>
+        <div class="fs" style="--w:58%"><span class="fb">Atendimento</span><span class="fm">Resposta em até 5 minutos</span></div>
+        <div class="fs" style="--w:44%"><span class="fb">Visita</span><span class="fm">Custo por visita</span></div>
+        <div class="fs last" style="--w:32%"><span class="fb">Venda</span><span class="fm">Custo por venda e ROI</span></div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:40px">
+      <div class="svk"><b>Tráfego pago</b><p>Campanhas no Instagram, Facebook e Google para gerar conversas no WhatsApp, não só cliques.</p></div>
+      <div class="svk"><b>Reels e conteúdo</b><p>Roteiro, gravação e edição. Conteúdo que mostra o imóvel, a conta e a autoridade de quem vende.</p></div>
+      <div class="svk"><b>Funil Instagram → WhatsApp</b><p>Bio, destaques, respostas automáticas e scripts de atendimento para não perder lead.</p></div>
+      <div class="svk"><b>Sites e páginas de captura</b><p>Páginas como esta, com simuladores e captação integrada ao WhatsApp.</p></div>
+      <div class="svk"><b>CRM e automação</b><p>Cada lead com origem, etapa e próximo passo. Você sabe qual anúncio vendeu.</p></div>
+      <div class="svk"><b>Lançamentos imobiliários</b><p>Pré-lançamento, lista de espera e campanha de vendas para construtoras e loteadoras.</p></div>
+    </div>
+    <div id="planos" class="plans">
+      <div class="plan"><b>Presença</b><p class="pv">R$ 1.900<small>/mês</small></p><ul><li>12 posts e 8 Reels por mês</li><li>Otimização de perfil e destaques</li><li>Roteiros de atendimento no WhatsApp</li></ul></div>
+      <div class="plan hl"><b>Performance</b><p class="pv">R$ 3.900<small>/mês</small></p><ul><li>Tudo do Presença</li><li>Gestão de tráfego pago</li><li>Funil, CRM e relatório semanal de custo por lead e por venda</li></ul></div>
+      <div class="plan"><b>Lançamento</b><p class="pv">Sob proposta</p><ul><li>Campanha de 60 a 120 dias</li><li>Página do empreendimento</li><li>Lista de espera e equipe de pré-atendimento</li></ul></div>
+    </div>
+    <p class="note">Valores ilustrativos. Verba de anúncios paga direto às plataformas, à parte.</p>
   </div>
 </section>
 
@@ -452,8 +545,9 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
           <option>Comprar imóvel para morar</option>
           <option>Financiamento imobiliário</option>
           <option>Consórcio</option>
-          <option>Investimentos financeiros</option>
+          <option>Investimentos (renda fixa, bolsa, fundos)</option>
           <option>Vender meu imóvel</option>
+          <option>Marketing para meu negócio</option>
         </select>
       </label>
       <label>Faixa de valor
@@ -475,9 +569,9 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
     <div class="fg">
       <div><b class="disp" style="font-size:22px">ELPIDA</b>Imóveis, crédito e investimentos em Limeira e região.</div>
       <div><b>Atendimento</b>Limeira, SP<br>WhatsApp (19) 99999-0000<br>Seg. a sáb., 8h às 19h</div>
-      <div><b>Soluções</b>Oportunidades · Imóveis · Crédito imobiliário · Consórcio · Investimentos</div>
+      <div><b>Soluções</b>Oportunidades · Calculadora · Imóveis · Crédito imobiliário · Consórcio · Investimentos · Marketing</div>
     </div>
-    <p class="legal">CRECI e dados de contato ilustrativos. Valores de lucro são estimativas baseadas em premissas e não constituem promessa de rentabilidade. Leilões envolvem riscos de ocupação, débitos e prazo de imissão na posse; leia o edital. Crédito sujeito à análise. Consórcio operado por administradora autorizada pelo Banco Central. Investimentos financeiros via parceiro credenciado na CVM.</p>
+    <p class="legal">CRECI e dados de contato ilustrativos. Valores de lucro são estimativas baseadas em premissas e não constituem promessa de rentabilidade. Leilões envolvem riscos de ocupação, débitos e prazo de imissão na posse; leia o edital. Crédito sujeito à análise. Consórcio operado por administradora autorizada pelo Banco Central. Investimentos com ativos custodiados em instituição autorizada; rentabilidade passada não garante rentabilidade futura.</p>
   </div>
 </footer>
 
@@ -487,59 +581,115 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
 
 <script>
 {
-const WA='5519999990000', CDI=0.13;
+const WA='5519999990000';
 const brl=v=>Math.round(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=(v,d=1)=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 const $=s=>document.querySelector(s);
-const TIPO={leilao:'Leilão',banco:'Retomada bancária',direta:'Venda direta'};
+const fdt=iso=>new Date(iso).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',','');
 const t0=Date.now();
-const D=[
- {id:'ELP-031',tipo:'leilao',sub:'Leilão extrajudicial, 2ª praça',titulo:'Casa térrea com edícula',bairro:'Vila Cláudia',end:'Rua ilustrativa, 100',area:142,dorm:3,vagas:2,kind:'casa',seed:7,tags:['Banco','Leilão extrajudicial','Financiável'],C:200000,R:30000,V:310000,m:6,mensal:450,deb:0,aval:286000,dias:3.6,ocup:'Desocupado',risco:'Baixo',obra:'telhado, piso, cozinha e pintura geral',doc:'Matrícula sem ônus além da alienação fiduciária'},
- {id:'3156115',ref:1,tipo:'leilao',sub:'Leilão SFI da Caixa (Lei 9.514), análise no valor da 2ª praça',titulo:'Apartamento em leilão',bairro:'Fazenda Duas Barras',end:'Av. Pedro Perissotto, 2125, apto 401, bloco 10',kind:'apto',seed:12,tags:['Caixa','FGTS','Leilão SFI'],p1:['2027-01-26T10:00:00-03:00',249682.59],p2:['2027-02-01T10:00:00-03:00',190698.56],C:190698.56,R:12000,V:249682.59,m:8,mensal:550,deb:0,aval:249682.59,ocup:'A confirmar no edital',risco:'Médio',obra:'pintura, piso e revisão elétrica (estimativa sem vistoria)',doc:'Propriedade consolidada em nome da Caixa',nota:'Venda estimada igual à avaliação da Caixa. Confirmar com comparáveis do condomínio.'},
- {id:'3156116',ref:1,tipo:'leilao',sub:'Leilão SFI da Caixa (Lei 9.514), análise no valor da 2ª praça',titulo:'Casa em leilão',bairro:'Vila Cláudia',end:'Rua Alagoas, 730, lotes 10 e 11, quadra 33',kind:'sobrado',seed:41,tags:['Caixa','Leilão SFI'],p1:['2027-01-26T10:00:00-03:00',1660000],p2:['2027-02-01T10:00:00-03:00',1315707.10],C:1315707.10,R:60000,V:1660000,m:8,mensal:1500,deb:0,aval:1660000,ocup:'A confirmar no edital',risco:'Médio',obra:'revisão geral e pintura (estimativa sem vistoria)',doc:'Propriedade consolidada em nome da Caixa',nota:'Venda estimada igual à avaliação da Caixa. Confirmar com comparáveis do bairro.'},
- {id:'ELP-029',tipo:'direta',sub:'Venda direta, herdeiros com urgência',titulo:'Casa 3 dorm. para modernizar',bairro:'Jardim Glória',end:'Rua ilustrativa, 250',area:118,dorm:3,vagas:2,kind:'casa',seed:21,tags:['Venda direta','Aceita financiamento'],C:200000,R:25000,V:280000,m:6,mensal:600,deb:0,ocup:'Desocupado',risco:'Baixo',obra:'banheiros, elétrica e fachada',doc:'Inventário concluído, escritura pronta para lavrar'},
- {id:'ELP-025',tipo:'direta',sub:'Venda direta, abaixo da avaliação',titulo:'Sobrado comercial e residencial',bairro:'Centro',end:'Rua ilustrativa, 480',area:240,dorm:4,vagas:2,kind:'sobrado',seed:4,tags:['Venda direta','Uso misto'],C:320000,R:55000,V:470000,m:7,mensal:700,deb:0,ocup:'Desocupado',risco:'Médio',obra:'adequação do térreo para loja e pintura',doc:'Regular, com área construída a averbar'},
- {id:'ELP-024',tipo:'banco',sub:'Imóvel retomado, venda direta do banco',titulo:'Apartamento 2 dorm. com sacada',bairro:'Jardim Morro Azul',end:'Rua ilustrativa, 75',area:62,dorm:2,vagas:1,kind:'apto',seed:12,tags:['Venda direta','FGTS','Financiável'],C:168000,R:18000,V:235000,m:5,mensal:650,deb:0,aval:221000,ocup:'Desocupado',risco:'Baixo',obra:'piso, pintura e armários',doc:'Banco quita débitos anteriores à venda'}
-];
-D.forEach(d=>{if(d.tipo==='leilao'&&!d.p2){const dt=new Date(t0+d.dias*864e5);dt.setUTCHours(13,0,0,0);d.p2=[dt.toISOString(),d.C];d.p1=[new Date(+dt-6*864e5).toISOString(),d.aval]}});
-const HOMES=[
- {t:'Casa 3 dorm. com piscina',b:'Jardim Morro Azul',p:690000,a:210,d:3,v:3,kind:'casa',seed:51},
- {t:'Apartamento 2 dorm. mobiliado',b:'Centro',p:320000,a:68,d:2,v:1,kind:'apto',seed:3},
- {t:'Sobrado 4 dorm. em condomínio',b:'Vila Cláudia',p:1150000,a:320,d:4,v:4,kind:'sobrado',seed:28},
- {t:'Casa térrea 2 dorm.',b:'Vila Queiroz',p:265000,a:90,d:2,v:1,kind:'casa',seed:14},
- {t:'Apartamento 3 dorm. com varanda',b:'Parque Egisto Ragazzo',p:455000,a:88,d:3,v:2,kind:'apto',seed:38},
- {t:'Casa 3 dorm. reformada',b:'Jardim Glória',p:380000,a:130,d:3,v:2,kind:'casa',seed:9}
-];
+const CAT={leilao:'Leilão',banco:'Retomada de banco',mercado:'Oportunidade de mercado',renda:'Renda de aluguel'};
 
-function calc(d){
- const {C,R,V,m}=d;
- const leil=d.tipo==='leilao'?C*.05:0, itbi=C*.02, reg=C*.015, deb=d.deb||0;
- const aq=leil+itbi+reg+deb, cont=R*.1, man=m*d.mensal, cor=V*.06;
- const inv=C+aq+R+cont+man, bruto=V-cor-inv, ir=Math.max(0,bruto)*.15, liq=bruto-ir;
- const roi=liq/inv, aa=roi>-1?Math.pow(1+roi,12/m)-1:-1;
- const dd=m*30, al=dd<=180?.225:dd<=360?.2:dd<=720?.175:.15;
- const cdi=(Math.pow(1+CDI,m/12)-1)*(1-al);
- return {C,R,V,m,leil,itbi,reg,deb,aq,cont,man,cor,inv,bruto,ir,liq,roi,aa,cdi,simples:(V-C-R)/(C+R)};
+/* Motor da Calculadora ELPIDA: mesmas funções de calculadora.html */
+function loan(P,i,n,sis){
+  n=Math.max(1,Math.round(n));const pay=[],int=[],bal=[P];let b=P;
+  const pm=sis==="price"?(i?P*i/(1-Math.pow(1+i,-n)):P/n):0;
+  for(let k=1;k<=n;k++){
+    const it=b*i;let am,pg;
+    if(sis==="price"){pg=pm;am=pg-it}else{am=P/n;pg=am+it}
+    b=Math.max(0,b-am);pay.push(pg);int.push(it);bal.push(b);
+  }
+  return{pay,int,bal};
 }
-function maxBid(d,target){
- let lo=0,hi=d.V;
- for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(calc({...d,C:mid}).aa>=target)lo=mid;else hi=mid}
- return Math.floor(lo/1000)*1000;
+function irr(fl){
+  const npv=r=>{let s=0;for(let k=0;k<fl.length;k++)s+=fl[k]/Math.pow(1+r,k);return s};
+  let lo=-0.3,hi=1;const a=npv(lo),b=npv(hi);
+  if(!isFinite(a)||!isFinite(b)||a*b>0)return null;
+  for(let i=0;i<80;i++){const m=(lo+hi)/2,v=npv(m);(v>0)===(a>0)?lo=m:hi=m}
+  return(lo+hi)/2;
 }
-function verdict(r){
- if(r.liq<=0)return ['var(--down)','Prejuízo estimado: não recomendado'];
- if(r.roi>=r.cdi*2)return ['var(--up)',`Rende ${(r.roi/r.cdi).toLocaleString('pt-BR',{maximumFractionDigits:1})}x o CDI líquido no período`];
- if(r.roi>=r.cdi)return ['var(--warn)','Supera o CDI, mas com margem apertada para o risco'];
- return ['var(--down)','Rende menos que o CDI: não compensa o risco'];
+function gcap(g){if(g<=0)return 0;let r=0,lo=0;for(const[hi,a]of[[5e6,.15],[1e7,.175],[3e7,.2],[1e15,.225]]){if(g>lo)r+=(Math.min(g,hi)-lo)*a;lo=hi}return r}
+function calc(p){
+  const N=Math.max(1,Math.round(p.estr==="aluguel"?p.hor:p.prazo+p.ocup));
+  const ini=Math.round(p.ini+p.ocup);
+  const acq=p.lance*(p.leil+p.reg)/100+Math.max(p.lance,p.venal)*p.itbi/100;
+  const base=p.lance+acq+p.reforma+p.div+p.jur;
+  let L=null,fee=0,setup=0,P=0;
+  if(p.pag==="financiado"){
+    P=p.lance*(1-p.entf/100);
+    L=loan(P,Math.pow(1+p.txf/100,1/12)-1,p.nf,p.sis);fee=p.seg;setup=p.tar;
+  }else if(p.pag==="parcelado"){
+    P=p.lance*(1-p.entp/100);
+    L=loan(P,p.txp/100,p.np,"price");
+  }
+  const entry=p.lance-P;
+  const flow=new Array(N+1).fill(0);
+  flow[0]=-(entry+acq+p.reforma+p.div+p.jur+setup);
+  const rent=p.alug*(1-p.vac/100)*(1-p.adm/100)*(1-p.iral/100);
+  let credit=setup,hold=0;
+  for(let k=1;k<=N;k++){
+    let f=0;
+    if(L&&k<=L.pay.length){f-=L.pay[k-1]+fee;credit+=L.int[k-1]+fee}
+    if(p.estr==="aluguel"){
+      if(k>ini)f+=rent-p.manut;else{f-=p.mens;hold+=p.mens}
+    }else{f-=p.mens;hold+=p.mens}
+    flow[k]=f;
+  }
+  let cum=0,mn=0;
+  for(let k=0;k<=N;k++){cum+=flow[k];mn=Math.min(mn,cum)}
+  const cap=Math.max(-mn,1);
+  const bal=L?(N>=L.pay.length?0:L.bal[N]):0;
+  const liq=p.venda*(1-p.corr/100),bir=p.lance+acq+p.reforma*p.nfp/100+p.div+p.jur,gain=liq-bir,irv=p.trib==="pj"?p.venda*p.pjt/100:gcap(gain);
+  const sale=liq-bal-irv;
+  flow[N]+=sale;
+  const lucro=flow.reduce((a,b)=>a+b,0);
+  const first=L&&ini<L.pay.length?L.pay[ini]+fee:0;
+  return{N,acq,base,cap,lucro,roi:lucro/cap,flow,tir:irr(flow),credit,hold,P,bal,entry,rent,irv,
+    cf1:rent-p.manut-first,first,yld:base?(rent-p.manut)*12/base:0,ini};
 }
-function wrow(l,v,x,t,S){return `<div class="wr ${t}"><span class="wl">${l}</span><span class="wt"><i style="margin-left:${x/S*100}%;width:${Math.max(v/S*100,.5)}%"></i></span><span class="wv">${brl(v)}</span></div>`}
-function wf(r){
- const rows=[['Compra',r.C,'b'],['Taxas de compra',r.aq,'c'],['Reforma + reserva',r.R+r.cont,'c'],[`Manutenção ${r.m}m`,r.man,'c'],['Corretagem venda',r.cor,'c'],['IR sobre ganho',r.ir,'c']];
- const tot=r.inv+r.cor+r.ir, S=Math.max(r.V,tot); let x=0;
- let h=rows.map(([l,v,t])=>{const s=wrow(l,v,x,t,S);x+=v;return s}).join('');
- h+=r.liq>=0?wrow('Lucro líquido',r.liq,x,'p',S):wrow('Prejuízo',-r.liq,r.V,'n',S);
- return h+wrow('Venda estimada',r.V,0,'v',S);
+function solve(f,lo,hi){for(let i=0;i<40;i++){const m=(lo+hi)/2;f(m)>0?hi=m:lo=m}return(lo+hi)/2}
+function monthly(roi,n){return roi>-1?Math.pow(1+roi,1/n)-1:-1}
+
+const BASE={tipo:'leilao',estr:'revenda',pag:'avista',lance:0,aval:0,venda:0,leil:5,itbi:3,venal:0,reg:1.5,reforma:0,div:0,jur:0,ocup:0,mens:0,prazo:6,alug:0,vac:8,adm:8,iral:10,manut:150,ini:3,hor:60,entf:30,txf:11.5,nf:360,sis:'sac',seg:120,tar:3000,entp:30,np:24,txp:.5,corr:6,trib:'pf',nfp:100,pjt:5.9,rf:.8,rv:1,meta:20};
+const norm=x=>{const p={...BASE,...x};if(p.tipo==='comum'){p.leil=0;p.div=0;p.ocup=0}return p};
+const oc=(c,r,n)=>c*(Math.pow(1+r,n)-1);
+function stress(p){const sp={...p,reforma:p.reforma*1.2,venda:p.venda*.9};if(p.estr==='aluguel'){sp.alug=p.alug*.85;sp.ini=p.ini+3}else{sp.prazo=Math.ceil(p.prazo*1.5);if(p.tipo==='leilao')sp.ocup=p.ocup+3}if(p.pag==='financiado')sp.txf=p.txf+3;return calc(sp)}
+function an(p){
+ const b=calc(p), ocf=oc(b.cap,p.rf/100,b.N), s=stress(p); let v,k;
+ if(b.lucro<=0){v='Dá prejuízo neste cenário';k='bad'}
+ else if(s.lucro<=0){v='Lucra na base, mas perde se der errado';k='warn'}
+ else if(b.lucro<ocf){v='Lucra menos que a renda fixa';k='bad'}
+ else{v='Fecha na conta base e no estresse';k='ok'}
+ return {b,ocf,s,v,k,aa:b.tir===null?null:Math.pow(1+b.tir,12)-1};
 }
+const KC={ok:['var(--up)','#55C991'],warn:['var(--warn)','#E2A64B'],bad:['var(--down)','#E8806F']};
+function lmax(p){const f=l=>p.meta/100-calc({...p,lance:l}).roi;return f(0)>0?null:solve(f,0,Math.max(p.venda*2,1))}
+function lemp(p){const g=l=>{const q=calc({...p,lance:l});return oc(q.cap,p.rf/100,q.N)-q.lucro};return g(0)>0?null:solve(g,0,Math.max(p.venda*2,1))}
+function vmin(p){return calc({...p,venda:0}).lucro>0?0:solve(v=>calc({...p,venda:v}).lucro,0,Math.max(p.venda*3,1))}
+const calcURL=p=>'calculadora.html?'+new URLSearchParams(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,typeof v==='number'?Math.round(v*100)/100:v]))).toString();
+
+const D=[
+ {id:'ELP-031',cat:'leilao',sub:'Leilão extrajudicial, 2ª praça',titulo:'Casa térrea com edícula',bairro:'Vila Cláudia',end:'Rua ilustrativa, 100',area:142,dorm:3,vagas:2,kind:'casa',seed:7,tags:['Banco','Leilão extrajudicial','Financiável'],dias:3.6,ocupS:'Desocupado',risco:'Baixo',obra:'telhado, piso, cozinha e pintura geral',doc:'Matrícula sem ônus além da alienação fiduciária',
+  p:{tipo:'leilao',lance:175000,aval:286000,venda:310000,reforma:30000,jur:3000,mens:450,prazo:6}},
+ {id:'3156115',ref:1,cat:'leilao',sub:'Leilão SFI da Caixa (Lei 9.514), análise no valor da 2ª praça',titulo:'Apartamento em leilão',bairro:'Fazenda Duas Barras',end:'Av. Pedro Perissotto, 2125, apto 401, bloco 10',kind:'apto',seed:12,tags:['Caixa','FGTS','Leilão SFI'],p1:['2027-01-26T10:00:00-03:00',249682.59],p2:['2027-02-01T10:00:00-03:00',190698.56],ocupS:'A confirmar no edital',risco:'Médio',obra:'pintura, piso e revisão elétrica (estimativa sem vistoria)',doc:'Propriedade consolidada em nome da Caixa',nota:'Venda estimada igual à avaliação da Caixa e 2 meses de desocupação. Confirmar no edital e com comparáveis do condomínio.',
+  p:{tipo:'leilao',lance:190698.56,aval:249682.59,venda:249682.59,reforma:12000,jur:4000,ocup:2,mens:550,prazo:6}},
+ {id:'3156116',ref:1,cat:'leilao',sub:'Leilão SFI da Caixa (Lei 9.514), análise no valor da 2ª praça',titulo:'Casa em leilão',bairro:'Vila Cláudia',end:'Rua Alagoas, 730, lotes 10 e 11, quadra 33',kind:'sobrado',seed:41,tags:['Caixa','Leilão SFI'],p1:['2027-01-26T10:00:00-03:00',1660000],p2:['2027-02-01T10:00:00-03:00',1315707.10],ocupS:'A confirmar no edital',risco:'Médio',obra:'revisão geral e pintura (estimativa sem vistoria)',doc:'Propriedade consolidada em nome da Caixa',nota:'Venda estimada igual à avaliação da Caixa e 2 meses de desocupação. Confirmar no edital e com comparáveis do bairro.',
+  p:{tipo:'leilao',lance:1315707.10,aval:1660000,venda:1660000,reforma:60000,jur:8000,ocup:2,mens:1500,prazo:6}},
+ {id:'ELP-024',cat:'banco',sub:'Imóvel retomado, venda direta do banco',titulo:'Apartamento 2 dorm. com sacada',bairro:'Jardim Morro Azul',end:'Rua ilustrativa, 75',area:62,dorm:2,vagas:1,kind:'apto',seed:12,tags:['Venda direta','FGTS','Financiável'],ocupS:'Desocupado',risco:'Baixo',obra:'piso, pintura e armários',doc:'Banco quita débitos anteriores à venda',
+  p:{tipo:'comum',lance:148000,aval:221000,venda:235000,reforma:18000,jur:1500,mens:650,prazo:5}},
+ {id:'ELP-029',cat:'mercado',sub:'À venda no mercado, herdeiros com urgência',titulo:'Casa 3 dorm. para modernizar',bairro:'Jardim Glória',end:'Rua ilustrativa, 250',area:118,dorm:3,vagas:2,kind:'casa',seed:21,tags:['Mercado','20% abaixo do bairro','Aceita financiamento'],ocupS:'Desocupado',risco:'Baixo',obra:'banheiros, elétrica e fachada',doc:'Inventário concluído, escritura pronta para lavrar',
+  p:{tipo:'comum',lance:200000,aval:250000,venda:280000,reforma:25000,mens:600,prazo:6}},
+ {id:'ELP-025',cat:'mercado',sub:'À venda no mercado, proprietário mudou de cidade',titulo:'Sobrado comercial e residencial',bairro:'Centro',end:'Rua ilustrativa, 480',area:240,dorm:4,vagas:2,kind:'sobrado',seed:4,tags:['Mercado','Uso misto'],ocupS:'Desocupado',risco:'Médio',obra:'adequação do térreo para loja e pintura',doc:'Regular, com área construída a averbar',
+  p:{tipo:'comum',lance:285000,aval:400000,venda:470000,reforma:55000,mens:700,prazo:7}},
+ {id:'ELP-033',cat:'mercado',sub:'Terreno com casa antiga, projeto aprovado',titulo:'Terreno para 2 sobrados',bairro:'Vila Queiroz',end:'Rua ilustrativa, 32',area:300,kind:'casa',seed:45,tags:['Mercado','Construir e vender'],ocupS:'Desocupado',risco:'Médio',obra:'demolição e construção de 2 sobrados de 110 m²',doc:'Projeto aprovado na prefeitura, matrícula regular',
+  p:{tipo:'comum',lance:250000,aval:300000,venda:1020000,reforma:470000,jur:12000,mens:500,prazo:14}},
+ {id:'ELP-035',cat:'renda',sub:'Prédio com 8 kitnets alugadas, perto da Unicamp',titulo:'Prédio de kitnets',bairro:'região da Unicamp',end:'Rua ilustrativa, 900',area:260,dorm:8,kind:'apto',seed:52,tags:['Renda','8 unidades','Alta procura'],ocupS:'7 de 8 alugadas',risco:'Baixo',obra:'pintura e troca de chuveiros',doc:'Regular, com habite-se',nota:'Venda em 5 anos estimada com valorização de cerca de 2% ao ano.',
+  p:{tipo:'comum',estr:'aluguel',lance:620000,aval:680000,venda:760000,reforma:35000,mens:1400,alug:10000,vac:8,adm:8,iral:10,manut:400,ini:2,hor:60}},
+ {id:'ELP-036',cat:'renda',sub:'Sala comercial com inquilino e contrato de 5 anos',titulo:'Sala comercial alugada',bairro:'Centro',end:'Rua ilustrativa, 1200, sala 34',area:48,vagas:1,kind:'apto',seed:60,tags:['Renda','Inquilino desde 2021'],ocupS:'Alugada',risco:'Baixo',obra:'nenhuma',doc:'Regular, contrato registrado',nota:'Venda em 5 anos estimada com valorização de cerca de 2% ao ano.',
+  p:{tipo:'comum',estr:'aluguel',lance:210000,aval:240000,venda:265000,reforma:0,mens:450,alug:2400,vac:5,adm:8,iral:10,manut:0,ini:0,hor:60}}
+];
+D.forEach(d=>{d.P=norm(d.p);if(d.cat==='leilao'&&!d.p2){const dt=new Date(t0+d.dias*864e5);dt.setUTCHours(13,0,0,0);d.p2=[dt.toISOString(),d.P.lance];d.p1=[new Date(+dt-6*864e5).toISOString(),d.P.aval]}});
+
 function rnd(seed){let s=seed*9301+49297;return()=>{s=s*16807%2147483647;return (s%10000)/10000}}
 function facade(seed,kind,cls){
  const r=rnd(seed), pick=a=>a[Math.floor(r()*a.length)];
@@ -561,120 +711,155 @@ function facade(seed,kind,cls){
  }
  return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" class="${cls||''}" aria-hidden="true"><defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DDB4"/><stop offset="1" stop-color="#FBF3E4"/></linearGradient></defs><rect width="400" height="240" fill="url(#sk${seed})"/><circle cx="${300+r()*60}" cy="52" r="20" fill="#F7C873"/><path d="M0 170 Q100 ${130+r()*20} 200 160 T400 150 V240 H0z" fill="#C9D3AE"/>${tree(tr,1)}${b}${tree(340,.8)}<rect y="200" width="400" height="12" fill="#8FA86C"/><rect y="212" width="400" height="28" fill="#D8D0C0"/></svg>`;
 }
-const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const fdt=iso=>new Date(iso).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',','');
+
+
 function status(d){
- if(d.tipo!=='leilao')return [d.tipo==='banco'?'Venda direta do banco · aceita proposta':'Aceita proposta','',''];
- const nx=[d.p1,d.p2].find(p=>new Date(p[0])>Date.now())||d.p2, ms=new Date(nx[0])-Date.now();
+ if(d.cat==='renda')return [`Aluguel de ${brl(d.P.alug)}/mês`,'',''];
+ if(d.cat==='mercado')return ['À venda no mercado · aceita proposta','',''];
+ if(d.cat==='banco')return ['Venda direta do banco · aceita proposta','',''];
+ const nx=[d.p1,d.p2].find(x=>new Date(x[0])>Date.now())||d.p2, ms=new Date(nx[0])-Date.now();
  if(ms<=0)return ['Leilão encerrado','',''];
- const dd=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5), lab=nx===d.p1?'1ª praça':'2ª praça';
- return [`${lab}: ${fdt(nx[0])}`, dd<7?`faltam ${dd}d ${hh}h`:`faltam ${dd} dias`, dd<7?'hot':''];
+ const dd=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5);
+ return [`${nx===d.p1?'1ª':'2ª'} praça: ${fdt(nx[0])}`, dd<7?`faltam ${dd}d ${hh}h`:`faltam ${dd} dias`, dd<7?'hot':''];
 }
-function tone(r){const q=r.roi/r.cdi;return r.liq<=0||q<1?['var(--down)','Abaixo do CDI neste preço','#E8806F']:q<2?['var(--warn)','Margem apertada','#E2A64B']:['var(--up)','Passa no teste ELPIDA','#55C991']}
-function photo(d,cls){return d.foto?`<img src="${d.foto}" alt="Foto do imóvel: ${d.titulo}, ${d.bairro}" loading="lazy">`:facade(d.seed,d.kind,cls)}
+const specs=d=>[d.area&&d.area+' m²',d.dorm&&d.dorm+(d.cat==='renda'?' unidades':' dorm.'),d.vagas&&d.vagas+(d.vagas>1?' vagas':' vaga')].filter(Boolean);
 function card(d){
- const r=calc(d), [st,left,hot]=status(d), [tc,tv,sc]=tone(r), mb=maxBid(d,.2);
- const disc=d.aval&&d.aval>d.C?`<span class="off">↓ ${Math.round((d.aval-d.C)/d.aval*100)}%</span>`:'';
- const spec=[d.area&&d.area+' m²',d.dorm&&d.dorm+' dorm.',d.vagas&&d.vagas+(d.vagas>1?' vagas':' vaga')].filter(Boolean);
- const pr=d.p2?`<div class="pracas">${[['1ª praça',d.p1],['2ª praça',d.p2]].map(([l,p])=>`<div class="${p[1]===d.C?'cur':''}"><span>${l}: ${fdt(p[0])}</span><b>${brl2(p[1])}</b></div>`).join('')}</div>`:'';
- return `<article class="lot"><div class="ph">${photo(d)}${d.ref?'<span class="tag">Leilão real · análise ELPIDA</span>':''}<span class="seal"><b style="color:${sc}">${r.liq>0?'+':''}${pct(r.roi)}</b><small>lucro líquido<br>em ${d.m} meses</small></span></div>
+ const P=d.P, A=an(P), b=A.b, [tc,sc]=KC[A.k], rent=P.estr==='aluguel';
+ const lm=rent?lemp(P):lmax(P), lw=d.cat==='leilao'?'Lance':'Oferta';
+ const [st,left,hot]=status(d), sp=specs(d);
+ const disc=P.aval>P.lance?`<span class="off">↓ ${Math.round((P.aval-P.lance)/P.aval*100)}%</span>`:'';
+ const pr=d.p2?`<div class="pracas">${[['1ª praça',d.p1],['2ª praça',d.p2]].map(([l,x])=>`<div class="${x[1]===P.lance?'cur':''}"><span>${l}: ${fdt(x[0])}</span><b>${brl2(x[1])}</b></div>`).join('')}</div>`:'';
+ const seal=rent?`<b style="color:${sc}">${pct(b.yld)}</b><small>renda líquida<br>ao ano</small>`:`<b style="color:${sc}">${b.lucro>0?'+':''}${pct(b.roi)}</b><small>retorno líquido<br>em ${b.N} meses</small>`;
+ const mid=rent?[['Aluguel líquido',brl(b.rent-P.manut)+'/mês'],['Lucro em 5 anos',brl(b.lucro)],['TIR ao ano',A.aa===null?'n/d':pct(A.aa)]]:[['Reforma est.',brl(P.reforma)],['Venda est.',brl(P.venda)],['Lucro líquido',brl(b.lucro)]];
+ return `<article class="lot"><div class="ph">${facade(d.seed,d.kind)}${d.ref?'<span class="tag">Leilão real · análise ELPIDA</span>':`<span class="tag">${CAT[d.cat]}</span>`}<span class="seal">${seal}</span></div>
  <div class="strip ${hot}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h8M5 9l5-5 4 4-5 5zM10 9l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>${st}</span>${left?`<b>${left}</b>`:''}</div>
  <div class="lb"><div class="tags">${d.tags.map(t=>`<span>${t}</span>`).join('')}</div>
- <div class="pricerow"><span class="price2">${brl2(d.C)}</span>${disc}</div>
+ <div class="pricerow"><span class="price2">${brl2(P.lance)}</span>${disc}</div>
  <div><h3>${d.titulo} em Limeira · ${d.bairro}</h3><p class="addr">${d.ref?'Caixa nº '+d.id:'Lote '+d.id} · ${d.end}</p></div>
- ${spec.length?`<div class="spec">${spec.map(x=>`<span>${x}</span>`).join('')}<span>${d.ocup}</span></div>`:''}${pr}
- <div class="elp"><p class="elp-h">Análise ELPIDA</p><dl class="money"><div><dt>Reforma est.</dt><dd>${brl(d.R)}</dd></div><div><dt>Venda est.</dt><dd>${brl(d.V)}</dd></div><div><dt>Lucro líquido</dt><dd style="color:${tc}">${brl(r.liq)}</dd></div></dl>
- <p class="vd" style="color:${tc}">${tv}</p><p class="mx">${d.tipo==='leilao'?'Lance':'Oferta'} máximo para 20% ao ano: <b>${mb>0?brl(mb):'inviável'}</b></p></div>
+ ${sp.length?`<div class="spec">${sp.map(x=>`<span>${x}</span>`).join('')}<span>${d.ocupS}</span></div>`:''}${pr}
+ <div class="elp"><p class="elp-h">Análise ELPIDA</p><dl class="money">${mid.map(([a,z],i)=>`<div><dt>${a}</dt><dd${i===2&&!rent?` style="color:${tc}"`:''}>${z}</dd></div>`).join('')}</dl>
+ <p class="vd" style="color:${tc}">${A.v}</p><p class="mx">${rent?'Preço máximo para superar a renda fixa':lw+' máximo para 20% de retorno'}: <b>${lm===null?'inviável':brl(lm)}</b></p></div>
  <div class="lf"><span class="risk r-${d.risco}">Risco ${d.risco.toLowerCase()}</span><button class="btn-line" data-open="${d.id}">Ver análise completa</button></div></div></article>`;
 }
-let filt='todos', sortBy='roi';
+let filt='todos', sortBy='tir';
 function renderLots(){
- const list=D.filter(d=>filt==='todos'||d.tipo===filt).map(d=>({d,r:calc(d)}));
- list.sort((a,b)=>sortBy==='roi'?b.r.roi-a.r.roi:sortBy==='inv'?a.r.inv-b.r.inv:a.d.m-b.d.m);
+ const list=D.filter(d=>filt==='todos'||d.cat===filt).map(d=>({d,A:an(d.P)}));
+ list.sort((a,b)=>sortBy==='tir'?(b.A.aa??-9)-(a.A.aa??-9):sortBy==='inv'?a.A.b.cap-b.A.b.cap:a.A.b.N-b.A.b.N);
  $('#lots').innerHTML=list.map(x=>card(x.d)).join('');
 }
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLots()});
 $('#sort').onchange=e=>{sortBy=e.target.value;renderLots()};
 
-// featured
-{const d=D.find(x=>x.id==='ELP-031'), r=calc(d), [c,v]=verdict(r);
- $('#feat').innerHTML=`<div class="feat-top"><div><p class="k">Lote em destaque · ${d.id} · ${d.bairro}</p><p style="font-size:18px;font-weight:700;margin-top:2px">${d.titulo}</p><p class="k">${TIPO[d.tipo]} · compra ${brl(d.C)} · venda est. ${brl(d.V)}</p></div><div style="text-align:right"><p class="big">+${pct(r.roi)}</p><p class="k">líquido em ${d.m} meses · ${pct(r.aa)} ao ano</p></div></div>
- <p class="k" style="margin-bottom:10px">Para onde vai cada real da venda</p><div class="wf">${wf(r)}</div>
- <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px"><span style="color:${c};font-weight:700;font-size:14px">${v}</span><button class="btn btn-out" data-open="${d.id}" style="min-height:40px">Ver análise completa</button></div>`;}
-// math example
-{const r=calc({tipo:'direta',C:200000,R:25000,V:280000,m:6,mensal:600,deb:0});
- $('#mathA').textContent=pct(r.simples); $('#mathB').textContent=pct(r.roi);
- $('#mathC').textContent=`${brl(r.liq)} no bolso. O mesmo negócio comprado em leilão cai para ${pct(calc({tipo:'leilao',C:200000,R:25000,V:280000,m:6,mensal:600,deb:0}).roi)}.`;}
+/* cascatas */
+function wrow(l,v,x,t,S){return `<div class="wr ${t}"><span class="wl">${l}</span><span class="wt"><i style="margin-left:${x/S*100}%;width:${Math.max(v/S*100,.5)}%"></i></span><span class="wv">${brl(v)}</span></div>`}
+function wfSale(p){
+ const q={...p,pag:'avista'}, b=calc(q), cor=q.venda*q.corr/100;
+ const rows=[['Compra',q.lance,'b'],['Taxas de compra',b.acq,'c'],['Reforma',q.reforma,'c'],['Jurídico e dívidas',q.div+q.jur,'c'],['Custo parado',b.hold,'c'],['Corretagem venda',cor,'c'],['IR sobre ganho',b.irv,'c']].filter(r=>r[1]>0||r[2]==='b');
+ const tot=rows.reduce((a,r)=>a+r[1],0), S=Math.max(q.venda,tot); let x=0;
+ let h=rows.map(([l,v,t])=>{const s=wrow(l,v,x,t,S);x+=v;return s}).join('');
+ h+=b.lucro>=0?wrow('Lucro líquido',b.lucro,x,'p',S):wrow('Prejuízo',-b.lucro,q.venda,'n',S);
+ return h+wrow('Venda estimada',q.venda,0,'v',S);
+}
+function wfRent(p){
+ const a=p.alug, v=a*p.vac/100, ad=(a-v)*p.adm/100, ir=(a-v-ad)*p.iral/100, net=a-v-ad-ir-p.manut;
+ let x=a; const rows=[['Vacância',v],['Administração',ad],['IR sobre aluguel',ir],['Custos do dono',p.manut]];
+ let h=wrow('Aluguel cheio',a,0,'b',a);
+ rows.forEach(([l,val])=>{if(val>0){x-=val;h+=wrow(l,val,x,'c',a)}});
+ return h+wrow('Renda líquida/mês',net,0,'p',a);
+}
 
-// modal
+/* destaque */
+{const d=D[0], A=an(d.P), b=A.b, [c]=KC[A.k];
+ $('#feat').innerHTML=`<div class="feat-top"><div><p class="k">Lote em destaque · ${d.id} · ${d.bairro}</p><p style="font-size:18px;font-weight:700;margin-top:2px">${d.titulo}</p><p class="k">${CAT[d.cat]} · compra ${brl(d.P.lance)} · venda est. ${brl(d.P.venda)}</p></div><div style="text-align:right"><p class="big">+${pct(b.roi)}</p><p class="k">líquido em ${b.N} meses · TIR ${pct(A.aa)} ao ano</p></div></div>
+ <p class="k" style="margin-bottom:10px">Para onde vai cada real da venda</p><div class="wf">${wfSale(d.P)}</div>
+ <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px"><span style="color:${c};font-weight:700;font-size:14px">${A.v}</span><button class="btn btn-out" data-open="${d.id}" style="min-height:40px">Ver análise completa</button></div>`;}
+/* conta simples x ELPIDA */
+{const p=norm({tipo:'comum',lance:200000,venda:280000,reforma:25000,mens:600,prazo:6}), b=calc(p), bl=calc(norm({...p,tipo:'leilao'}));
+ $('#mathA').textContent=pct((280000-225000)/225000); $('#mathB').textContent=pct(b.roi);
+ $('#mathC').textContent=`${brl(b.lucro)} no bolso. Comprado em leilão, o mesmo negócio cai para ${pct(bl.roi)}.`;}
+
+/* modal */
 const dlg=$('#dlg'); let st=null, base=null;
-const SCN={pess:{V:.92,R:1.2,m:3},base:{V:1,R:1,m:0},otim:{V:1.05,R:1,m:-1}};
+function scen(k){const p=base.P;if(k==='pess'){const s={...p,reforma:p.reforma*1.2,venda:p.venda*.9};if(p.estr==='aluguel'){s.alug=p.alug*.85;s.ini=p.ini+3}else{s.prazo=Math.ceil(p.prazo*1.5);if(p.tipo==='leilao')s.ocup=p.ocup+3}return s}
+ if(k==='otim')return p.estr==='aluguel'?{...p,alug:p.alug*1.08,venda:p.venda*1.05}:{...p,venda:p.venda*1.05,prazo:Math.max(3,p.prazo-1)};return {...p}}
 function openDeal(id){
- base=D.find(x=>x.id===id); st={...base};
- const d=base, [s1]=status(d), spec=[d.area&&d.area+' m²',d.dorm&&d.dorm+' dorm.',d.vagas&&d.vagas+(d.vagas>1?' vagas':' vaga')].filter(Boolean).join(', ');
- const sl=(k,l,min,max,step,v)=>`<div class="fld"><label for="s${k}">${l} <b id="o${k}"></b></label><input type="range" id="s${k}" min="${min}" max="${max}" step="${step}" value="${v}"></div>`;
+ base=D.find(x=>x.id===id); const d=base, P=d.P, rent=P.estr==='aluguel'; st={...P,pag:'avista'};
+ const [s1]=status(d), sp=specs(d).join(', ');
+ const r1=v=>Math.round(v/1000)*1000;
+ const sl=(k,l,min,max,step,v)=>`<div class="fld"><label for="s_${k}">${l} <b id="o_${k}"></b></label><input type="range" id="s_${k}" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}"></div>`;
+ const sliders=sl('lance',d.cat==='leilao'?'Lance':'Preço de compra',r1(P.lance*.7),r1(P.lance*1.2),1000,P.lance)+sl('reforma',rent?'Reforma inicial':'Reforma',0,r1(Math.max(P.reforma,10000)*2.5),1000,P.reforma)
+  +(rent?sl('alug','Aluguel mensal (cheio)',Math.round(P.alug*.6/50)*50,Math.round(P.alug*1.4/50)*50,50,P.alug)+sl('venda','Venda em 5 anos',r1(P.venda*.8),r1(P.venda*1.25),1000,P.venda)
+       :sl('venda','Venda estimada',r1(P.venda*.8),r1(P.venda*1.2),1000,P.venda)+sl('prazo','Meses até vender',3,24,1,P.prazo));
  $('#dlgc').innerHTML=`<button class="x" id="xb" aria-label="Fechar">×</button>
- <div class="mh"><div class="ba">${d.foto?`<figure style="grid-column:1/-1">${photo(d)}<figcaption>Foto</figcaption></figure>`:`<figure>${facade(d.seed,d.kind,'old')}<figcaption>Hoje</figcaption></figure><figure>${facade(d.seed,d.kind)}<figcaption>Após a reforma</figcaption></figure>`}</div>
- <div><p class="code">${d.ref?'Caixa nº '+d.id:'Lote '+d.id} · ${d.bairro} · ${s1}</p><h3>${d.titulo}</h3><p class="mut">${d.sub}.${spec?' '+spec+'.':''} ${d.end}.</p><p style="margin-top:8px">Obra prevista: ${d.obra}.</p>${d.nota?`<p class="mut" style="margin-top:6px;font-size:14px">${d.nota}</p>`:''}</div></div>
+ <div class="mh"><div class="ba"><figure>${facade(d.seed,d.kind,'old')}<figcaption>Hoje</figcaption></figure><figure>${facade(d.seed,d.kind)}<figcaption>${rent?'Pronto para alugar':'Após a reforma'}</figcaption></figure></div>
+ <div><p class="code">${d.ref?'Caixa nº '+d.id:'Lote '+d.id} · ${d.bairro} · ${s1}</p><h3>${d.titulo}</h3><p class="mut">${d.sub}.${sp?' '+sp+'.':''} ${d.end}.</p><p style="margin-top:8px">Obra prevista: ${d.obra}.</p>${d.nota?`<p class="mut" style="margin-top:6px;font-size:14px">${d.nota}</p>`:''}</div></div>
  <dl class="kp" id="mk"></dl>
  <div class="mg"><div>
-  <h4>Cenário</h4><div class="seg" role="group" aria-label="Cenário"><button data-s="pess" aria-pressed="false">Pessimista</button><button data-s="base" aria-pressed="true">Base</button><button data-s="otim" aria-pressed="false">Otimista</button></div>
-  ${sl('C',d.tipo==='leilao'?'Lance':'Preço de compra',Math.round(d.C*.7/1000)*1000,Math.round(d.C*1.2/1000)*1000,1000,d.C)}
-  ${sl('R','Reforma',0,Math.round(d.R*2.5/1000)*1000,1000,d.R)}
-  ${sl('V','Venda estimada',Math.round(d.V*.8/1000)*1000,Math.round(d.V*1.2/1000)*1000,1000,d.V)}
-  ${sl('M','Prazo até vender',3,18,1,d.m)}
-  <div class="bid"><label for="tg">Lance máximo para render pelo menos
-   <select id="tg"><option value=".15">15% ao ano</option><option value=".2" selected>20% ao ano</option><option value=".25">25% ao ano</option><option value=".3">30% ao ano</option></select></label><b id="mb"></b></div>
+  <h4>Cenário</h4><div class="seg" role="group" aria-label="Cenário"><button data-s="pess" aria-pressed="false">Estresse</button><button data-s="base" aria-pressed="true">Base</button><button data-s="otim" aria-pressed="false">Otimista</button></div>
+  ${sliders}
+  <div class="fld"><label for="s_pag">Forma de pagamento</label><select id="s_pag"><option value="avista">À vista</option><option value="financiado">Financiado (30% de entrada, 11,5% ao ano)</option><option value="parcelado">Parcelado com o vendedor (30% + 24x)</option></select></div>
+  <div class="bid" id="mb"></div>
  </div><div>
-  <h4>Para onde vai cada real da venda</h4><div class="wf" id="mw"></div>
+  <h4>${rent?'De cada aluguel, quanto fica com você':'Para onde vai cada real da venda (à vista)'}</h4><div class="wf ${rent?'rent':''}" id="mw"></div>
   <div class="vs" id="mv"></div>
  </div></div>
  <div class="mg" style="padding-top:0"><div><h4>Checagens de risco</h4><dl class="chks">
-  <div><dt>Ocupação</dt><dd>${d.ocup}</dd></div><div><dt>Documentação</dt><dd>${d.doc}</dd></div>
-  <div><dt>Débitos assumidos</dt><dd>${d.deb?brl(d.deb):'Nenhum'}</dd></div><div><dt>Risco geral</dt><dd class="r-${d.risco}" style="font-weight:700">${d.risco}</dd></div>
-  ${d.aval?`<div><dt>Avaliação oficial</dt><dd>${brl(d.aval)}</dd></div>`:''}${d.p2?`<div><dt>1ª praça</dt><dd>${fdt(d.p1[0])} · ${brl2(d.p1[1])}</dd></div><div><dt>2ª praça</dt><dd>${fdt(d.p2[0])} · ${brl2(d.p2[1])}</dd></div>`:''}</dl></div>
-  <div><h4>Detalhamento</h4><table class="tbl" id="mt"></table></div></div>
- <form class="dossie" id="mf"><p class="disp" style="font-size:22px">Receba o dossiê completo deste lote</p><p style="color:#CFC8BA;font-size:15px">Matrícula, edital, vistoria com fotos, orçamento da reforma e comparáveis de venda do bairro.</p>
+  <div><dt>Ocupação</dt><dd>${d.ocupS}</dd></div><div><dt>Documentação</dt><dd>${d.doc}</dd></div>
+  <div><dt>Risco geral</dt><dd class="r-${d.risco}" style="font-weight:700">${d.risco}</dd></div>
+  ${P.aval?`<div><dt>${d.cat==='leilao'?'Avaliação oficial':'Avaliação de mercado'}</dt><dd>${brl(P.aval)}</dd></div>`:''}${d.p2?`<div><dt>1ª praça</dt><dd>${fdt(d.p1[0])} · ${brl2(d.p1[1])}</dd></div><div><dt>2ª praça</dt><dd>${fdt(d.p2[0])} · ${brl2(d.p2[1])}</dd></div>`:''}</dl></div>
+  <div><h4>Números da Calculadora ELPIDA</h4><table class="tbl" id="mt"></table><a class="calc-link" id="mcl" href="#">Abrir este imóvel na calculadora completa →</a></div></div>
+ <form class="dossie" id="mf"><p class="disp" style="font-size:22px">Receba o dossiê completo deste imóvel</p><p style="color:#CFC8BA;font-size:15px">${d.cat==='leilao'?'Matrícula, edital, ':'Matrícula, '}vistoria com fotos, orçamento da obra e comparáveis do bairro.</p>
   <div class="row3"><input type="text" id="dn" placeholder="Seu nome" required aria-label="Seu nome"><input type="tel" id="dt" placeholder="WhatsApp" required aria-label="WhatsApp"><button class="btn btn-gold" type="submit">Quero o dossiê</button></div><div class="ok" id="dok" hidden></div></form>
- <p class="prem">Premissas: ITBI 2%, escritura e registro 1,5%, comissão do leiloeiro 5% (só em leilão), reserva de obra de 10%, corretagem de venda 6%, IR de 15% sobre o ganho de capital (pessoa física, simplificado). CDI de 13% ao ano com IR pela tabela regressiva. Estimativas, não promessa de rentabilidade; confirme alíquotas com seu contador.</p>`;
- ['C','R','V','M'].forEach(k=>$('#s'+k).oninput=e=>{st[k==='M'?'m':k]=+e.target.value;setSeg(null);upd()});
- document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=SCN[b.dataset.s];st={...base,V:Math.round(base.V*s.V/1000)*1000,R:Math.round(base.R*s.R/1000)*1000,m:Math.max(3,base.m+s.m)};
-  $('#sC').value=st.C;$('#sR').value=st.R;$('#sV').value=st.V;$('#sM').value=st.m;setSeg(b);upd()});
- $('#tg').onchange=upd; $('#xb').onclick=()=>dlg.close();
+ <p class="prem">Premissas da Calculadora ELPIDA: ITBI 3%, escritura e registro 1,5%, comissão do leiloeiro 5% (só em leilão), corretagem de venda 6%, IR da pessoa física pela tabela progressiva de ganho de capital, renda fixa de 0,8% ao mês líquida. Aluguel com vacância, administração e IR. Estimativas, não promessa de rentabilidade; confirme no edital, no banco, na prefeitura e com seu contador.</p>`;
+ document.querySelectorAll('#dlgc input[type=range]').forEach(el=>el.oninput=()=>{st[el.dataset.k]=+el.value;setSeg(null);upd()});
+ $('#s_pag').onchange=e=>{st.pag=e.target.value;upd()};
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st={...scen(b.dataset.s),pag:st.pag};document.querySelectorAll('#dlgc input[type=range]').forEach(el=>el.value=st[el.dataset.k]);setSeg(b);upd()});
+ $('#xb').onclick=()=>dlg.close();
  $('#mf').onsubmit=e=>{e.preventDefault();const msg=`Olá, sou ${$('#dn').value}. Quero o dossiê completo do ${d.ref?'imóvel Caixa nº':'lote'} ${d.id} (${d.titulo}, ${d.bairro}).`;
   const ok=$('#dok');ok.hidden=false;ok.innerHTML=`Mensagem pronta. <a href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Abrir conversa no WhatsApp</a>`};
  upd(); dlg.showModal(); dlg.scrollTop=0;
 }
 function setSeg(b){document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
 function upd(){
- const r=calc(st), [c,v]=verdict(r);
- $('#oC').textContent=brl(st.C);$('#oR').textContent=brl(st.R);$('#oV').textContent=brl(st.V);$('#oM').textContent=st.m+' meses';
- $('#mk').innerHTML=`<div><dt>Lucro líquido</dt><dd style="color:${r.liq>0?'var(--up)':'var(--down)'}">${brl(r.liq)}</dd></div><div><dt>Retorno em ${r.m} meses</dt><dd>${pct(r.roi)}</dd></div><div><dt>Equivale ao ano</dt><dd>${pct(r.aa)}</dd></div><div><dt>CDI líquido no período</dt><dd>${pct(r.cdi)}</dd></div><p class="verdict" style="color:${c}">${v}</p>`;
- $('#mw').innerHTML=wf(r);
- $('#mv').innerHTML=`<div class="bad"><p>Conta simples</p><p class="n">${pct(r.simples)}</p><p>(venda − compra − reforma) ÷ investimento</p></div><div class="good"><p>Conta ELPIDA</p><p class="n">${pct(r.roi)}</p><p>Com taxas, prazo, corretagem e IR</p></div>`;
- const tg=+$('#tg').value, mb=maxBid(st,tg);
- $('#mb').textContent=mb>0?brl(mb):'Inviável com esta venda';
- const T=(l,v,cls)=>`<tr class="${cls||''}"><td>${l}</td><td>${brl(v)}</td></tr>`;
- $('#mt').innerHTML=T(st.tipo==='leilao'?'Lance':'Compra',r.C)+(r.leil?T('Comissão do leiloeiro (5%)',r.leil):'')+T('ITBI (2%)',r.itbi)+T('Escritura e registro (1,5%)',r.reg)+(r.deb?T('Débitos assumidos',r.deb):'')
-  +T('Reforma',r.R)+T('Reserva de obra (10%)',r.cont)+T(`IPTU, condomínio e contas (${r.m} meses)`,r.man)+T('Capital total investido',r.inv,'t')
-  +T('Venda estimada',r.V)+T('Corretagem (6%)',-r.cor)+T('Lucro antes do IR',r.bruto)+T('IR ganho de capital (15%)',-r.ir)+T('Lucro líquido',r.liq,'t');
+ const p=st, rent=p.estr==='aluguel', A=an(p), b=A.b, [c]=KC[A.k];
+ document.querySelectorAll('#dlgc input[type=range]').forEach(el=>{const k=el.dataset.k;$('#o_'+k).textContent=k==='prazo'?p[k]+' meses':brl(p[k])});
+ $('#mk').innerHTML=`<div><dt>Lucro líquido${rent?' em 5 anos':''}</dt><dd style="color:${b.lucro>0?'var(--up)':'var(--down)'}">${brl(b.lucro)}</dd></div><div><dt>${rent?'Renda líquida ao ano':'Retorno em '+b.N+' meses'}</dt><dd>${rent?pct(b.yld):pct(b.roi)}</dd></div><div><dt>TIR ao ano</dt><dd>${A.aa===null?'n/d':pct(A.aa)}</dd></div><div><dt>Renda fixa no mesmo prazo</dt><dd>${brl(A.ocf)}</dd></div><p class="verdict" style="color:${c}">${A.v}</p>`;
+ $('#mw').innerHTML=rent?wfRent(p):wfSale(p);
+ $('#mv').innerHTML=rent?`<div><p>Capital próprio máximo</p><p class="n">${brl(b.cap)}</p><p>Dinheiro seu comprometido no pior mês</p></div><div class="${b.cf1>=0?'good':''}"><p>Fluxo mensal após a 1ª parcela</p><p class="n">${brl(b.cf1)}</p><p>${p.pag==='avista'?'Sem financiamento':'Aluguel líquido menos a parcela'}</p></div>`
+  :`<div class="bad"><p>Conta simples</p><p class="n">${pct((p.venda-p.lance-p.reforma)/(p.lance+p.reforma))}</p><p>(venda − compra − reforma) ÷ (compra + reforma)</p></div><div class="good"><p>Conta ELPIDA</p><p class="n">${pct(b.roi)}</p><p>Com taxas, prazo, corretagem e IR</p></div>`;
+ const lm=rent?lemp(p):lmax(p), le=lemp(p), vm=vmin(p);
+ $('#mb').innerHTML=rent?`<span>Preço máximo para superar a renda fixa</span><b>${le===null?'inviável':brl(le)}</b>`:`<span>${base.cat==='leilao'?'Lance':'Oferta'} máximo para 20% de retorno sobre o capital</span><b>${lm===null?'inviável':brl(lm)}</b><span class="mut" style="font-size:13px">Para empatar com a renda fixa: ${le===null?'inviável':brl(le)}</span>`;
+ const T=(l,v)=>`<tr><td>${l}</td><td>${v}</td></tr>`;
+ $('#mt').innerHTML=T('Capital próprio máximo exposto',brl(b.cap))+T('Custos de aquisição',brl(b.acq))+(b.P>0?T('Valor financiado ou parcelado',brl(b.P))+T('Custo do crédito',brl(b.credit)):'')
+  +T(rent?'Custo até começar a alugar':'Custo de manter parado',brl(b.hold))+T('IR na venda',brl(b.irv))
+  +T('Venda mínima sem prejuízo',vm===0?'sem prejuízo mesmo sem vender':brl(vm))+T('Lucro no teste de estresse',`<span style="color:${A.s.lucro>0?'var(--up)':'var(--down)'}">${brl(A.s.lucro)}</span>`)
+  +T('Sobra sobre a renda fixa',`<span style="color:${b.lucro-A.ocf>0?'var(--up)':'var(--down)'}">${brl(b.lucro-A.ocf)}</span>`);
+ $('#mcl').href=calcURL(p);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDeal(b.dataset.open)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDeal(b.dataset.open);const o=e.target.closest('[data-obj]');if(o){const s=$('#lobj');[...s.options].forEach(x=>{if(x.text===o.dataset.obj)s.value=x.value})}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-// homes
+/* imóveis à venda */
+const HOMES=[
+ {t:'Casa 3 dorm. com piscina',b:'Jardim Morro Azul',p:690000,a:210,d:3,v:3,kind:'casa',seed:51},
+ {t:'Apartamento 2 dorm. mobiliado',b:'Centro',p:320000,a:68,d:2,v:1,kind:'apto',seed:3},
+ {t:'Sobrado 4 dorm. em condomínio',b:'Vila Cláudia',p:1150000,a:320,d:4,v:4,kind:'sobrado',seed:28},
+ {t:'Casa térrea 2 dorm.',b:'Vila Queiroz',p:265000,a:90,d:2,v:1,kind:'casa',seed:14},
+ {t:'Apartamento 3 dorm. com varanda',b:'Parque Egisto Ragazzo',p:455000,a:88,d:3,v:2,kind:'apto',seed:38},
+ {t:'Casa 3 dorm. reformada',b:'Jardim Glória',p:380000,a:130,d:3,v:2,kind:'casa',seed:9}
+];
 function sac(P,anos,taxa){const n=anos*12,i=Math.pow(1+taxa/100,1/12)-1,a=P/n;return {n,first:a+P*i,last:a+a*i,juros:i*a*n*(n+1)/2}}
 $('#homes').innerHTML=HOMES.map((h,i)=>{const f=sac(h.p*.8,30,11.5);return `<article class="lot home"><div class="ph">${facade(h.seed,h.kind)}<span class="tag">${h.b}</span></div><div class="lb">
- <h3>${h.t}</h3><div class="spec"><span>${h.a} m²</span><span>${h.d} dorm.</span><span>${h.v} vagas</span></div>
+ <h3>${h.t}</h3><div class="spec"><span>${h.a} m²</span><span>${h.d} dorm.</span><span>${h.v} ${h.v>1?'vagas':'vaga'}</span></div>
  <p class="price">${brl(h.p)}</p><p class="inst">Parcela inicial estimada de <b class="num">${brl(f.first)}</b> com 20% de entrada em 30 anos</p>
  <div class="act"><button data-sim="${i}">Simular crédito</button><button data-sim="${i}">Ver no consórcio</button></div></div></article>`}).join('');
 document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{$('#cv').value=Math.round(HOMES[b.dataset.sim].p*.8/5000)*5000;sims();$('#credito').scrollIntoView()});
 
-// simulators
+/* financiamento x consórcio */
 function sims(){
- const P=+$('#cv').value, an=+$('#fp').value, tx=+$('#ft').value, cm=+$('#cp').value, ad=+$('#ca').value;
- $('#cvo').textContent=brl(P);$('#fpo').textContent=an+' anos';$('#fto').textContent=tx.toLocaleString('pt-BR')+'%';$('#cpo').textContent=cm+' meses';$('#cao').textContent=ad.toLocaleString('pt-BR')+'%';
- const f=sac(P,an,tx), ct=P*(ad/100+.02), cpar=(P+ct)/cm;
+ const P=+$('#cv').value, an_=+$('#fp').value, tx=+$('#ft').value, cm=+$('#cp').value, ad=+$('#ca').value;
+ $('#cvo').textContent=brl(P);$('#fpo').textContent=an_+' anos';$('#fto').textContent=tx.toLocaleString('pt-BR')+'%';$('#cpo').textContent=cm+' meses';$('#cao').textContent=ad.toLocaleString('pt-BR')+'%';
+ const f=sac(P,an_,tx), ct=P*(ad/100+.02), cpar=(P+ct)/cm;
  $('#fo').innerHTML=`<div><dt>Primeira parcela</dt><dd>${brl(f.first)}</dd></div><div><dt>Última parcela</dt><dd>${brl(f.last)}</dd></div><div><dt>Total de juros</dt><dd>${brl(f.juros)}</dd></div><div><dt>Renda familiar mínima</dt><dd>${brl(f.first/.3)}</dd></div>`;
  $('#co').innerHTML=`<div><dt>Parcela mensal</dt><dd>${brl(cpar)}</dd></div><div><dt>Taxas + fundo de reserva</dt><dd>${brl(ct)}</dd></div><div><dt>Total pago</dt><dd>${brl(P+ct)}</dd></div><div><dt>Juros</dt><dd>R$ 0</dd></div>`;
  const S=Math.max(P+f.juros,P+ct), bar=(l,c)=>`<div class="cbar"><span class="mut">${l}</span><span class="t"><i style="width:${P/S*100}%"></i><i style="width:${c/S*100}%"></i></span><span class="num" style="font-weight:700">${brl(P+c)}</span></div>`;
@@ -683,21 +868,28 @@ function sims(){
 }
 ['#cv','#fp','#ft','#cp','#ca'].forEach(s=>$(s).oninput=sims); sims();
 
-// invest
-const PROF=[[60,30,10],[35,40,25],[15,35,50]], BK=[
- {n:'Reserva',c:'#CFC6B4',p:'Liquidez e proteção: Tesouro Selic, CDB com liquidez diária, LCI e LCA.'},
- {n:'Renda',c:'#E8C97A',p:'Renda mensal imobiliária sem inquilino: fundos imobiliários e CRI.'},
- {n:'Multiplicação',c:'#55C991',p:'Imóveis com desconto: leilões, retomadas e vendas urgentes ELPIDA.'}];
+/* investimentos */
+const BK=[{n:'Pós-fixado e reserva',c:'#CFC6B4'},{n:'Inflação e prefixado',c:'#B9A57A'},{n:'Imobiliário (FIIs e imóveis)',c:'#E8C97A'},{n:'Ações e ETFs',c:'#55C991'},{n:'Internacional',c:'#7FA7C9'}];
+const PROF=[[45,35,10,5,5],[20,30,20,20,10],[10,15,20,35,20]];
+const UNIV=[
+ ['Renda fixa pós-fixada','Tesouro Selic, CDB com liquidez diária, LCI e LCA',[5,1,1]],
+ ['Renda fixa prefixada e inflação','Tesouro IPCA+, CDB prefixado, debêntures incentivadas, CRI e CRA',[3,2,3]],
+ ['Fundos imobiliários','FIIs de tijolo, de papel e híbridos, com renda mensal',[4,3,3]],
+ ['Ações e ETFs','Ações da B3, ETFs de índice, dividendos e small caps',[4,4,5]],
+ ['Internacional','BDRs, ETFs globais e conta em dólar',[4,4,5]],
+ ['Fundos e previdência','Multimercados, fundos de ações, PGBL e VGBL para planejamento e sucessão',[2,3,5]]];
+const dots=n=>`<span class="dots">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+$('#univ').innerHTML=UNIV.map(([t,d,[l,r,h]])=>`<div class="ac"><b>${t}</b><p>${d}</p><div class="mt3"><div>Liquidez${dots(l)}</div><div>Risco${dots(r)}</div><div>Prazo${dots(h)}</div></div></div>`).join('');
 let prof=1;
 function inv(){
  const A=+$('#ia').value, p=PROF[prof]; $('#iao').textContent=brl(A);
- $('#stk').innerHTML=p.map((v,i)=>`<i style="flex-basis:${v}%;background:${BK[i].c}">${v}%</i>`).join('');
- $('#bk').innerHTML=BK.map((b,i)=>`<div><b><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${b.c};margin-right:8px"></span>${b.n}</b><p class="v">${brl(A*p[i]/100)}</p><p>${b.p}</p></div>`).join('');
+ $('#stk').innerHTML=p.map((v,i)=>`<i style="flex-basis:${v}%;background:${BK[i].c}">${v>=10?v+'%':''}</i>`).join('');
+ $('#bk').innerHTML=BK.map((b,i)=>`<div><i style="background:${b.c}"></i><span>${b.n} · ${p[i]}%</span><b>${brl(A*p[i]/100)}</b></div>`).join('');
 }
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prof=+b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));inv()});
 $('#ia').oninput=inv; inv();
 
-// lead
+/* lead */
 $('#lform').onsubmit=e=>{e.preventDefault();
  const msg=`Olá, sou ${$('#lnome').value}. Objetivo: ${$('#lobj').value}. Faixa: ${$('#lval').value}.${$('#lvip').checked?' Quero entrar na lista VIP de oportunidades.':''}`;
  const ok=$('#lok');ok.hidden=false;ok.innerHTML=`Tudo pronto. <a href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Abrir conversa no WhatsApp</a> para enviar sua mensagem.`};
