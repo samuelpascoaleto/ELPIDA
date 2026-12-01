@@ -6,54 +6,55 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Área do Cliente ELPIDA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  work: a private-banking statement for one family's whole patrimony
    IDEA   the consolidated statement: every asset ELPIDA touches on one sheet, then the goal that moves it
    PICTURE the patrimony bar: imóveis, investimentos and consórcio drawn to true size, with monthly income beside it
-   COLOUR ELPIDA near-black header, white sheet, gold accent; one colour per asset class
-   TYPE   Playfair Display for the big totals + DM Sans
+   COLOUR white sheet and black text like a brokerage app, Tiffany blue details; one colour per asset class
+   TYPE   Plus Jakarta Sans for the big totals + DM Sans
    LAYOUT laptop: total and bar across the top, income at right; three asset cards; goal planner below. Phone: stacked in that order */
 :root{color-scheme:light dark;
---bg:light-dark(#FFFFFF,#0E0E0E);--surf:light-dark(#F7F4EE,#171717);--surf2:light-dark(#EEE8DC,#222);
---ink:light-dark(#141311,#F0EDE6);--mut:light-dark(#655D50,#A39A8B);--line:light-dark(#E3DACB,#2E2B27);
---gold:light-dark(#8E6A1F,#C9A84C);--up:light-dark(#15734A,#55C991);--down:light-dark(#B03A2A,#E8806F);--warn:light-dark(#9A610A,#E2A64B);
---c-im:#C9A84C;--c-inv:#4E8F72;--c-co:#7FA7C9}
+--bg:light-dark(#FFFFFF,#0F1416);--surf:light-dark(#F5F7F8,#161D20);--surf2:light-dark(#EBEFF1,#1E272B);
+--ink:light-dark(#111417,#EEF3F4);--mut:light-dark(#5E6A71,#9AA8AE);--line:light-dark(#E2E7EA,#263136);
+--acc:light-dark(#0ABAB5,#2CCFC9);--acc-ink:light-dark(#087F7B,#5FDCD7);--acc-tint:light-dark(#E3F6F5,#10393A);--on-acc:#062B2A;
+--up:light-dark(#1A7F4B,#4CC38A);--down:light-dark(#C0392B,#F08A7E);--warn:light-dark(#9A610A,#E2A64B);
+--c-im:#0ABAB5;--c-inv:#1F5F8B;--c-co:#A7B4BC}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
-body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0E0E0E;z-index:60}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
 a{color:inherit}
 .band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.disp,h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.02em;line-height:1.08}
+.disp,h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08}
 h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
 h3{font-size:20px}
 .mut{color:var(--mut)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-header{background:#0E0E0E;color:#F0EDE6;position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block:12px}
+header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);color:var(--ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block:12px}
 .hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px 'Playfair Display',serif;letter-spacing:.06em}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.06em}
 .logo svg{width:28px;height:28px}
-.who{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:#CFC8BA}
-.av{width:36px;height:36px;border-radius:50%;background:#C9A84C;color:#141311;display:grid;place-items:center;font-weight:700}
-.demo{background:#2A2418;color:#E8C97A;font-size:13px;text-align:center;padding:7px 16px}
+.who{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-weight:700}
+.demo{background:var(--acc-tint);color:var(--acc-ink);font-weight:500;font-size:13px;text-align:center;padding:7px 16px}
 .top{display:grid;gap:22px;align-items:stretch}
 @media(min-width:960px){.top{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 .sheet{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,28px)}
-.total{font:800 clamp(44px,6vw,72px)/1 'Playfair Display',serif;margin:6px 0 4px}
+.total{font:800 clamp(44px,6vw,72px)/1 'Plus Jakarta Sans',system-ui,sans-serif;margin:6px 0 4px}
 .bar{display:flex;height:58px;border-radius:12px;overflow:hidden;margin:20px 0 12px;gap:3px}
-.bar i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-weight:700;font-size:14px;color:#141311;white-space:nowrap;overflow:hidden}
+.bar i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-weight:700;font-size:14px;color:#111417;white-space:nowrap;overflow:hidden}
 .leg{display:grid;gap:10px}
 @media(min-width:600px){.leg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .leg div{border-top:3px solid;padding-top:8px}
 .leg b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
 .leg span{font-size:13.5px;color:var(--mut)}
-.inc{background:#0E0E0E;color:#F0EDE6;border-radius:18px;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:10px}
-.inc .big{font:800 clamp(38px,4.6vw,54px)/1 'Playfair Display',serif;color:#55C991}
-.inc .row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-bottom:1px solid #2E2B27;padding-bottom:8px}
-.inc .row span{color:#A39A8B}
+.inc{background:var(--acc-tint);color:var(--ink);border-radius:18px;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:10px}
+.inc .big{font:800 clamp(38px,4.6vw,54px)/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--up)}
+.inc .row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-bottom:1px solid color-mix(in srgb,var(--acc) 30%,transparent);padding-bottom:8px}
+.inc .row span{color:var(--mut)}
 .inc .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .cards{display:grid;gap:18px}
 @media(min-width:960px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -63,7 +64,7 @@ header{background:#0E0E0E;color:#F0EDE6;position:sticky;top:env(safe-area-inset-
 .card-h h3 i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .card-h b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prop{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
-.thumb{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#EFE4CF}
+.thumb{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#E3F6F5}
 .thumb svg{position:absolute;inset:0;width:100%;height:100%}
 .kv{display:grid;gap:0;font-size:14px}
 .kv div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -85,7 +86,7 @@ header{background:#0E0E0E;color:#F0EDE6;position:sticky;top:env(safe-area-inset-
 .tab{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
 .tab b{font-size:16px}
 .tab span{font-size:13.5px;color:var(--mut)}
-.tab[aria-pressed=true]{border:2px solid #C9A84C;padding:13px 15px}
+.tab[aria-pressed=true]{border:2px solid var(--acc);background:var(--acc-tint);padding:13px 15px}
 .plan{display:grid;gap:20px}
 @media(min-width:960px){.plan{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
 .ctl{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
@@ -93,19 +94,19 @@ header{background:#0E0E0E;color:#F0EDE6;position:sticky;top:env(safe-area-inset-
 .fld{display:grid;gap:6px}
 .fld label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
 .fld label b{color:var(--ink);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:#C9A84C;height:28px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px;cursor:pointer}
 input[type=number]{font:16px 'DM Sans',sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 .chk{display:flex;gap:10px;align-items:center;font-size:14.5px;cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:#C9A84C}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);font-weight:700}
 .power{display:grid;gap:10px}
 @media(min-width:560px){.power{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pw{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
 .pw span{font-size:13px;color:var(--mut);display:block}
-.pw b{font:800 24px/1.2 'Playfair Display',serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pw b{font:800 24px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pw p{font-size:13px;color:var(--mut);margin-top:4px}
 .res-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
 .opps{display:grid;gap:12px}
@@ -116,7 +117,7 @@ input[type=number]{font:16px 'DM Sans',sans-serif;min-height:44px;padding:0 12px
 .opp .nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0;font-size:14px}
 .opp .nums b{font-variant-numeric:tabular-nums}
 .how{font-size:13.5px;background:var(--surf);border-radius:10px;padding:8px 10px}
-.how b{color:var(--gold)}
+.how b{color:var(--acc-ink)}
 .vd{font-weight:700;font-size:13.5px}
 .cmp{display:grid;gap:10px;margin-top:6px}
 .cb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
@@ -125,22 +126,22 @@ input[type=number]{font:16px 'DM Sans',sans-serif;min-height:44px;padding:0 12px
 .cb .t i{display:block;height:100%;border-radius:5px}
 .cb b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
-.callout{background:var(--bg);border:1px solid var(--line);border-left:4px solid #C9A84C;border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+.callout{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:12px}
 .hist{display:flex;gap:6px;align-items:flex-end;height:90px;margin:8px 0 2px}
 .hist div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
 .hist i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--surf2)}
-.hist i.win{background:#55C991}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:700 14.5px 'DM Sans',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;background:#C9A84C;color:#141311;white-space:nowrap}
+.hist i.win{background:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:700 14.5px 'DM Sans',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;background:var(--acc);color:var(--on-acc);white-space:nowrap}
 .btn.out{background:transparent;border-color:currentColor;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C9A84C;outline-offset:2px}
-footer{background:#0E0E0E;color:#A39A8B;font-size:13px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+footer{background:var(--surf);color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header class="band" style="padding-block:12px">
   <div class="wrap hd">
-    <a class="logo" href="index.html" aria-label="ELPIDA início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14L16 5l12 9v14" fill="none" stroke="#C9A84C" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 24l5-5 4 3 6-8" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ELPIDA</a>
-    <span style="font-size:14px;color:#A39A8B">Área do cliente</span>
+    <a class="logo" href="index.html" aria-label="ELPIDA início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14L16 5l12 9v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 24l5-5 4 3 6-8" fill="none" stroke="#0ABAB5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ELPIDA</a>
+    <span style="font-size:14px;color:var(--mut)">Área do cliente</span>
     <div class="who"><span>Ricardo M.<br><small>Assessor: Samuel</small></span><span class="av">RM</span></div>
   </div>
 </header>
@@ -156,10 +157,10 @@ footer{background:#0E0E0E;color:#A39A8B;font-size:13px}
       <div class="leg" id="leg"></div>
     </div>
     <div class="inc">
-      <p style="color:#A39A8B">Renda passiva por mês</p>
+      <p class="mut">Renda passiva por mês</p>
       <p class="big num" id="inc"></p>
       <div id="incrows"></div>
-      <p style="font-size:13px;color:#A39A8B">Próximo repasse do aluguel em 10/12/2026.</p>
+      <p class="mut" style="font-size:13px">Próximo repasse do aluguel em 10/12/2026.</p>
     </div>
   </div>
 </section>
@@ -189,7 +190,7 @@ footer{background:#0E0E0E;color:#A39A8B;font-size:13px}
 </section>
 
 <footer class="band">
-  <div class="wrap">Valores estimados com premissas da Calculadora ELPIDA (ITBI 3%, registro 1,5%, corretagem 6%, renda fixa de 0,8% ao mês líquida, financiamento a 11,5% ao ano em 35 anos). Não constituem recomendação nem promessa de rentabilidade. <a href="index.html" style="color:#E8C97A">Voltar ao site</a></div>
+  <div class="wrap">Valores estimados com premissas da Calculadora ELPIDA (ITBI 3%, registro 1,5%, corretagem 6%, renda fixa de 0,8% ao mês líquida, financiamento a 11,5% ao ano em 35 anos). Não constituem recomendação nem promessa de rentabilidade. <a href="index.html" style="color:var(--acc-ink);font-weight:700">Voltar ao site</a></div>
 </footer>
 
 <script>
@@ -274,7 +275,7 @@ function facade(seed,kind,cls){
    +`<rect x="190" y="158" width="26" height="42" fill="#6B4A35"/><rect x="136" y="140" width="36" height="26" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="236" y="140" width="36" height="26" fill="${win}" stroke="#fff" stroke-width="3"/>`;
   if(kind==='sobrado')b+=`<rect x="118" y="124" width="176" height="4" fill="#fff" opacity=".6"/><rect x="136" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="188" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="240" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/>`;
  }
- return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" class="${cls||''}" aria-hidden="true"><defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DDB4"/><stop offset="1" stop-color="#FBF3E4"/></linearGradient></defs><rect width="400" height="240" fill="url(#sk${seed})"/><circle cx="${300+r()*60}" cy="52" r="20" fill="#F7C873"/><path d="M0 170 Q100 ${130+r()*20} 200 160 T400 150 V240 H0z" fill="#C9D3AE"/>${tree(tr,1)}${b}${tree(340,.8)}<rect y="200" width="400" height="12" fill="#8FA86C"/><rect y="212" width="400" height="28" fill="#D8D0C0"/></svg>`;
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" class="${cls||''}" aria-hidden="true"><defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEFEE"/><stop offset="1" stop-color="#F4FBFB"/></linearGradient></defs><rect width="400" height="240" fill="url(#sk${seed})"/><circle cx="${300+r()*60}" cy="52" r="20" fill="#FFFFFF" opacity=".9"/><path d="M0 170 Q100 ${130+r()*20} 200 160 T400 150 V240 H0z" fill="#C9D3AE"/>${tree(tr,1)}${b}${tree(340,.8)}<rect y="200" width="400" height="12" fill="#8FA86C"/><rect y="212" width="400" height="28" fill="#D8D0C0"/></svg>`;
 }
 
 
@@ -299,7 +300,7 @@ const aLiq=sum(CL.im.map(i=>i.alug*(1-i.adm))), prov=sum(CL.inv.map(i=>(i.y||0)*
 $('#tot').textContent=brl(total);
 $('#totsub').textContent=`${CL.im.length} imóvel, ${CL.inv.length} aplicações e 1 carta de consórcio. Sem dívidas.`;
 const parts=[['Imóveis',vIm,'var(--c-im)','1 imóvel alugado'],['Investimentos',vInv,'var(--c-inv)','Renda fixa, FIIs, ações e exterior'],['Consórcio',fc,'var(--c-co)','Já pago para a sua carta']];
-$('#bar').innerHTML=parts.map(([n,v,c])=>`<i style="flex:${v};background:${c}">${v/total>.12?n+' · '+pct(v/total,0):''}</i>`).join('');
+$('#bar').innerHTML=parts.map(([n,v,c])=>`<i style="flex:${v};background:${c};color:${n==='Investimentos'?'#fff':'#111417'}">${v/total>.12?n+' · '+pct(v/total,0):''}</i>`).join('');
 $('#leg').innerHTML=parts.map(([n,v,c,d])=>`<div style="border-color:${c}"><span>${n}</span><b>${brl(v)}</b><span>${d}</span></div>`).join('');
 $('#inc').textContent=brl(aLiq+prov);
 $('#incrows').innerHTML=`<div class="row"><span>Aluguel líquido, já sem a administração</span><b>${brl(aLiq)}</b></div><div class="row"><span>Rendimentos dos fundos imobiliários</span><b>${brl(prov)}</b></div><div class="row"><span>Renda passiva sobre o patrimônio</span><b>${pct((aLiq+prov)/total,2)} ao mês</b></div>`;
@@ -375,7 +376,7 @@ function outSell(){
  const cor=st.sell*.06, gain=st.sell-cor-st.cost, ir=st.reinv?0:gcap(gain), liq=st.sell-cor-ir;
  const rent=I.alug*(1-I.adm), rf=liq*.008;
  const kit=DEALS.find(d=>d.id==='ELP-035'), kb=calc(kit.P), kitInc=kb.rent-kit.P.manut, rest=liq-kb.cap, mix=rest>=0?kitInc+rest*.008:null;
- const opts=[['Manter a casa alugada',rent,'var(--c-im)'],['Vender e aplicar em renda fixa',rf,'var(--c-inv)']];if(mix!==null)opts.push(['Vender, comprar o prédio de kitnets e aplicar o resto',mix,'#55C991']);
+ const opts=[['Manter a casa alugada',rent,'var(--c-im)'],['Vender e aplicar em renda fixa',rf,'var(--c-inv)']];if(mix!==null)opts.push(['Vender, comprar o prédio de kitnets e aplicar o resto',mix,'var(--up)']);
  const mx=Math.max(...opts.map(o=>o[1]));
  return `<div class="power"><div class="pw"><span>Corretagem (6%)</span><b>${brl(cor)}</b></div><div class="pw"><span>IR sobre o ganho</span><b>${brl(ir)}</b><p>${st.reinv?'Pode ser isento ao comprar outro residencial em 180 dias; confirme com o contador':'Ganho de '+brl(Math.max(0,gain))}</p></div><div class="pw"><span>Fica com você</span><b>${brl(liq)}</b></div></div>
  <div class="res-h"><h3>Quanto cada caminho paga por mês</h3></div>
@@ -393,7 +394,7 @@ function outCons(){
  const list=[...DEALS.filter(d=>d.carta).map(d=>({t:d.t,b:d.b,p:d.P.lance,kind:d.kind,seed:d.seed,lab:d.cat})),...HOMES.map(h=>({t:h.t,b:h.b,p:h.p,kind:h.kind,seed:h.seed,lab:'Para morar'}))].filter(x=>x.p<=cred+comp).sort((a,b)=>b.p-a.p);
  return `<div class="power"><div class="pw"><span>Lance livre, dos investimentos</span><b>${brl(livre)}</b><p>${ok?sources(livre,A.pool):'Maior que o disponível'}</p></div><div class="pw"><span>Crédito que você recebe</span><b>${brl(cred)}</b><p>Carta de ${brl(co.carta)} menos o embutido</p></div><div class="pw"><span>Teria vencido</span><b>${wins} de ${co.hist.length}</b><p>assembleias dos últimos 6 meses</p></div></div>
  <div class="res-h"><h3>Lances vencedores do seu grupo</h3><span class="mut" style="font-size:14px">em % da carta</span></div>
- <div class="hist" aria-hidden="true">${co.hist.map((h,i)=>`<div><i class="${h<=st.lance?'win':''}" style="height:${h/mxh*70}px"></i>${h}%</div>`).join('')}<div><i style="height:${st.lance/mxh*70}px;background:#C9A84C"></i>Seu</div></div>
+ <div class="hist" aria-hidden="true">${co.hist.map((h,i)=>`<div><i class="${h<=st.lance?'win':''}" style="height:${h/mxh*70}px"></i>${h}%</div>`).join('')}<div><i style="height:${st.lance/mxh*70}px;background:var(--ink)"></i>Seu</div></div>
  <div class="res-h"><h3>O que comprar com a carta contemplada</h3><span class="mut" style="font-size:14px">crédito + ${brl(comp)} de investimentos</span></div>
  <div class="opps">${list.slice(0,4).map(x=>oppCard(facade(x.seed,x.kind),`${x.t} · ${x.b}`,`${x.lab} · ${brl(x.p)}`,`<span>Da carta <b>${brl(Math.min(x.p,cred))}</b></span><span>Dos investimentos <b>${brl(Math.max(0,x.p-cred))}</b></span>`,'','')).join('')||'<p class="callout">Nenhum imóvel no crédito atual.</p>'}</div>
  <p class="note">Leilão normalmente exige pagamento à vista em poucos dias e não aceita carta de consórcio; por isso só aparecem imóveis de mercado e retomadas. Histórico de lances ilustrativo.</p>`;

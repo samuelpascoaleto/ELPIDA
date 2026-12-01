@@ -7,28 +7,28 @@
 <title>ELPIDA Imóveis e Investimentos</title>
 <meta name="description" content="Imóveis, oportunidades de investimento, crédito imobiliário, consórcio e investimentos em Limeira-SP, com a conta inteira na mesa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  work, premium: a money tool for property investors, calm and exact
    IDEA   the auction catalogue lot sheet: each deal is a "lote" with its full cost sheet and net return stamped on the cover
    PICTURE a cost waterfall of the featured lot: where every real of the sale goes, ending in the net profit
-   COLOUR ELPIDA brand: near-black hero, gold accent, white working ground, green for profit, red for risk
-   TYPE   Playfair Display (brand display) + DM Sans (text, figures)
+   COLOUR white like a brokerage app, black text, Tiffany blue for every detail, green for profit, red for risk
+   TYPE   Plus Jakarta Sans (display, big figures) + DM Sans (text)
    LAYOUT laptop: title + CTAs left, featured lot waterfall right; phone: title, waterfall, CTAs, then lots */
 :root{color-scheme:light dark;
---bg:light-dark(#FFFFFF,#0E0E0E);--surf:light-dark(#F7F4EE,#171717);--surf2:light-dark(#EEE8DC,#222);
---ink:light-dark(#141311,#F0EDE6);--mut:light-dark(#655D50,#A39A8B);--line:light-dark(#E3DACB,#2E2B27);
---gold:light-dark(#8E6A1F,#C9A84C);--goldbg:light-dark(#C9A84C,#C9A84C);
---up:light-dark(#15734A,#55C991);--down:light-dark(#B03A2A,#E8806F);--warn:light-dark(#9A610A,#E2A64B);
---wf-b:light-dark(#CFC6B4,#4A453D);--wf-c:light-dark(#D9A99C,#7A4A40)}
+--bg:light-dark(#FFFFFF,#0F1416);--surf:light-dark(#F5F7F8,#161D20);--surf2:light-dark(#EBEFF1,#1E272B);
+--ink:light-dark(#111417,#EEF3F4);--mut:light-dark(#5E6A71,#9AA8AE);--line:light-dark(#E2E7EA,#263136);
+--acc:light-dark(#0ABAB5,#2CCFC9);--acc-ink:light-dark(#087F7B,#5FDCD7);--acc-tint:light-dark(#E3F6F5,#10393A);--on-acc:#062B2A;
+--up:light-dark(#1A7F4B,#4CC38A);--down:light-dark(#C0392B,#F08A7E);--down-tint:light-dark(#FDECEA,#3A1B18);--warn:light-dark(#9A610A,#E2A64B);
+--wf-b:light-dark(#C9D2D6,#3A464B);--wf-c:light-dark(#EDB5A8,#7A4A40)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
-body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0E0E0E;z-index:60}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
 a{color:inherit}
-h1,h2,h3,.disp{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.02em;line-height:1.08}
+h1,h2,h3,.disp{font-family:'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08}
 h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
 h3{font-size:20px}
 h4{font-size:16px;font-weight:700;margin-bottom:10px}
@@ -37,39 +37,40 @@ h4{font-size:16px;font-weight:700;margin-bottom:10px}
 .lead-p{color:var(--mut);max-width:62ch;font-size:17px}
 .mut{color:var(--mut)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.dark{background:#0E0E0E;color:#F0EDE6;--ink:#F0EDE6;--mut:#A39A8B;--line:#2E2B27;--surf:#171717;--surf2:#222;--gold:#C9A84C;--up:#55C991;--down:#E8806F;--bg:#0E0E0E;--wf-b:#4A453D;--wf-c:#7A4A40}
+.tint{background:var(--acc-tint)}
+.foot{background:var(--surf)}
 /* header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid #2E2B27;padding-block:12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid var(--line);padding-block:12px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
 .hd{display:flex;align-items:center;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px 'Playfair Display',serif;letter-spacing:.06em}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.06em}
 .logo svg{width:30px;height:30px}
 nav.main{display:flex;gap:18px;margin-left:auto;font-size:15px}
-nav.main a{text-decoration:none;color:#CFC8BA;white-space:nowrap}
-nav.main a:hover{color:#E8C97A}
+nav.main a{text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.main a:hover{color:var(--acc-ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px 'DM Sans',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
-.btn-gold{background:var(--goldbg);color:#141311}
-.btn-gold:hover{background:#E8C97A}
+.btn-pri{background:var(--acc);color:var(--on-acc)}
+.btn-pri:hover{background:color-mix(in srgb,var(--acc) 85%,#000)}
 .btn-out{border-color:currentColor;background:transparent;color:inherit}
-.btn-out:hover{border-color:var(--gold);color:var(--gold)}
-.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn-out:hover{border-color:var(--acc-ink);color:var(--acc-ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 details.menu{display:none;margin-left:auto;position:relative}
-details.menu summary{list-style:none;cursor:pointer;padding:10px 14px;border:1px solid #3a362f;border-radius:999px;font-size:14px}
-details.menu div{position:absolute;right:0;top:48px;background:#171717;border:1px solid #2E2B27;border-radius:12px;padding:8px;display:grid;min-width:220px}
-details.menu a{padding:10px 12px;text-decoration:none;color:#F0EDE6}
-@media(max-width:1340px){nav.main{display:none}details.menu{display:block}.hd .btn-out{margin-left:auto}}
+details.menu summary{list-style:none;cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+details.menu div{position:absolute;right:0;top:48px;background:var(--bg);box-shadow:0 10px 30px rgba(17,20,23,.12);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;min-width:220px}
+details.menu a{padding:10px 12px;text-decoration:none;color:var(--ink)}
+@media(max-width:1220px){nav.main{display:none}details.menu{display:block;margin-left:0}.hd .btn-out{margin-left:auto}}
 @media(max-width:600px){.hd .btn{display:none}}
 /* hero */
 .hero{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
 .hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;margin-bottom:18px}
-.hero h1 span{display:block;color:#C9A84C}
+.hero h1 span{display:block;color:var(--acc-ink)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
-.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid #2E2B27;padding-top:18px;font-size:14px;color:#A39A8B}
-.proof b{display:block;color:#F0EDE6;font-size:15px}
-.feat{background:#151515;border:1px solid #2E2B27;border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--mut)}
+.proof b{display:block;color:var(--ink);font-size:15px}
+.feat{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
 .feat-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
-.feat .big{font:800 clamp(44px,5vw,64px)/1 'Playfair Display',serif;color:var(--up)}
-.feat .k{font-size:14px;color:#A39A8B}
+.feat .big{font:800 clamp(44px,5vw,64px)/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--up)}
+.feat .k{font-size:14px;color:var(--mut)}
 /* waterfall */
 .wf{display:grid;gap:7px}
 .wr{display:grid;grid-template-columns:8.6em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
@@ -80,17 +81,17 @@ details.menu a{padding:10px 12px;text-decoration:none;color:#F0EDE6}
 .wr.p i{background:var(--up)}
 .wr.n i{background:var(--down)}
 .wr.v{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
-.wr.v i{background:transparent;border:1.5px solid var(--gold)}
+.wr.v i{background:transparent;border:1.5px solid var(--acc-ink)}
 .wr.p .wl,.wr.p .wv{color:var(--up);font-weight:700}
 .wr.n .wl,.wr.n .wv{color:var(--down);font-weight:700}
 .wv{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:6.4em}
 @media(max-width:420px){.wr{grid-template-columns:7.4em minmax(0,1fr) auto;gap:6px;font-size:13px}}
 /* services */
-.svc{display:grid;gap:0;border-top:1px solid #2E2B27;margin-top:clamp(36px,5vw,64px)}
-.svc a{display:block;padding:18px 18px 18px 0;text-decoration:none;border-bottom:1px solid #2E2B27}
-.svc a b{display:block;font-size:16px;color:#F0EDE6}
-.svc a span{font-size:14px;color:#A39A8B}
-.svc a:hover b{color:#E8C97A}
+.svc{display:grid;gap:0;border-top:1px solid var(--line);margin-top:clamp(36px,5vw,64px)}
+.svc a{display:block;padding:18px 18px 18px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.svc a b{display:block;font-size:16px;color:var(--ink)}
+.svc a span{font-size:14px;color:var(--mut)}
+.svc a:hover b{color:var(--acc-ink)}
 @media(min-width:680px){.svc{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}}
 @media(min-width:1180px){.svc{grid-template-columns:repeat(6,minmax(0,1fr))}.svc a{border-bottom:0}}
 /* section head */
@@ -98,31 +99,31 @@ details.menu a{padding:10px 12px;text-decoration:none;color:#F0EDE6}
 .sample{font-size:13px;color:var(--mut);margin-top:6px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:700}
 select,input[type=text],input[type=tel],input[type=number]{font:16px 'DM Sans',sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 /* lots */
 .grid3{display:grid;gap:22px}
 @media(min-width:620px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:980px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
-.ph{position:relative;aspect-ratio:16/10;background:#EFE4CF;overflow:hidden}
+.ph{position:relative;aspect-ratio:16/10;background:#E3F6F5;overflow:hidden}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
-.tag{position:absolute;left:12px;top:12px;background:rgba(14,14,14,.82);color:#F0EDE6;font-size:13px;font-weight:500;padding:5px 10px;border-radius:999px}
-.seal{position:absolute;right:12px;bottom:12px;background:#0E0E0E;color:#F0EDE6;border:1px solid #C9A84C;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px}
-.seal b{font:800 28px/1 'Playfair Display',serif;color:#E8C97A}
-.seal small{font-size:12px;line-height:1.25;color:#CFC8BA}
+.tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:#111417;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+.seal{position:absolute;right:12px;bottom:12px;background:#fff;color:#111417;border:2px solid #0ABAB5;box-shadow:0 4px 14px rgba(17,20,23,.12);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.seal b{font:800 26px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#087F7B}
+.seal small{font-size:12px;line-height:1.25;color:#5E6A71}
 .lb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0E0E0E;color:#E8C97A;font-size:13.5px;font-weight:500;padding:9px 16px}
+.strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--acc-tint);color:var(--acc-ink);font-size:13.5px;font-weight:500;padding:9px 16px}
 .strip svg{width:18px;height:18px;flex:none}
 .strip b{margin-left:auto;font-weight:700;white-space:nowrap}
-.strip.hot{background:#B03A2A;color:#fff}
+.strip.hot{background:var(--down-tint);color:var(--down)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:13px;background:var(--surf2);border-radius:6px;padding:3px 9px}
 .pricerow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-block:1px dashed var(--line);padding-block:12px}
-.price2{font:800 clamp(24px,2.4vw,28px)/1.1 'Playfair Display',serif;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
-.off{background:#15734A;color:#fff;font-weight:700;font-size:16px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.price2{font:800 clamp(24px,2.4vw,28px)/1.1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--acc-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.off{background:var(--acc);color:var(--on-acc);font-weight:700;font-size:16px;padding:6px 14px;border-radius:999px;white-space:nowrap}
 .lot h3{font-size:18px;line-height:1.25}
 .addr{font-size:13.5px;color:var(--mut);margin-top:4px}
 .pracas{display:grid;gap:4px;font-size:13.5px}
@@ -130,7 +131,7 @@ select,input[type=text],input[type=tel],input[type=number]{font:16px 'DM Sans',s
 .pracas b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);font-weight:500}
 .pracas .cur b{font-weight:700}
 .elp{background:var(--surf);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
-.elp-h{font-size:13px;font-weight:700;color:var(--gold)}
+.elp-h{font-size:13px;font-weight:700;color:var(--acc-ink)}
 .elp .money{border:0;padding:0}
 .vd{font-size:14px;font-weight:700}
 .mx{font-size:13.5px;color:var(--mut)}
@@ -157,11 +158,11 @@ select,input[type=text],input[type=tel],input[type=number]{font:16px 'DM Sans',s
 .math{margin-top:28px;display:grid;gap:16px;background:var(--surf);border-radius:16px;padding:clamp(18px,3vw,28px)}
 @media(min-width:800px){.math{grid-template-columns:1.2fr 1fr 1fr;align-items:center}}
 .math .disp{font-size:24px}
-.math .n{font:800 36px/1 'Playfair Display',serif}
+.math .n{font:800 36px/1 'Plus Jakarta Sans',system-ui,sans-serif}
 /* steps */
 .route{display:grid;gap:0;counter-reset:s;list-style:none;padding:0}
 .route li{position:relative;padding:0 0 26px 52px}
-.route li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--goldbg);color:#141311;font-weight:700;display:grid;place-items:center}
+.route li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--on-acc);font-weight:700;display:grid;place-items:center}
 .route li::after{content:'';position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
 .route li:last-child::after{display:none}
 .route b{display:block;font-size:17px;margin-bottom:2px}
@@ -176,7 +177,7 @@ select,input[type=text],input[type=tel],input[type=number]{font:16px 'DM Sans',s
 .fld{display:grid;gap:6px;margin-bottom:16px}
 .fld label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
 .fld label b{color:var(--ink);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px;cursor:pointer}
 .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:16px}
 .out dt{font-size:13px;color:var(--mut)}
 .out dd{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -189,16 +190,16 @@ input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:point
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 /* homes */
 .home .ph{aspect-ratio:16/9}
-.home .price{font:800 24px 'Playfair Display',serif}
+.home .price{font:800 24px 'Plus Jakarta Sans',system-ui,sans-serif}
 .home .inst{font-size:14px;color:var(--mut)}
 .home .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .home .act button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer}
-.home .act button:hover{border-color:var(--gold)}
+.home .act button:hover{border-color:var(--acc-ink)}
 /* invest */
 .inv{display:grid;gap:28px}
 @media(min-width:900px){.inv{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
 .stack{display:flex;height:56px;border-radius:12px;overflow:hidden;margin:16px 0 8px}
-.stack i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#141311;transition:flex-basis .4s}
+.stack i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#111417;transition:flex-basis .4s}
 .bk{display:grid;gap:12px;margin-top:16px}
 @media(min-width:620px){.bk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .bk div{border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -219,15 +220,15 @@ input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:point
 .mt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12.5px;color:var(--mut);margin-top:4px}
 .dots{display:flex;gap:3px;margin-top:3px}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.dots i.on{background:var(--gold)}
+.dots i.on{background:var(--acc-ink)}
 .mk{display:grid;gap:32px;align-items:center}
 @media(min-width:900px){.mk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.funnel{background:#0E0E0E;color:#F0EDE6;border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;gap:8px}
-.fh{font-size:14px;color:#A39A8B;margin-bottom:6px}
+.funnel{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;gap:8px}
+.fh{font-size:14px;color:var(--mut);margin-bottom:6px}
 .fs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
-.fb{width:var(--w);background:#3A3328;color:#F0EDE6;border-radius:6px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fs.last .fb{background:#C9A84C;color:#141311}
-.fm{font-size:13px;color:#CFC8BA;text-align:right;max-width:13em}
+.fb{width:var(--w);background:var(--acc-tint);color:var(--acc-ink);border-radius:6px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs.last .fb{background:var(--acc);color:var(--on-acc)}
+.fm{font-size:13px;color:var(--mut);text-align:right;max-width:13em}
 @media(max-width:480px){.fs{grid-template-columns:1fr}.fm{text-align:left;max-width:none}}
 .svk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
 .svk b{display:block;font-size:17px;margin-bottom:4px}
@@ -235,13 +236,13 @@ input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:point
 .plans{display:grid;gap:16px;margin-top:28px}
 @media(min-width:780px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .plan{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
-.plan.hl{border:2px solid var(--goldbg)}
+.plan.hl{border:2px solid var(--acc)}
 .plan b{font-size:18px}
-.pv{font:800 30px/1.2 'Playfair Display',serif;margin:6px 0 10px}
+.pv{font:800 30px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;margin:6px 0 10px}
 .pv small{font:500 15px 'DM Sans',sans-serif;color:var(--mut)}
 .plan ul{padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:4px}
 .rent .wr{grid-template-columns:9.4em minmax(0,1fr) auto}
-.calc-link{display:inline-flex;margin-top:12px;font-weight:700;color:var(--gold)}
+.calc-link{display:inline-flex;margin-top:12px;font-weight:700;color:var(--acc-ink)}
 /* ecossistema */
 .eco{display:grid;gap:32px;align-items:center}
 @media(min-width:900px){.eco{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -250,38 +251,38 @@ input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:point
 @media(min-width:560px){.links div{grid-template-columns:12em minmax(0,1fr);gap:16px}}
 .links dt{font-weight:700}
 .links dd{color:var(--mut);margin:0}
-.preview{display:flex;flex-direction:column;gap:12px;background:#0E0E0E;color:#F0EDE6;border-radius:20px;padding:clamp(20px,3vw,30px);text-decoration:none;border:1px solid #2E2B27}
-.preview:hover{border-color:#C9A84C}
-.pv-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#A39A8B}
-.av2{width:34px;height:34px;border-radius:50%;background:#C9A84C;color:#141311;display:grid;place-items:center;font-weight:700;font-size:13px}
-.pv-k{font-size:14px;color:#A39A8B}
-.pv-big{font:800 clamp(40px,5vw,58px)/1 'Playfair Display',serif}
+.preview{display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--ink);box-shadow:0 18px 40px rgba(17,20,23,.08);border-radius:20px;padding:clamp(20px,3vw,30px);text-decoration:none;border:1px solid var(--line)}
+.preview:hover{border-color:var(--acc)}
+.pv-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.av2{width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-weight:700;font-size:13px}
+.pv-k{font-size:14px;color:var(--mut)}
+.pv-big{font:800 clamp(40px,5vw,58px)/1 'Plus Jakarta Sans',system-ui,sans-serif}
 .pv-bar{display:flex;gap:3px;height:20px;border-radius:6px;overflow:hidden}
-.pv-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#CFC8BA}
+.pv-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
 .pv-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-.pv-row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-top:1px solid #2E2B27;padding-top:10px}
-.pv-row span{color:#A39A8B}
-.pv-row b{color:#55C991;font-variant-numeric:tabular-nums}
-.pv-goal{font-size:14px;background:#1C1914;border-radius:10px;padding:10px 12px;color:#E8C97A}
+.pv-row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-top:1px solid var(--line);padding-top:10px}
+.pv-row span{color:var(--mut)}
+.pv-row b{color:var(--up);font-variant-numeric:tabular-nums}
+.pv-goal{font-size:14px;background:var(--acc-tint);border-radius:10px;padding:10px 12px;color:var(--acc-ink);font-weight:500}
 /* lead */
 .leadg{display:grid;gap:32px}
 @media(min-width:900px){.leadg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
-form.lf2{display:grid;gap:12px;background:#151515;border:1px solid #2E2B27;border-radius:18px;padding:clamp(18px,3vw,28px)}
-form.lf2 label{font-size:14px;color:#A39A8B;display:grid;gap:6px}
+form.lf2{display:grid;gap:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px rgba(17,20,23,.06);border-radius:18px;padding:clamp(18px,3vw,28px)}
+form.lf2 label{font-size:14px;color:var(--mut);display:grid;gap:6px}
 .row2{display:grid;gap:12px}
 @media(min-width:520px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chk{display:flex!important;gap:10px;align-items:center;flex-direction:row}
-.chk input{width:20px;height:20px;accent-color:#C9A84C}
-.ok{background:rgba(85,201,145,.12);border:1px solid #55C991;border-radius:12px;padding:14px;font-size:15px}
-.ok a{color:#55C991;font-weight:700}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.ok{background:color-mix(in srgb,var(--up) 10%,transparent);border:1px solid var(--up);border-radius:12px;padding:14px;font-size:15px}
+.ok a{color:var(--up);font-weight:700}
 .bul{list-style:none;padding:0;display:grid;gap:10px;margin-top:18px}
-.bul li{padding-left:26px;position:relative;color:#CFC8BA}
-.bul li::before{content:'';position:absolute;left:0;top:.55em;width:12px;height:2px;background:#C9A84C}
-footer{font-size:14px;color:#A39A8B;border-top:1px solid #2E2B27}
+.bul li{padding-left:26px;position:relative;color:var(--ink)}
+.bul li::before{content:'';position:absolute;left:0;top:.55em;width:12px;height:2px;background:var(--acc)}
+footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 .fg{display:grid;gap:24px}
 @media(min-width:800px){.fg{grid-template-columns:1.2fr 1fr 1fr}}
-footer b{color:#F0EDE6;display:block;margin-bottom:6px}
-.legal{margin-top:28px;padding-top:20px;border-top:1px solid #2E2B27;font-size:13px;line-height:1.6}
+footer b{color:var(--ink);display:block;margin-bottom:6px}
+.legal{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;line-height:1.6}
 .wa{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#1FA855;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .wa svg{width:30px;height:30px}
 /* dialog */
@@ -290,9 +291,9 @@ dialog::backdrop{background:rgba(0,0,0,.62)}
 .mh{display:grid;gap:20px;padding:clamp(16px,2.6vw,26px);border-bottom:1px solid var(--line)}
 @media(min-width:820px){.mh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ba figure{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#EFE4CF;margin:0}
+.ba figure{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#E3F6F5;margin:0}
 .ba svg{position:absolute;inset:0;width:100%;height:100%}
-.ba figcaption{position:absolute;left:8px;bottom:8px;background:rgba(14,14,14,.82);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px}
+.ba figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);color:#111417;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
 svg.old{filter:grayscale(.9) brightness(.92) contrast(.92)}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;z-index:3}
 .mh h3{font-size:clamp(24px,3vw,32px);margin:4px 0 6px}
@@ -306,12 +307,12 @@ svg.old{filter:grayscale(.9) brightness(.92) contrast(.92)}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
 .seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer;border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);font-weight:700}
 .bid{background:var(--surf);border-radius:12px;padding:14px;font-size:15px;display:grid;gap:8px}
-.bid b{font-size:22px;color:var(--gold)}
+.bid b{font-size:22px;color:var(--acc-ink)}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .vs div{border:1px solid var(--line);border-radius:12px;padding:12px}
-.vs .n{font:800 28px/1.1 'Playfair Display',serif}
+.vs .n{font:800 28px/1.1 'Plus Jakarta Sans',system-ui,sans-serif}
 .vs p{font-size:13px;color:var(--mut)}
 .vs .bad .n{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
 .vs .good{border-color:var(--up)}
@@ -324,10 +325,10 @@ svg.old{filter:grayscale(.9) brightness(.92) contrast(.92)}
 .chks div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .chks dt{color:var(--mut)}
 .chks dd{font-weight:500;text-align:right}
-form.dossie{margin:0 clamp(16px,2.6vw,26px) 18px;background:#0E0E0E;color:#F0EDE6;border-radius:14px;padding:clamp(16px,2.6vw,24px);display:grid;gap:12px}
+form.dossie{margin:0 clamp(16px,2.6vw,26px) 18px;background:var(--acc-tint);color:var(--ink);border-radius:14px;padding:clamp(16px,2.6vw,24px);display:grid;gap:12px}
 form.dossie .row3{display:grid;gap:10px}
 @media(min-width:640px){form.dossie .row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}
-form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
+form.dossie input{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .prem{font-size:12.5px;color:var(--mut);padding:0 clamp(16px,2.6vw,26px) 22px;line-height:1.55}
 @media(max-width:600px){dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
 @media(max-width:600px){.proof{display:none}.hero .cta{margin:20px 0 0}.hero h1{font-size:38px}.mh{padding-top:62px}}
@@ -336,10 +337,10 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
 </head>
 <body>
 
-<header class="dark band" style="padding-block:12px">
+<header class="band" style="padding-block:12px">
   <div class="wrap hd">
     <a class="logo" href="#topo" aria-label="ELPIDA início">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14L16 5l12 9v14" fill="none" stroke="#C9A84C" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 24l5-5 4 3 6-8" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14L16 5l12 9v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 24l5-5 4 3 6-8" fill="none" stroke="#0ABAB5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       ELPIDA
     </a>
     <nav class="main" aria-label="Principal">
@@ -351,21 +352,21 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
       <a href="#marketing">Marketing</a>
     </nav>
     <a class="btn btn-out" href="portal.html" style="min-height:42px">Área do cliente</a>
-    <a class="btn btn-gold" href="#contato">Falar com especialista</a>
+    <a class="btn btn-pri" href="#contato">Falar com especialista</a>
     <details class="menu"><summary>Menu</summary><div>
       <a href="#oportunidades">Oportunidades</a><a href="calculadora.html">Calculadora</a><a href="#imoveis">Imóveis</a><a href="#credito">Crédito e consórcio</a><a href="#investimentos">Investimentos</a><a href="#marketing">Marketing</a><a href="portal.html">Área do cliente</a><a href="#contato">Falar com especialista</a>
     </div></details>
   </div>
 </header>
 
-<section class="dark band" id="topo">
+<section class="band" id="topo">
   <div class="wrap">
     <div class="hero">
       <div>
         <h1>Imóveis para morar. <span>Oportunidades para multiplicar.</span></h1>
-        <p class="lead-p" style="color:#CFC8BA">Compra, venda, crédito, consórcio e imóveis de investimento em Limeira, com a conta inteira na mesa: preço, reforma, impostos, prazo e lucro líquido.</p>
+        <p class="lead-p">Compra, venda, crédito, consórcio e imóveis de investimento em Limeira, com a conta inteira na mesa: preço, reforma, impostos, prazo e lucro líquido.</p>
         <div class="cta">
-          <a class="btn btn-gold" href="#oportunidades">Ver oportunidades de investimento</a>
+          <a class="btn btn-pri" href="#oportunidades">Ver oportunidades de investimento</a>
           <a class="btn btn-out" href="#credito">Simular crédito</a>
         </div>
         <div class="proof">
@@ -403,12 +404,12 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
       <span class="pv-top"><span>Área do cliente · demonstração</span><span class="av2">RM</span></span>
       <span class="pv-k">Patrimônio com a ELPIDA</span>
       <span class="pv-big">R$ 1.596.000</span>
-      <span class="pv-bar"><i style="flex:1000;background:#C9A84C"></i><i style="flex:500;background:#4E8F72"></i><i style="flex:96;background:#7FA7C9"></i></span>
-      <span class="pv-leg"><span><i style="background:#C9A84C"></i>Imóveis R$ 1.000.000</span><span><i style="background:#4E8F72"></i>Investimentos R$ 500.000</span><span><i style="background:#7FA7C9"></i>Consórcio R$ 96.000</span></span>
+      <span class="pv-bar"><i style="flex:1000;background:#0ABAB5"></i><i style="flex:500;background:#1F5F8B"></i><i style="flex:96;background:#A7B4BC"></i></span>
+      <span class="pv-leg"><span><i style="background:#0ABAB5"></i>Imóveis R$ 1.000.000</span><span><i style="background:#1F5F8B"></i>Investimentos R$ 500.000</span><span><i style="background:#A7B4BC"></i>Consórcio R$ 96.000</span></span>
       <span class="pv-row"><span>Renda passiva por mês</span><b>R$ 7.160</b></span>
       <span class="pv-row"><span>Aluguel líquido, sem a administração</span><b>R$ 6.440</b></span>
       <span class="pv-goal">Objetivo: comprar um imóvel → 5 oportunidades cabem no seu patrimônio</span>
-      <span class="btn btn-gold" style="align-self:flex-start">Ver a demonstração</span>
+      <span class="btn btn-pri" style="align-self:flex-start">Ver a demonstração</span>
     </a>
   </div>
 </section>
@@ -436,7 +437,7 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
     </div>
     <div class="grid3" id="lots"></div>
     <div class="math">
-      <div><p class="disp">Por que mostramos o lucro líquido, e não o bruto</p><p class="mut" style="margin-top:6px;font-size:15px">Exemplo: comprar por R$ 200 mil, reformar com R$ 25 mil e vender por R$ 280 mil.</p><a href="calculadora.html" style="display:inline-block;margin-top:10px;font-weight:700;color:var(--gold)">Simule o seu imóvel na Calculadora ELPIDA →</a></div>
+      <div><p class="disp">Por que mostramos o lucro líquido, e não o bruto</p><p class="mut" style="margin-top:6px;font-size:15px">Exemplo: comprar por R$ 200 mil, reformar com R$ 25 mil e vender por R$ 280 mil.</p><a href="calculadora.html" style="display:inline-block;margin-top:10px;font-weight:700;color:var(--acc-ink)">Simule o seu imóvel na Calculadora ELPIDA →</a></div>
       <div><p class="mut" style="font-size:14px">Conta simples</p><p class="n mut" id="mathA"></p><p class="mut" style="font-size:14px">Ignora ITBI, registro, custo parado, corretagem e IR</p></div>
       <div><p class="mut" style="font-size:14px">Conta ELPIDA, em 6 meses</p><p class="n" style="color:var(--up)" id="mathB"></p><p class="mut" style="font-size:14px" id="mathC"></p></div>
     </div>
@@ -509,7 +510,7 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
         <h2>Mercado de capitais, do Tesouro à bolsa</h2>
         <p class="lead-p">Renda fixa, ações, fundos imobiliários, ETFs, BDRs, fundos, previdência e exterior em uma carteira que conversa com o seu patrimônio em imóveis.</p>
       </div>
-      <a class="btn btn-gold" href="#contato">Agendar análise de carteira</a>
+      <a class="btn btn-pri" href="#contato">Agendar análise de carteira</a>
     </div>
     <div class="inv">
       <div class="panel">
@@ -544,7 +545,7 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
         <p class="lead-p" style="font-size:19px;color:var(--ink)">O mesmo motor que traz os nossos clientes, trabalhando para imobiliárias, corretores, construtoras e negócios locais.</p>
         <p class="lead-p" style="margin-top:10px">Tráfego pago, conteúdo e atendimento no WhatsApp montados como um funil só, medido do anúncio até a venda. Sem relatório de curtidas.</p>
         <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
-          <a class="btn btn-gold" href="#contato" data-obj="Marketing para meu negócio">Quero um diagnóstico gratuito</a>
+          <a class="btn btn-pri" href="#contato" data-obj="Marketing para meu negócio">Quero um diagnóstico gratuito</a>
           <a class="btn btn-out" href="#planos">Ver planos</a>
         </div>
       </div>
@@ -575,11 +576,11 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
   </div>
 </section>
 
-<section class="dark band" id="contato">
+<section class="band tint" id="contato">
   <div class="wrap leadg">
     <div>
       <h2>Receba as oportunidades antes de virarem anúncio</h2>
-      <p class="lead-p" style="color:#CFC8BA">Os melhores lotes saem em poucos dias. Quem está na lista recebe a análise completa no WhatsApp assim que o imóvel passa na nossa curadoria.</p>
+      <p class="lead-p">Os melhores lotes saem em poucos dias. Quem está na lista recebe a análise completa no WhatsApp assim que o imóvel passa na nossa curadoria.</p>
       <ul class="bul">
         <li>Lucro líquido, lance máximo e riscos de cada lote</li>
         <li>Simulação de crédito e consórcio para quem vai morar</li>
@@ -606,13 +607,13 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
         <label>WhatsApp<input type="tel" id="ltel" required placeholder="(19) 9 0000-0000" autocomplete="tel"></label>
       </div>
       <label class="chk"><input type="checkbox" id="lvip" checked> Quero entrar na lista VIP de oportunidades</label>
-      <button class="btn btn-gold" type="submit">Continuar no WhatsApp</button>
+      <button class="btn btn-pri" type="submit">Continuar no WhatsApp</button>
       <div class="ok" id="lok" hidden></div>
     </form>
   </div>
 </section>
 
-<footer class="dark band">
+<footer class="band foot">
   <div class="wrap">
     <div class="fg">
       <div><b class="disp" style="font-size:22px">ELPIDA</b>Imóveis, crédito e investimentos em Limeira e região.</div>
@@ -710,7 +711,7 @@ function an(p){
  else{v='Fecha na conta base e no estresse';k='ok'}
  return {b,ocf,s,v,k,aa:b.tir===null?null:Math.pow(1+b.tir,12)-1};
 }
-const KC={ok:['var(--up)','#55C991'],warn:['var(--warn)','#E2A64B'],bad:['var(--down)','#E8806F']};
+const KC={ok:['var(--up)','#1A7F4B'],warn:['var(--warn)','#9A610A'],bad:['var(--down)','#C0392B']};
 function lmax(p){const f=l=>p.meta/100-calc({...p,lance:l}).roi;return f(0)>0?null:solve(f,0,Math.max(p.venda*2,1))}
 function lemp(p){const g=l=>{const q=calc({...p,lance:l});return oc(q.cap,p.rf/100,q.N)-q.lucro};return g(0)>0?null:solve(g,0,Math.max(p.venda*2,1))}
 function vmin(p){return calc({...p,venda:0}).lucro>0?0:solve(v=>calc({...p,venda:v}).lucro,0,Math.max(p.venda*3,1))}
@@ -757,7 +758,7 @@ function facade(seed,kind,cls){
    +`<rect x="190" y="158" width="26" height="42" fill="#6B4A35"/><rect x="136" y="140" width="36" height="26" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="236" y="140" width="36" height="26" fill="${win}" stroke="#fff" stroke-width="3"/>`;
   if(kind==='sobrado')b+=`<rect x="118" y="124" width="176" height="4" fill="#fff" opacity=".6"/><rect x="136" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="188" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="240" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/>`;
  }
- return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" class="${cls||''}" aria-hidden="true"><defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DDB4"/><stop offset="1" stop-color="#FBF3E4"/></linearGradient></defs><rect width="400" height="240" fill="url(#sk${seed})"/><circle cx="${300+r()*60}" cy="52" r="20" fill="#F7C873"/><path d="M0 170 Q100 ${130+r()*20} 200 160 T400 150 V240 H0z" fill="#C9D3AE"/>${tree(tr,1)}${b}${tree(340,.8)}<rect y="200" width="400" height="12" fill="#8FA86C"/><rect y="212" width="400" height="28" fill="#D8D0C0"/></svg>`;
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" class="${cls||''}" aria-hidden="true"><defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEFEE"/><stop offset="1" stop-color="#F4FBFB"/></linearGradient></defs><rect width="400" height="240" fill="url(#sk${seed})"/><circle cx="${300+r()*60}" cy="52" r="20" fill="#FFFFFF" opacity=".9"/><path d="M0 170 Q100 ${130+r()*20} 200 160 T400 150 V240 H0z" fill="#C9D3AE"/>${tree(tr,1)}${b}${tree(340,.8)}<rect y="200" width="400" height="12" fill="#8FA86C"/><rect y="212" width="400" height="28" fill="#D8D0C0"/></svg>`;
 }
 
 
@@ -856,8 +857,8 @@ function openDeal(id){
   <div><dt>Risco geral</dt><dd class="r-${d.risco}" style="font-weight:700">${d.risco}</dd></div>
   ${P.aval?`<div><dt>${d.cat==='leilao'?'Avaliação oficial':'Avaliação de mercado'}</dt><dd>${brl(P.aval)}</dd></div>`:''}${d.p2?`<div><dt>1ª praça</dt><dd>${fdt(d.p1[0])} · ${brl2(d.p1[1])}</dd></div><div><dt>2ª praça</dt><dd>${fdt(d.p2[0])} · ${brl2(d.p2[1])}</dd></div>`:''}</dl></div>
   <div><h4>Números da Calculadora ELPIDA</h4><table class="tbl" id="mt"></table><a class="calc-link" id="mcl" href="#">Abrir este imóvel na calculadora completa →</a></div></div>
- <form class="dossie" id="mf"><p class="disp" style="font-size:22px">Receba o dossiê completo deste imóvel</p><p style="color:#CFC8BA;font-size:15px">${d.cat==='leilao'?'Matrícula, edital, ':'Matrícula, '}vistoria com fotos, orçamento da obra e comparáveis do bairro.</p>
-  <div class="row3"><input type="text" id="dn" placeholder="Seu nome" required aria-label="Seu nome"><input type="tel" id="dt" placeholder="WhatsApp" required aria-label="WhatsApp"><button class="btn btn-gold" type="submit">Quero o dossiê</button></div><div class="ok" id="dok" hidden></div></form>
+ <form class="dossie" id="mf"><p class="disp" style="font-size:22px">Receba o dossiê completo deste imóvel</p><p class="mut" style="font-size:15px">${d.cat==='leilao'?'Matrícula, edital, ':'Matrícula, '}vistoria com fotos, orçamento da obra e comparáveis do bairro.</p>
+  <div class="row3"><input type="text" id="dn" placeholder="Seu nome" required aria-label="Seu nome"><input type="tel" id="dt" placeholder="WhatsApp" required aria-label="WhatsApp"><button class="btn btn-pri" type="submit">Quero o dossiê</button></div><div class="ok" id="dok" hidden></div></form>
  <p class="prem">Premissas da Calculadora ELPIDA: ITBI 3%, escritura e registro 1,5%, comissão do leiloeiro 5% (só em leilão), corretagem de venda 6%, IR da pessoa física pela tabela progressiva de ganho de capital, renda fixa de 0,8% ao mês líquida. Aluguel com vacância, administração e IR. Estimativas, não promessa de rentabilidade; confirme no edital, no banco, na prefeitura e com seu contador.</p>`;
  document.querySelectorAll('#dlgc input[type=range]').forEach(el=>el.oninput=()=>{st[el.dataset.k]=+el.value;setSeg(null);upd()});
  $('#s_pag').onchange=e=>{st.pag=e.target.value;upd()};
@@ -917,7 +918,7 @@ function sims(){
 ['#cv','#fp','#ft','#cp','#ca'].forEach(s=>$(s).oninput=sims); sims();
 
 /* investimentos */
-const BK=[{n:'Pós-fixado e reserva',c:'#CFC6B4'},{n:'Inflação e prefixado',c:'#B9A57A'},{n:'Imobiliário (FIIs e imóveis)',c:'#E8C97A'},{n:'Ações e ETFs',c:'#55C991'},{n:'Internacional',c:'#7FA7C9'}];
+const BK=[{n:'Pós-fixado e reserva',c:'#C9D2D6'},{n:'Inflação e prefixado',c:'#81D8D0'},{n:'Imobiliário (FIIs e imóveis)',c:'#0ABAB5'},{n:'Ações e ETFs',c:'#1F5F8B',t:'#fff'},{n:'Internacional',c:'#5B8DB8',t:'#fff'}];
 const PROF=[[45,35,10,5,5],[20,30,20,20,10],[10,15,20,35,20]];
 const UNIV=[
  ['Renda fixa pós-fixada','Tesouro Selic, CDB com liquidez diária, LCI e LCA',[5,1,1]],
@@ -931,7 +932,7 @@ $('#univ').innerHTML=UNIV.map(([t,d,[l,r,h]])=>`<div class="ac"><b>${t}</b><p>${
 let prof=1;
 function inv(){
  const A=+$('#ia').value, p=PROF[prof]; $('#iao').textContent=brl(A);
- $('#stk').innerHTML=p.map((v,i)=>`<i style="flex-basis:${v}%;background:${BK[i].c}">${v>=10?v+'%':''}</i>`).join('');
+ $('#stk').innerHTML=p.map((v,i)=>`<i style="flex-basis:${v}%;background:${BK[i].c};color:${BK[i].t||'#111417'}">${v>=10?v+'%':''}</i>`).join('');
  $('#bk').innerHTML=BK.map((b,i)=>`<div><i style="background:${b.c}"></i><span>${b.n} · ${p[i]}%</span><b>${brl(A*p[i]/100)}</b></div>`).join('');
 }
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prof=+b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));inv()});

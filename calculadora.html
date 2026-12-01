@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calculadora ELPIDA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F7F4EE;--card:#fff;--ink:#141311;--mute:#655D50;--line:#E3DACB;--ok:#15734A;--bad:#B03A2A;--brass:#8E6A1F;--field:#FBF9F5;
+:root{--bg:#F5F7F8;--card:#fff;--ink:#111417;--mute:#5E6A71;--line:#E2E7EA;--ok:#1A7F4B;--bad:#C0392B;--brass:#087F7B;--acc:#0ABAB5;--field:#FFFFFF;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E0E;--card:#171717;--ink:#F0EDE6;--mute:#A39A8B;--line:#2E2B27;--ok:#55C991;--bad:#E8806F;--brass:#C9A84C;--field:#121212}}
-:root[data-theme="dark"]{--bg:#0E0E0E;--card:#171717;--ink:#F0EDE6;--mute:#A39A8B;--line:#2E2B27;--ok:#55C991;--bad:#E8806F;--brass:#C9A84C;--field:#121212}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1416;--card:#161D20;--ink:#EEF3F4;--mute:#9AA8AE;--line:#263136;--ok:#4CC38A;--bad:#F08A7E;--brass:#5FDCD7;--acc:#2CCFC9;--field:#12191C}}
+:root[data-theme="dark"]{--bg:#0F1416;--card:#161D20;--ink:#EEF3F4;--mute:#9AA8AE;--line:#263136;--ok:#4CC38A;--bad:#F08A7E;--brass:#5FDCD7;--acc:#2CCFC9;--field:#12191C}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
-header{border-bottom:2px solid var(--brass);padding-bottom:12px;margin-bottom:20px}
+header{border-bottom:2px solid var(--acc);padding-bottom:12px;margin-bottom:20px}
 header small{color:var(--mute);font-weight:500}
-h1{margin:2px 0 4px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h1{margin:2px 0 4px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
 .back{display:inline-flex;gap:6px;align-items:center;color:var(--brass);font-weight:700;text-decoration:none;font-size:14px}
 header p{margin:0;color:var(--mute);max-width:64ch}
 .grid{display:grid;gap:20px}
@@ -54,7 +54,7 @@ button:hover{background:color-mix(in srgb,var(--brass) 14%,transparent)}
 svg.chart{width:100%;height:auto;display:block;margin:4px 0 10px}
 .cta{margin-top:16px;border:1px solid var(--brass);border-radius:6px;padding:12px 14px}
 .cta p{margin:0 0 8px;font-size:14px}
-a.btn{display:inline-block;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:4px;background:#C9A84C;color:#141311;text-decoration:none}
+a.btn{display:inline-block;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--acc);color:#062B2A;text-decoration:none}
 a.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .note{font-size:12.5px;color:var(--mute);margin-top:18px;border-left:3px solid var(--brass);padding-left:10px}
 </style>
@@ -177,7 +177,7 @@ function chart(fl,b){
   const pico=Math.min(...cum);
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Saldo acumulado de caixa mês a mês">
 <line x1="${pl}" x2="${W-pr}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--line)" stroke-dasharray="4 4"/>
-<polyline points="${pts}" fill="none" stroke="var(--brass)" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="${pl}" y="11" font-size="11.5" fill="var(--mute)">Pico de caixa: ${R(pico)}</text>
 <text x="${W-pr}" y="11" font-size="11.5" fill="${b.lucro>0?"var(--ok)":"var(--bad)"}" text-anchor="end">Resultado final: ${R(b.lucro)}</text>
 <text x="${pl}" y="${H-5}" font-size="11" fill="var(--mute)">mês 0</text>
