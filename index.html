@@ -43,8 +43,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom
 .hd{display:flex;align-items:center;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px 'Playfair Display',serif;letter-spacing:.06em}
 .logo svg{width:30px;height:30px}
-nav.main{display:flex;gap:22px;margin-left:auto;font-size:15px}
-nav.main a{text-decoration:none;color:#CFC8BA}
+nav.main{display:flex;gap:18px;margin-left:auto;font-size:15px}
+nav.main a{text-decoration:none;color:#CFC8BA;white-space:nowrap}
 nav.main a:hover{color:#E8C97A}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px 'DM Sans',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
 .btn-gold{background:var(--goldbg);color:#141311}
@@ -56,7 +56,7 @@ details.menu{display:none;margin-left:auto;position:relative}
 details.menu summary{list-style:none;cursor:pointer;padding:10px 14px;border:1px solid #3a362f;border-radius:999px;font-size:14px}
 details.menu div{position:absolute;right:0;top:48px;background:#171717;border:1px solid #2E2B27;border-radius:12px;padding:8px;display:grid;min-width:220px}
 details.menu a{padding:10px 12px;text-decoration:none;color:#F0EDE6}
-@media(max-width:1120px){nav.main{display:none}details.menu{display:block}}
+@media(max-width:1340px){nav.main{display:none}details.menu{display:block}.hd .btn-out{margin-left:auto}}
 @media(max-width:600px){.hd .btn{display:none}}
 /* hero */
 .hero{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
@@ -242,6 +242,27 @@ input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:point
 .plan ul{padding-left:18px;color:var(--mut);font-size:15px;display:grid;gap:4px}
 .rent .wr{grid-template-columns:9.4em minmax(0,1fr) auto}
 .calc-link{display:inline-flex;margin-top:12px;font-weight:700;color:var(--gold)}
+/* ecossistema */
+.eco{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.eco{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.links{display:grid;gap:0;margin-top:22px}
+.links div{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--line)}
+@media(min-width:560px){.links div{grid-template-columns:12em minmax(0,1fr);gap:16px}}
+.links dt{font-weight:700}
+.links dd{color:var(--mut);margin:0}
+.preview{display:flex;flex-direction:column;gap:12px;background:#0E0E0E;color:#F0EDE6;border-radius:20px;padding:clamp(20px,3vw,30px);text-decoration:none;border:1px solid #2E2B27}
+.preview:hover{border-color:#C9A84C}
+.pv-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#A39A8B}
+.av2{width:34px;height:34px;border-radius:50%;background:#C9A84C;color:#141311;display:grid;place-items:center;font-weight:700;font-size:13px}
+.pv-k{font-size:14px;color:#A39A8B}
+.pv-big{font:800 clamp(40px,5vw,58px)/1 'Playfair Display',serif}
+.pv-bar{display:flex;gap:3px;height:20px;border-radius:6px;overflow:hidden}
+.pv-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#CFC8BA}
+.pv-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.pv-row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-top:1px solid #2E2B27;padding-top:10px}
+.pv-row span{color:#A39A8B}
+.pv-row b{color:#55C991;font-variant-numeric:tabular-nums}
+.pv-goal{font-size:14px;background:#1C1914;border-radius:10px;padding:10px 12px;color:#E8C97A}
 /* lead */
 .leadg{display:grid;gap:32px}
 @media(min-width:900px){.leadg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
@@ -329,9 +350,10 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
       <a href="#investimentos">Investimentos</a>
       <a href="#marketing">Marketing</a>
     </nav>
+    <a class="btn btn-out" href="portal.html" style="min-height:42px">Área do cliente</a>
     <a class="btn btn-gold" href="#contato">Falar com especialista</a>
     <details class="menu"><summary>Menu</summary><div>
-      <a href="#oportunidades">Oportunidades</a><a href="calculadora.html">Calculadora</a><a href="#imoveis">Imóveis</a><a href="#credito">Crédito e consórcio</a><a href="#investimentos">Investimentos</a><a href="#marketing">Marketing</a><a href="#contato">Falar com especialista</a>
+      <a href="#oportunidades">Oportunidades</a><a href="calculadora.html">Calculadora</a><a href="#imoveis">Imóveis</a><a href="#credito">Crédito e consórcio</a><a href="#investimentos">Investimentos</a><a href="#marketing">Marketing</a><a href="portal.html">Área do cliente</a><a href="#contato">Falar com especialista</a>
     </div></details>
   </div>
 </header>
@@ -348,7 +370,7 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
         </div>
         <div class="proof">
           <div><b>Lucro líquido na capa</b>Leilão, retomada, mercado e aluguel</div>
-          <div><b>Comparado ao CDI</b>Você vê se o risco compensa</div>
+          <div><b>Comparado à renda fixa</b>Com teste de estresse</div>
           <div><b>Do lance à venda</b>Análise, reforma e revenda</div>
         </div>
       </div>
@@ -357,11 +379,37 @@ form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
     <div class="svc">
       <a href="#oportunidades"><b>Oportunidades</b><span>Leilões e imóveis abaixo do mercado</span></a>
       <a href="#imoveis"><b>Imóveis à venda</b><span>Para morar ou alugar</span></a>
-      <a href="#credito"><b>Crédito imobiliário</b><span>Comparamos bancos por você</span></a>
-      <a href="#credito"><b>Consórcio</b><span>Carta de crédito sem juros</span></a>
+      <a href="portal.html"><b>Locação e administração</b><span>Repasse e patrimônio na área do cliente</span></a>
+      <a href="#credito"><b>Crédito e consórcio</b><span>Financiamento ou carta, comparados</span></a>
       <a href="#investimentos"><b>Investimentos</b><span>Renda fixa, bolsa, fundos e exterior</span></a>
       <a href="#marketing"><b>ELPIDA Marketing</b><span>Tráfego e conteúdo para o seu negócio</span></a>
     </div>
+  </div>
+</section>
+
+<section class="band" id="ecossistema">
+  <div class="wrap eco">
+    <div>
+      <h2>Um patrimônio. Todas as soluções conectadas.</h2>
+      <p class="lead-p">Imóveis, aluguel, investimentos e consórcio na mesma conta. Você diz o objetivo e a ELPIDA mostra o caminho com o que você já tem.</p>
+      <dl class="links">
+        <div><dt>Tem dinheiro investido?</dt><dd>Mostramos quais imóveis ele compra hoje e de qual aplicação sai cada real.</dd></div>
+        <div><dt>Vendeu um imóvel?</dt><dd>Comparamos o aluguel de hoje com a renda de aplicar ou de trocar por imóveis de renda.</dd></div>
+        <div><dt>Tem carta de consórcio?</dt><dd>Calculamos o lance, a chance de contemplação e o imóvel que cabe na carta.</dd></div>
+        <div><dt>Tem imóvel alugado?</dt><dd>Administramos a locação e o repasse aparece todo mês na sua área do cliente.</dd></div>
+      </dl>
+    </div>
+    <a class="preview" href="portal.html" aria-label="Abrir a demonstração da área do cliente">
+      <span class="pv-top"><span>Área do cliente · demonstração</span><span class="av2">RM</span></span>
+      <span class="pv-k">Patrimônio com a ELPIDA</span>
+      <span class="pv-big">R$ 1.596.000</span>
+      <span class="pv-bar"><i style="flex:1000;background:#C9A84C"></i><i style="flex:500;background:#4E8F72"></i><i style="flex:96;background:#7FA7C9"></i></span>
+      <span class="pv-leg"><span><i style="background:#C9A84C"></i>Imóveis R$ 1.000.000</span><span><i style="background:#4E8F72"></i>Investimentos R$ 500.000</span><span><i style="background:#7FA7C9"></i>Consórcio R$ 96.000</span></span>
+      <span class="pv-row"><span>Renda passiva por mês</span><b>R$ 7.160</b></span>
+      <span class="pv-row"><span>Aluguel líquido, sem a administração</span><b>R$ 6.440</b></span>
+      <span class="pv-goal">Objetivo: comprar um imóvel → 5 oportunidades cabem no seu patrimônio</span>
+      <span class="btn btn-gold" style="align-self:flex-start">Ver a demonstração</span>
+    </a>
   </div>
 </section>
 

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Área do Cliente ELPIDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a private-banking statement for one family's whole patrimony
+   IDEA   the consolidated statement: every asset ELPIDA touches on one sheet, then the goal that moves it
+   PICTURE the patrimony bar: imóveis, investimentos and consórcio drawn to true size, with monthly income beside it
+   COLOUR ELPIDA near-black header, white sheet, gold accent; one colour per asset class
+   TYPE   Playfair Display for the big totals + DM Sans
+   LAYOUT laptop: total and bar across the top, income at right; three asset cards; goal planner below. Phone: stacked in that order */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0E0E0E);--surf:light-dark(#F7F4EE,#171717);--surf2:light-dark(#EEE8DC,#222);
+--ink:light-dark(#141311,#F0EDE6);--mut:light-dark(#655D50,#A39A8B);--line:light-dark(#E3DACB,#2E2B27);
+--gold:light-dark(#8E6A1F,#C9A84C);--up:light-dark(#15734A,#55C991);--down:light-dark(#B03A2A,#E8806F);--warn:light-dark(#9A610A,#E2A64B);
+--c-im:#C9A84C;--c-inv:#4E8F72;--c-co:#7FA7C9}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0E0E0E;z-index:60}
+a{color:inherit}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp,h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+h3{font-size:20px}
+.mut{color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+header{background:#0E0E0E;color:#F0EDE6;position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block:12px}
+.hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px 'Playfair Display',serif;letter-spacing:.06em}
+.logo svg{width:28px;height:28px}
+.who{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:#CFC8BA}
+.av{width:36px;height:36px;border-radius:50%;background:#C9A84C;color:#141311;display:grid;place-items:center;font-weight:700}
+.demo{background:#2A2418;color:#E8C97A;font-size:13px;text-align:center;padding:7px 16px}
+.top{display:grid;gap:22px;align-items:stretch}
+@media(min-width:960px){.top{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.sheet{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,28px)}
+.total{font:800 clamp(44px,6vw,72px)/1 'Playfair Display',serif;margin:6px 0 4px}
+.bar{display:flex;height:58px;border-radius:12px;overflow:hidden;margin:20px 0 12px;gap:3px}
+.bar i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-weight:700;font-size:14px;color:#141311;white-space:nowrap;overflow:hidden}
+.leg{display:grid;gap:10px}
+@media(min-width:600px){.leg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.leg div{border-top:3px solid;padding-top:8px}
+.leg b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.leg span{font-size:13.5px;color:var(--mut)}
+.inc{background:#0E0E0E;color:#F0EDE6;border-radius:18px;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:10px}
+.inc .big{font:800 clamp(38px,4.6vw,54px)/1 'Playfair Display',serif;color:#55C991}
+.inc .row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-bottom:1px solid #2E2B27;padding-bottom:8px}
+.inc .row span{color:#A39A8B}
+.inc .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards{display:grid;gap:18px}
+@media(min-width:960px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.card-h h3{display:flex;align-items:center;gap:8px}
+.card-h h3 i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.card-h b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prop{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.thumb{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#EFE4CF}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.kv{display:grid;gap:0;font-size:14px}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.kv div:last-child{border-bottom:0}
+.kv dt{color:var(--mut)}
+.kv dd{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.kv .t dd{font-weight:700;color:var(--up)}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.prog{height:10px;border-radius:999px;background:var(--surf2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--c-co)}
+.inv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.inv-row small{grid-column:1/-1;color:var(--mut);font-size:12.5px}
+.inv-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lock{color:var(--warn)}
+/* goals */
+.goals{background:var(--surf)}
+.tabs{display:grid;gap:10px;margin:18px 0 20px}
+@media(min-width:700px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tab{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.tab b{font-size:16px}
+.tab span{font-size:13.5px;color:var(--mut)}
+.tab[aria-pressed=true]{border:2px solid #C9A84C;padding:13px 15px}
+.plan{display:grid;gap:20px}
+@media(min-width:960px){.plan{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
+.ctl{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
+@media(min-width:960px){.ctl{position:sticky;top:84px}}
+.fld{display:grid;gap:6px}
+.fld label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
+.fld label b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#C9A84C;height:28px;cursor:pointer}
+input[type=number]{font:16px 'DM Sans',sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.chk{display:flex;gap:10px;align-items:center;font-size:14.5px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#C9A84C}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.power{display:grid;gap:10px}
+@media(min-width:560px){.power{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pw{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pw span{font-size:13px;color:var(--mut);display:block}
+.pw b{font:800 24px/1.2 'Playfair Display',serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pw p{font-size:13px;color:var(--mut);margin-top:4px}
+.res-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.opps{display:grid;gap:12px}
+.opp{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:520px){.opp{grid-template-columns:1fr}.opp .thumb{aspect-ratio:16/8}}
+.opp h4{font-size:16px;line-height:1.3}
+.opp .meta{font-size:13.5px;color:var(--mut)}
+.opp .nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0;font-size:14px}
+.opp .nums b{font-variant-numeric:tabular-nums}
+.how{font-size:13.5px;background:var(--surf);border-radius:10px;padding:8px 10px}
+.how b{color:var(--gold)}
+.vd{font-weight:700;font-size:13.5px}
+.cmp{display:grid;gap:10px;margin-top:6px}
+.cb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+@media(max-width:520px){.cb{grid-template-columns:1fr auto}.cb .t{grid-column:1/-1;order:3}}
+.cb .t{height:22px;background:var(--surf2);border-radius:5px;overflow:hidden}
+.cb .t i{display:block;height:100%;border-radius:5px}
+.cb b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.callout{background:var(--bg);border:1px solid var(--line);border-left:4px solid #C9A84C;border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+.hist{display:flex;gap:6px;align-items:flex-end;height:90px;margin:8px 0 2px}
+.hist div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
+.hist i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--surf2)}
+.hist i.win{background:#55C991}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:700 14.5px 'DM Sans',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;background:#C9A84C;color:#141311;white-space:nowrap}
+.btn.out{background:transparent;border-color:currentColor;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #C9A84C;outline-offset:2px}
+footer{background:#0E0E0E;color:#A39A8B;font-size:13px}
+</style>
+</head>
+<body>
+<header class="band" style="padding-block:12px">
+  <div class="wrap hd">
+    <a class="logo" href="index.html" aria-label="ELPIDA início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14L16 5l12 9v14" fill="none" stroke="#C9A84C" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 24l5-5 4 3 6-8" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ELPIDA</a>
+    <span style="font-size:14px;color:#A39A8B">Área do cliente</span>
+    <div class="who"><span>Ricardo M.<br><small>Assessor: Samuel</small></span><span class="av">RM</span></div>
+  </div>
+</header>
+<p class="demo">Demonstração com cliente e valores fictícios.</p>
+
+<section class="band">
+  <div class="wrap top">
+    <div class="sheet">
+      <p class="mut">Seu patrimônio com a ELPIDA</p>
+      <p class="total num" id="tot"></p>
+      <p class="mut" style="font-size:14px" id="totsub"></p>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="leg" id="leg"></div>
+    </div>
+    <div class="inc">
+      <p style="color:#A39A8B">Renda passiva por mês</p>
+      <p class="big num" id="inc"></p>
+      <div id="incrows"></div>
+      <p style="font-size:13px;color:#A39A8B">Próximo repasse do aluguel em 10/12/2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap cards">
+    <article class="card" id="cIm"></article>
+    <article class="card" id="cInv"></article>
+    <article class="card" id="cCo"></article>
+  </div>
+</section>
+
+<section class="band goals" id="objetivo">
+  <div class="wrap">
+    <h2>Qual é o seu próximo objetivo?</h2>
+    <p class="mut">Escolha um objetivo e a ELPIDA cruza o seu patrimônio com as oportunidades, o crédito e o consórcio.</p>
+    <div class="tabs" role="group" aria-label="Objetivo">
+      <button class="tab" data-g="buy" aria-pressed="true"><b>Comprar um imóvel</b><span>Para investir ou para morar</span></button>
+      <button class="tab" data-g="sell" aria-pressed="false"><b>Vendi um imóvel, quero aplicar</b><span>Compare renda de aluguel e de aplicação</span></button>
+      <button class="tab" data-g="cons" aria-pressed="false"><b>Contemplar meu consórcio</b><span>Lance, chance e o que comprar com a carta</span></button>
+    </div>
+    <div class="plan">
+      <div class="ctl" id="ctl"></div>
+      <div id="out"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Valores estimados com premissas da Calculadora ELPIDA (ITBI 3%, registro 1,5%, corretagem 6%, renda fixa de 0,8% ao mês líquida, financiamento a 11,5% ao ano em 35 anos). Não constituem recomendação nem promessa de rentabilidade. <a href="index.html" style="color:#E8C97A">Voltar ao site</a></div>
+</footer>
+
+<script>
+{
+const brl=v=>Math.round(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const pct=(v,d=1)=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const $=s=>document.querySelector(s);
+function loan(P,i,n,sis){
+  n=Math.max(1,Math.round(n));const pay=[],int=[],bal=[P];let b=P;
+  const pm=sis==="price"?(i?P*i/(1-Math.pow(1+i,-n)):P/n):0;
+  for(let k=1;k<=n;k++){
+    const it=b*i;let am,pg;
+    if(sis==="price"){pg=pm;am=pg-it}else{am=P/n;pg=am+it}
+    b=Math.max(0,b-am);pay.push(pg);int.push(it);bal.push(b);
+  }
+  return{pay,int,bal};
+}
+function irr(fl){
+  const npv=r=>{let s=0;for(let k=0;k<fl.length;k++)s+=fl[k]/Math.pow(1+r,k);return s};
+  let lo=-0.3,hi=1;const a=npv(lo),b=npv(hi);
+  if(!isFinite(a)||!isFinite(b)||a*b>0)return null;
+  for(let i=0;i<80;i++){const m=(lo+hi)/2,v=npv(m);(v>0)===(a>0)?lo=m:hi=m}
+  return(lo+hi)/2;
+}
+function gcap(g){if(g<=0)return 0;let r=0,lo=0;for(const[hi,a]of[[5e6,.15],[1e7,.175],[3e7,.2],[1e15,.225]]){if(g>lo)r+=(Math.min(g,hi)-lo)*a;lo=hi}return r}
+function calc(p){
+  const N=Math.max(1,Math.round(p.estr==="aluguel"?p.hor:p.prazo+p.ocup));
+  const ini=Math.round(p.ini+p.ocup);
+  const acq=p.lance*(p.leil+p.reg)/100+Math.max(p.lance,p.venal)*p.itbi/100;
+  const base=p.lance+acq+p.reforma+p.div+p.jur;
+  let L=null,fee=0,setup=0,P=0;
+  if(p.pag==="financiado"){
+    P=p.lance*(1-p.entf/100);
+    L=loan(P,Math.pow(1+p.txf/100,1/12)-1,p.nf,p.sis);fee=p.seg;setup=p.tar;
+  }else if(p.pag==="parcelado"){
+    P=p.lance*(1-p.entp/100);
+    L=loan(P,p.txp/100,p.np,"price");
+  }
+  const entry=p.lance-P;
+  const flow=new Array(N+1).fill(0);
+  flow[0]=-(entry+acq+p.reforma+p.div+p.jur+setup);
+  const rent=p.alug*(1-p.vac/100)*(1-p.adm/100)*(1-p.iral/100);
+  let credit=setup,hold=0;
+  for(let k=1;k<=N;k++){
+    let f=0;
+    if(L&&k<=L.pay.length){f-=L.pay[k-1]+fee;credit+=L.int[k-1]+fee}
+    if(p.estr==="aluguel"){
+      if(k>ini)f+=rent-p.manut;else{f-=p.mens;hold+=p.mens}
+    }else{f-=p.mens;hold+=p.mens}
+    flow[k]=f;
+  }
+  let cum=0,mn=0;
+  for(let k=0;k<=N;k++){cum+=flow[k];mn=Math.min(mn,cum)}
+  const cap=Math.max(-mn,1);
+  const bal=L?(N>=L.pay.length?0:L.bal[N]):0;
+  const liq=p.venda*(1-p.corr/100),bir=p.lance+acq+p.reforma*p.nfp/100+p.div+p.jur,gain=liq-bir,irv=p.trib==="pj"?p.venda*p.pjt/100:gcap(gain);
+  const sale=liq-bal-irv;
+  flow[N]+=sale;
+  const lucro=flow.reduce((a,b)=>a+b,0);
+  const first=L&&ini<L.pay.length?L.pay[ini]+fee:0;
+  return{N,acq,base,cap,lucro,roi:lucro/cap,flow,tir:irr(flow),credit,hold,P,bal,entry,rent,irv,
+    cf1:rent-p.manut-first,first,yld:base?(rent-p.manut)*12/base:0,ini};
+}
+function solve(f,lo,hi){for(let i=0;i<40;i++){const m=(lo+hi)/2;f(m)>0?hi=m:lo=m}return(lo+hi)/2}
+function monthly(roi,n){return roi>-1?Math.pow(1+roi,1/n)-1:-1}
+function rnd(seed){let s=seed*9301+49297;return()=>{s=s*16807%2147483647;return (s%10000)/10000}}
+function facade(seed,kind,cls){
+ const r=rnd(seed), pick=a=>a[Math.floor(r()*a.length)];
+ const wall=pick(['#E8DCC6','#D9C5A3','#CBD5CB','#E6CFC0','#D4CAB8','#C3CFD6']), roof=pick(['#8B5A3B','#6F4C3B','#5E5A55','#A0683F']);
+ const win='#9FBFCC', tr=60+r()*30;
+ let b='';
+ const tree=(x,s)=>`<rect x="${x-3}" y="${200-40*s}" width="6" height="${40*s}" fill="#6B4E36"/><circle cx="${x}" cy="${200-48*s}" r="${24*s}" fill="#5E7F4A"/><circle cx="${x+12*s}" cy="${200-38*s}" r="${17*s}" fill="#6F9256"/>`;
+ if(kind==='apto'){
+  b=`<rect x="236" y="70" width="86" height="130" fill="#E4DED2"/><rect x="134" y="38" width="118" height="162" fill="${wall}"/><rect x="226" y="38" width="26" height="162" fill="#000" opacity=".08"/>`;
+  for(let rr=0;rr<6;rr++)for(let c=0;c<3;c++)b+=`<rect x="${146+c*32}" y="${50+rr*24}" width="22" height="14" fill="${win}"/>`;
+  for(let rr=0;rr<6;rr++)b+=`<rect x="140" y="${66+rr*24}" width="106" height="2.5" fill="#fff" opacity=".7"/>`;
+  b+=`<rect x="178" y="180" width="30" height="20" fill="#5B4636"/>`;
+ }else{
+  const top=kind==='sobrado'?82:120, h=200-top;
+  b=`<rect x="118" y="${top}" width="176" height="${h}" fill="${wall}"/><rect x="252" y="${top}" width="42" height="${h}" fill="#000" opacity=".08"/>`
+   +`<polygon points="104,${top+2} 206,${top-44} 308,${top+2}" fill="${roof}"/><polygon points="206,${top-44} 308,${top+2} 206,${top+2}" fill="#000" opacity=".14"/>`
+   +`<rect x="190" y="158" width="26" height="42" fill="#6B4A35"/><rect x="136" y="140" width="36" height="26" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="236" y="140" width="36" height="26" fill="${win}" stroke="#fff" stroke-width="3"/>`;
+  if(kind==='sobrado')b+=`<rect x="118" y="124" width="176" height="4" fill="#fff" opacity=".6"/><rect x="136" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="188" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="240" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/>`;
+ }
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" class="${cls||''}" aria-hidden="true"><defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DDB4"/><stop offset="1" stop-color="#FBF3E4"/></linearGradient></defs><rect width="400" height="240" fill="url(#sk${seed})"/><circle cx="${300+r()*60}" cy="52" r="20" fill="#F7C873"/><path d="M0 170 Q100 ${130+r()*20} 200 160 T400 150 V240 H0z" fill="#C9D3AE"/>${tree(tr,1)}${b}${tree(340,.8)}<rect y="200" width="400" height="12" fill="#8FA86C"/><rect y="212" width="400" height="28" fill="#D8D0C0"/></svg>`;
+}
+
+
+
+const BASE={tipo:'leilao',estr:'revenda',pag:'avista',lance:0,aval:0,venda:0,leil:5,itbi:3,venal:0,reg:1.5,reforma:0,div:0,jur:0,ocup:0,mens:0,prazo:6,alug:0,vac:8,adm:8,iral:10,manut:150,ini:3,hor:60,entf:30,txf:11.5,nf:360,sis:'sac',seg:120,tar:3000,entp:30,np:24,txp:.5,corr:6,trib:'pf',nfp:100,pjt:5.9,rf:.8,rv:1,meta:20};
+const norm=x=>{const p={...BASE,...x};if(p.tipo==='comum'){p.leil=0;p.div=0;p.ocup=0}return p};
+const oc=(c,r,n)=>c*(Math.pow(1+r,n)-1);
+function an(p){const b=calc(p),ocf=oc(b.cap,p.rf/100,b.N);const sp={...p,reforma:p.reforma*1.2,venda:p.venda*.9};if(p.estr==='aluguel'){sp.alug=p.alug*.85;sp.ini=p.ini+3}else{sp.prazo=Math.ceil(p.prazo*1.5);if(p.tipo==='leilao')sp.ocup=p.ocup+3}if(p.pag==='financiado')sp.txf=p.txf+3;const s=calc(sp);
+ let v,k;if(b.lucro<=0){v='Dá prejuízo';k='down'}else if(s.lucro<=0){v='Perde se der errado';k='warn'}else if(b.lucro<ocf){v='Rende menos que a renda fixa';k='down'}else{v='Fecha na base e no estresse';k='up'}
+ return {b,v,k,aa:b.tir===null?null:Math.pow(1+b.tir,12)-1,ocf}}
+
+/* cliente fictício */
+const CL={renda:18000,custo:12000,
+ im:[{n:'Casa 4 dorm. com piscina',b:'Jardim Morro Azul',valor:1000000,alug:7000,adm:.08,custo:650000,contrato:'até 08/2028',reaj:'IPCA, em agosto',kind:'casa',seed:51}],
+ inv:[{n:'Tesouro Selic',c:'Renda fixa',v:120000,liq:'Resgate em D+1',ok:1,rv:0},{n:'CDB com liquidez diária',c:'Renda fixa',v:80000,liq:'Resgate em D+0',ok:1,rv:0},{n:'LCI 95% do CDI',c:'Renda fixa',v:60000,liq:'Carência até 03/2027',ok:0,rv:0},
+      {n:'Fundos imobiliários',c:'Renda variável',v:90000,liq:'Venda em D+2',ok:1,rv:1,y:.008},{n:'Ações',c:'Renda variável',v:100000,liq:'Venda em D+2',ok:1,rv:1},{n:'ETF global',c:'Internacional',v:50000,liq:'Venda em D+2',ok:1,rv:1}],
+ co:{carta:400000,prazo:200,pagas:48,adm:.18,fr:.02,ass:'15/12/2026',hist:[27,31,24,29,26,30],emb:.3}};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const vIm=sum(CL.im.map(i=>i.valor)), vInv=sum(CL.inv.map(i=>i.v)), co=CL.co, fc=co.carta/co.prazo*co.pagas, parc=co.carta*(1+co.adm+co.fr)/co.prazo;
+const aLiq=sum(CL.im.map(i=>i.alug*(1-i.adm))), prov=sum(CL.inv.map(i=>(i.y||0)*i.v)), total=vIm+vInv+fc;
+
+$('#tot').textContent=brl(total);
+$('#totsub').textContent=`${CL.im.length} imóvel, ${CL.inv.length} aplicações e 1 carta de consórcio. Sem dívidas.`;
+const parts=[['Imóveis',vIm,'var(--c-im)','1 imóvel alugado'],['Investimentos',vInv,'var(--c-inv)','Renda fixa, FIIs, ações e exterior'],['Consórcio',fc,'var(--c-co)','Já pago para a sua carta']];
+$('#bar').innerHTML=parts.map(([n,v,c])=>`<i style="flex:${v};background:${c}">${v/total>.12?n+' · '+pct(v/total,0):''}</i>`).join('');
+$('#leg').innerHTML=parts.map(([n,v,c,d])=>`<div style="border-color:${c}"><span>${n}</span><b>${brl(v)}</b><span>${d}</span></div>`).join('');
+$('#inc').textContent=brl(aLiq+prov);
+$('#incrows').innerHTML=`<div class="row"><span>Aluguel líquido, já sem a administração</span><b>${brl(aLiq)}</b></div><div class="row"><span>Rendimentos dos fundos imobiliários</span><b>${brl(prov)}</b></div><div class="row"><span>Renda passiva sobre o patrimônio</span><b>${pct((aLiq+prov)/total,2)} ao mês</b></div>`;
+
+const I=CL.im[0];
+$('#cIm').innerHTML=`<div class="card-h"><h3><i style="background:var(--c-im)"></i>Imóveis</h3><b>${brl(vIm)}</b></div>
+ <div class="prop"><div class="thumb">${facade(I.seed,I.kind)}</div><div><b>${I.n}</b><p class="mut" style="font-size:14px">${I.b} · avaliado em ${brl(I.valor)}</p><span class="pill" style="color:var(--up)">Alugado · administração ELPIDA</span></div></div>
+ <dl class="kv"><div><dt>Aluguel</dt><dd>${brl(I.alug)}</dd></div><div><dt>Taxa de administração (${pct(I.adm,0)})</dt><dd>− ${brl(I.alug*I.adm)}</dd></div><div class="t"><dt>Repasse para você</dt><dd>${brl(I.alug*(1-I.adm))}</dd></div><div><dt>Contrato</dt><dd>${I.contrato}</dd></div><div><dt>Reajuste</dt><dd>${I.reaj}</dd></div><div><dt>Rende sobre o valor</dt><dd>${pct(I.alug*(1-I.adm)/I.valor,2)} ao mês</dd></div></dl>`;
+$('#cInv').innerHTML=`<div class="card-h"><h3><i style="background:var(--c-inv)"></i>Investimentos</h3><b>${brl(vInv)}</b></div>
+ ${CL.inv.map(x=>`<div class="inv-row"><span>${x.n}</span><b>${brl(x.v)}</b><small class="${x.ok?'':'lock'}">${x.c} · ${x.liq}</small></div>`).join('')}
+ <p class="mut" style="font-size:13px">Custódia em corretora parceira, em seu nome.</p>`;
+$('#cCo').innerHTML=`<div class="card-h"><h3><i style="background:var(--c-co)"></i>Consórcio</h3><b>${brl(fc)}</b></div>
+ <div><b>Carta imobiliária de ${brl(co.carta)}</b><p class="mut" style="font-size:14px">Ainda não contemplada · próxima assembleia ${co.ass}</p></div>
+ <div><div class="prog"><i style="width:${co.pagas/co.prazo*100}%"></i></div><p class="mut" style="font-size:13px;margin-top:4px">${co.pagas} de ${co.prazo} parcelas pagas</p></div>
+ <dl class="kv"><div><dt>Parcela</dt><dd>${brl(parc)}</dd></div><div><dt>Já pago para a carta (fundo comum)</dt><dd>${brl(fc)}</dd></div><div><dt>Lance vencedor, média de 6 meses</dt><dd>${pct(sum(co.hist)/co.hist.length/100,0)} da carta</dd></div><div><dt>Lance embutido permitido</dt><dd>até ${pct(co.emb,0)} da carta</dd></div></dl>
+ <button class="btn out" data-go="cons" style="color:var(--ink)">Simular lance</button>`;
+
+/* oportunidades (mesmos imóveis da vitrine) */
+const DEALS=[
+ {id:'ELP-031',t:'Casa térrea com edícula',b:'Vila Cláudia',cat:'Leilão',kind:'casa',seed:7,carta:0,p:{tipo:'leilao',lance:175000,aval:286000,venda:310000,reforma:30000,jur:3000,mens:450,prazo:6}},
+ {id:'ELP-024',t:'Apartamento 2 dorm. com sacada',b:'Jardim Morro Azul',cat:'Retomada de banco',kind:'apto',seed:12,carta:1,p:{tipo:'comum',lance:148000,aval:221000,venda:235000,reforma:18000,jur:1500,mens:650,prazo:5}},
+ {id:'ELP-029',t:'Casa 3 dorm. para modernizar',b:'Jardim Glória',cat:'Mercado',kind:'casa',seed:21,carta:1,p:{tipo:'comum',lance:200000,aval:250000,venda:280000,reforma:25000,mens:600,prazo:6}},
+ {id:'ELP-025',t:'Sobrado comercial e residencial',b:'Centro',cat:'Mercado',kind:'sobrado',seed:4,carta:1,p:{tipo:'comum',lance:285000,aval:400000,venda:470000,reforma:55000,mens:700,prazo:7}},
+ {id:'ELP-036',t:'Sala comercial alugada',b:'Centro',cat:'Renda de aluguel',kind:'apto',seed:60,carta:1,p:{tipo:'comum',estr:'aluguel',lance:210000,aval:240000,venda:265000,mens:450,alug:2400,vac:5,adm:8,iral:10,manut:0,ini:0,hor:60}},
+ {id:'ELP-035',t:'Prédio de kitnets',b:'região da Unicamp',cat:'Renda de aluguel',kind:'apto',seed:52,carta:1,p:{tipo:'comum',estr:'aluguel',lance:620000,aval:680000,venda:760000,reforma:35000,mens:1400,alug:10000,vac:8,adm:8,iral:10,manut:400,ini:2,hor:60}}
+].map(d=>({...d,P:norm(d.p)}));
+const HOMES=[
+ {t:'Apartamento 2 dorm. mobiliado',b:'Centro',p:320000,kind:'apto',seed:3},{t:'Casa 3 dorm. reformada',b:'Jardim Glória',p:380000,kind:'casa',seed:9},
+ {t:'Apartamento 3 dorm. com varanda',b:'Parque Egisto Ragazzo',p:455000,kind:'apto',seed:38},{t:'Casa 3 dorm. com piscina',b:'Jardim Morro Azul',p:690000,kind:'casa',seed:51},
+ {t:'Sobrado 4 dorm. em condomínio',b:'Vila Cláudia',p:1150000,kind:'sobrado',seed:28}];
+
+/* capacidade */
+const iF=Math.pow(1.115,1/12)-1, NF=420;
+function avail(useRV){const res=CL.custo*6;const pool=CL.inv.filter(x=>x.ok&&(useRV||!x.rv));return {res,pool,disp:Math.max(0,sum(pool.map(x=>x.v))-res)}}
+function sources(need,pool){let r=need,out=[];for(const x of [...pool].sort((a,b)=>a.rv-b.rv)){if(r<=0)break;const t=Math.min(x.v,r);out.push(`${brl(t)} de ${x.n}`);r-=t}return out.join(', ')}
+const parcMax=()=>.3*(CL.renda+aLiq), finMax=()=>parcMax()/(1/NF+iF);
+function priceMax(disp){return Math.max(0,Math.min((disp+finMax())/1.045,disp/.245))}
+function sacFirst(P){return P/NF+P*iF}
+
+let goal='buy', st={mode:'inv',rv:true,sell:1000000,cost:650000,reinv:false,lance:30,emb:10};
+function setGoal(g){goal=g;document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));render()}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>setGoal(b.dataset.g));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){setGoal(g.dataset.go);$('#objetivo').scrollIntoView()}});
+const oppCard=(thumb,title,meta,nums,how,vd)=>`<div class="opp"><div class="thumb">${thumb}</div><div><h4>${title}</h4><p class="meta">${meta}</p><div class="nums">${nums}</div>${how?`<p class="how">${how}</p>`:''}${vd||''}</div></div>`;
+
+function ctlBuy(){return `<div class="seg" role="group" aria-label="Finalidade"><button data-m="inv" aria-pressed="${st.mode==='inv'}">Para investir</button><button data-m="live" aria-pressed="${st.mode==='live'}">Para morar</button></div>
+ <label class="chk"><input type="checkbox" id="rv" ${st.rv?'checked':''}> Usar também a renda variável (FIIs, ações e ETF)</label>
+ <p class="mut" style="font-size:14px">Mantemos uma reserva de emergência de ${brl(CL.custo*6)} (6 meses do seu custo de vida). A LCI está em carência e fica de fora.</p>`}
+function outBuy(){
+ const A=avail(st.rv), pm=priceMax(A.disp);
+ let h=`<div class="power"><div class="pw"><span>À vista, com seus investimentos</span><b>${brl(A.disp)}</b><p>Sem tocar na reserva</p></div><div class="pw"><span>Com financiamento</span><b>${brl(pm)}</b><p>Parcela de até ${brl(parcMax())}, 30% da sua renda com o aluguel</p></div><div class="pw"><span>Com a carta de consórcio</span><b>${brl(co.carta)}</b><p>Depois de contemplada. <a href="#" data-go="cons">Simular lance</a></p></div></div>`;
+ if(st.mode==='inv'){
+  const rows=DEALS.map(d=>{const av=an(d.P), fin=an({...d.P,pag:'financiado'});const fitA=av.b.cap<=A.disp, fitF=!fitA&&fin.b.cap<=A.disp&&d.P.tipo!=='leilao';return {d,av,fin,fitA,fitF}}).filter(r=>r.fitA||r.fitF);
+  h+=`<div class="res-h"><h3>Oportunidades que cabem no seu patrimônio</h3><span class="mut" style="font-size:14px">${rows.length} de ${DEALS.length} da vitrine</span></div><div class="opps">`;
+  h+=rows.length?rows.map(({d,av,fin,fitA})=>{const A2=fitA?av:fin, b=A2.b, rent=d.P.estr==='aluguel';
+   const nums=rent?`<span>Renda líquida <b>${pct(b.yld)} ao ano</b></span><span>Aluguel líquido <b>${brl(b.rent-d.P.manut)}/mês</b></span><span>TIR <b>${A2.aa===null?'n/d':pct(A2.aa)}</b></span>`:`<span>Lucro líquido <b>${brl(b.lucro)}</b></span><span>Retorno <b>${pct(b.roi)} em ${b.N} meses</b></span><span>TIR <b>${A2.aa===null?'n/d':pct(A2.aa)}</b></span>`;
+   const how=fitA?`<b>Como pagar:</b> ${sources(b.cap,A.pool)}. Sobra aplicado: ${brl(A.disp-b.cap)}.`:`<b>Como pagar:</b> 30% de entrada e custos com ${sources(b.cap,A.pool)}; o resto financiado (parcela inicial de ${brl(b.first)}).`;
+   return oppCard(facade(d.seed,d.kind),`${d.t} · ${d.b}`,`${d.cat} · ${d.id} · compra ${brl(d.P.lance)} · capital necessário ${brl(b.cap)}`,nums,how,`<p class="vd" style="color:var(--${A2.k})">${A2.v}${fitA?'':' (financiado)'}</p>`)}).join(''):`<p class="callout">Nenhuma oportunidade cabe sem usar a renda variável. Marque a opção ao lado ou simule o lance do consórcio.</p>`;
+  h+='</div>';
+ }else{
+  const list=HOMES.filter(x=>x.p<=pm);
+  h+=`<div class="res-h"><h3>Imóveis para morar no seu orçamento</h3><span class="mut" style="font-size:14px">até ${brl(pm)}</span></div><div class="opps">`;
+  h+=list.map(x=>{const ent=Math.max(x.p*.2,x.p-finMax()), P=x.p-ent, cst=x.p*.045;return oppCard(facade(x.seed,x.kind),`${x.t} · ${x.b}`,`À venda · ${brl(x.p)}`,`<span>Entrada <b>${brl(ent)}</b></span><span>ITBI e registro <b>${brl(cst)}</b></span><span>Parcela inicial <b>${brl(sacFirst(P))}</b></span>`,`<b>Entrada e custos:</b> ${sources(ent+cst,A.pool)}. O aluguel da sua casa cobre ${pct(Math.min(1,aLiq/sacFirst(P)),0)} da parcela.`,'')}).join('')||'<p class="callout">Nenhum imóvel no orçamento atual.</p>';
+  h+='</div>';
+ }
+ return h;
+}
+function ctlSell(){return `<div class="fld"><label for="sv">Valor de venda <b>${brl(st.sell)}</b></label><input type="range" id="sv" min="300000" max="2000000" step="10000" value="${st.sell}"></div>
+ <div class="fld"><label for="sc">Quanto você pagou no imóvel (com reformas)</label><input type="number" id="sc" value="${st.cost}" min="0" step="1000"></div>
+ <label class="chk"><input type="checkbox" id="ri" ${st.reinv?'checked':''}> Vou comprar outro imóvel residencial em até 180 dias</label>
+ <p class="mut" style="font-size:14px">Pré-preenchido com a sua casa do Jardim Morro Azul.</p>`}
+function outSell(){
+ const cor=st.sell*.06, gain=st.sell-cor-st.cost, ir=st.reinv?0:gcap(gain), liq=st.sell-cor-ir;
+ const rent=I.alug*(1-I.adm), rf=liq*.008;
+ const kit=DEALS.find(d=>d.id==='ELP-035'), kb=calc(kit.P), kitInc=kb.rent-kit.P.manut, rest=liq-kb.cap, mix=rest>=0?kitInc+rest*.008:null;
+ const opts=[['Manter a casa alugada',rent,'var(--c-im)'],['Vender e aplicar em renda fixa',rf,'var(--c-inv)']];if(mix!==null)opts.push(['Vender, comprar o prédio de kitnets e aplicar o resto',mix,'#55C991']);
+ const mx=Math.max(...opts.map(o=>o[1]));
+ return `<div class="power"><div class="pw"><span>Corretagem (6%)</span><b>${brl(cor)}</b></div><div class="pw"><span>IR sobre o ganho</span><b>${brl(ir)}</b><p>${st.reinv?'Pode ser isento ao comprar outro residencial em 180 dias; confirme com o contador':'Ganho de '+brl(Math.max(0,gain))}</p></div><div class="pw"><span>Fica com você</span><b>${brl(liq)}</b></div></div>
+ <div class="res-h"><h3>Quanto cada caminho paga por mês</h3></div>
+ <div class="cmp">${opts.map(([n,v,c])=>`<div class="cb"><span>${n}</span><span class="t"><i style="width:${v/mx*100}%;background:${c}"></i></span><b>${brl(v)}/mês</b></div>`).join('')}</div>
+ <p class="callout">${rf>rent?`Aplicado em renda fixa, o dinheiro da venda paga <b>${brl(rf-rent)} a mais por mês</b> que o aluguel atual, com liquidez. Em troca, você abre mão da valorização do imóvel.`:`O aluguel atual paga mais que a renda fixa. Manter o imóvel faz sentido se a valorização acompanhar a inflação.`}${mix!==null?` Comprando o prédio de kitnets (capital de ${brl(kb.cap)}) e aplicando ${brl(rest)}, a renda vai a <b>${brl(mix)}/mês</b> e continua em imóveis.`:''}</p>
+ <p class="note">Aluguel do prédio já descontados vacância, administração, IR e custos. Renda fixa a 0,8% ao mês líquida. Sem valorização dos imóveis.</p>`;
+}
+function ctlCons(){return `<div class="fld"><label for="cl">Lance total <b>${st.lance}% da carta</b></label><input type="range" id="cl" min="5" max="50" step="1" value="${st.lance}"></div>
+ <div class="fld"><label for="ce">Parte embutida na carta <b>${Math.min(st.emb,st.lance)}%</b></label><input type="range" id="ce" min="0" max="${co.emb*100}" step="1" value="${st.emb}"></div>
+ <p class="mut" style="font-size:14px">O lance embutido sai da própria carta (você recebe menos crédito). O restante é lance livre, pago com seus investimentos.</p>`}
+function outCons(){
+ const emb=Math.min(st.emb,st.lance)/100, tot=st.lance/100, livre=co.carta*(tot-emb), cred=co.carta*(1-emb);
+ const A=avail(true), wins=co.hist.filter(h=>h<=st.lance).length, comp=Math.max(0,A.disp-livre);
+ const ok=livre<=A.disp, mxh=Math.max(...co.hist,st.lance);
+ const list=[...DEALS.filter(d=>d.carta).map(d=>({t:d.t,b:d.b,p:d.P.lance,kind:d.kind,seed:d.seed,lab:d.cat})),...HOMES.map(h=>({t:h.t,b:h.b,p:h.p,kind:h.kind,seed:h.seed,lab:'Para morar'}))].filter(x=>x.p<=cred+comp).sort((a,b)=>b.p-a.p);
+ return `<div class="power"><div class="pw"><span>Lance livre, dos investimentos</span><b>${brl(livre)}</b><p>${ok?sources(livre,A.pool):'Maior que o disponível'}</p></div><div class="pw"><span>Crédito que você recebe</span><b>${brl(cred)}</b><p>Carta de ${brl(co.carta)} menos o embutido</p></div><div class="pw"><span>Teria vencido</span><b>${wins} de ${co.hist.length}</b><p>assembleias dos últimos 6 meses</p></div></div>
+ <div class="res-h"><h3>Lances vencedores do seu grupo</h3><span class="mut" style="font-size:14px">em % da carta</span></div>
+ <div class="hist" aria-hidden="true">${co.hist.map((h,i)=>`<div><i class="${h<=st.lance?'win':''}" style="height:${h/mxh*70}px"></i>${h}%</div>`).join('')}<div><i style="height:${st.lance/mxh*70}px;background:#C9A84C"></i>Seu</div></div>
+ <div class="res-h"><h3>O que comprar com a carta contemplada</h3><span class="mut" style="font-size:14px">crédito + ${brl(comp)} de investimentos</span></div>
+ <div class="opps">${list.slice(0,4).map(x=>oppCard(facade(x.seed,x.kind),`${x.t} · ${x.b}`,`${x.lab} · ${brl(x.p)}`,`<span>Da carta <b>${brl(Math.min(x.p,cred))}</b></span><span>Dos investimentos <b>${brl(Math.max(0,x.p-cred))}</b></span>`,'','')).join('')||'<p class="callout">Nenhum imóvel no crédito atual.</p>'}</div>
+ <p class="note">Leilão normalmente exige pagamento à vista em poucos dias e não aceita carta de consórcio; por isso só aparecem imóveis de mercado e retomadas. Histórico de lances ilustrativo.</p>`;
+}
+function bind(){
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;render()});
+ const on=(id,k,f=Number)=>{const el=$('#'+id);if(el)el.oninput=el.onchange=()=>{st[k]=el.type==='checkbox'?el.checked:f(el.value);if(el.type==='range'){const lab=el.closest('.fld')?.querySelector('label b');}renderOut()}};
+ on('rv','rv');on('sv','sell');on('sc','cost');on('ri','reinv');on('cl','lance');on('ce','emb');
+}
+function renderOut(){
+ $('#out').innerHTML=goal==='buy'?outBuy():goal==='sell'?outSell():outCons();
+ if(goal==='sell')$('#ctl label[for=sv] b').textContent=brl(st.sell);
+ if(goal==='cons'){$('#ctl label[for=cl] b').textContent=st.lance+'% da carta';$('#ctl label[for=ce] b').textContent=Math.min(st.emb,st.lance)+'%'}
+}
+function render(){$('#ctl').innerHTML=goal==='buy'?ctlBuy():goal==='sell'?ctlSell():ctlCons();bind();renderOut()}
+render();
+}
+</script>
+</body>
+</html>
