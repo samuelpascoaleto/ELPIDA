@@ -1,22 +1,676 @@
-# ELPIDA<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELPIDA — Pesquisa de Validação</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ELPIDA Imóveis e Investimentos</title>
+<meta name="description" content="Imóveis, oportunidades de investimento, crédito imobiliário, consórcio e investimentos em Limeira-SP, com a conta inteira na mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --gold: #C9A84C; --gold-light: #E8C97A; --dark: #0E0E0E; --dark2: #181818;
-    --dark3: #222222; --text: #F0EDE6; --text-muted: #9A9082; --border: rgba(201,168,76,0.25);
-  }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--text); min-height: 100vh; overflow-x: hidden; }
-  body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.08) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 90% 90%, rgba(201,168,76,0.04) 0%, transparent 60%); pointer-events: none; z-index: 0; }
-  .container { max-width: 720px; margin: 0 auto; padding: 0 24px 80px; position: relative; z-index: 1; }
-  .hero { text-align: center; padding: 64px 0 48px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
-  .logo-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(201,168,76,0.08); border: 1px solid var(--border); border-radius: 40px; padding: 8px 20px; margin-bottom: 28px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
-  .logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
-  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(52px, 10vw, 80px); font-weight: 900; line-height: 1; letter-spacing: -2​​​​​​​​​​​​​​​​
+/* VOICE  work, premium: a money tool for property investors, calm and exact
+   IDEA   the auction catalogue lot sheet: each deal is a "lote" with its full cost sheet and net return stamped on the cover
+   PICTURE a cost waterfall of the featured lot: where every real of the sale goes, ending in the net profit
+   COLOUR ELPIDA brand: near-black hero, gold accent, white working ground, green for profit, red for risk
+   TYPE   Playfair Display (brand display) + DM Sans (text, figures)
+   LAYOUT laptop: title + CTAs left, featured lot waterfall right; phone: title, waterfall, CTAs, then lots */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0E0E0E);--surf:light-dark(#F7F4EE,#171717);--surf2:light-dark(#EEE8DC,#222);
+--ink:light-dark(#141311,#F0EDE6);--mut:light-dark(#655D50,#A39A8B);--line:light-dark(#E3DACB,#2E2B27);
+--gold:light-dark(#8E6A1F,#C9A84C);--goldbg:light-dark(#C9A84C,#C9A84C);
+--up:light-dark(#15734A,#55C991);--down:light-dark(#B03A2A,#E8806F);--warn:light-dark(#9A610A,#E2A64B);
+--wf-b:light-dark(#CFC6B4,#4A453D);--wf-c:light-dark(#D9A99C,#7A4A40)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0E0E0E;z-index:60}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:20px}
+h4{font-size:16px;font-weight:700;margin-bottom:10px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead-p{color:var(--mut);max-width:62ch;font-size:17px}
+.mut{color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dark{background:#0E0E0E;color:#F0EDE6;--ink:#F0EDE6;--mut:#A39A8B;--line:#2E2B27;--surf:#171717;--surf2:#222;--gold:#C9A84C;--up:#55C991;--down:#E8806F;--bg:#0E0E0E;--wf-b:#4A453D;--wf-c:#7A4A40}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid #2E2B27;padding-block:12px}
+.hd{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px 'Playfair Display',serif;letter-spacing:.06em}
+.logo svg{width:30px;height:30px}
+nav.main{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav.main a{text-decoration:none;color:#CFC8BA}
+nav.main a:hover{color:#E8C97A}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px 'DM Sans',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-gold{background:var(--goldbg);color:#141311}
+.btn-gold:hover{background:#E8C97A}
+.btn-out{border-color:currentColor;background:transparent;color:inherit}
+.btn-out:hover{border-color:var(--gold);color:var(--gold)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+details.menu{display:none;margin-left:auto;position:relative}
+details.menu summary{list-style:none;cursor:pointer;padding:10px 14px;border:1px solid #3a362f;border-radius:999px;font-size:14px}
+details.menu div{position:absolute;right:0;top:48px;background:#171717;border:1px solid #2E2B27;border-radius:12px;padding:8px;display:grid;min-width:220px}
+details.menu a{padding:10px 12px;text-decoration:none;color:#F0EDE6}
+@media(max-width:900px){nav.main{display:none}details.menu{display:block}.hd .btn{display:none}}
+/* hero */
+.hero{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;margin-bottom:18px}
+.hero h1 span{display:block;color:#C9A84C}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid #2E2B27;padding-top:18px;font-size:14px;color:#A39A8B}
+.proof b{display:block;color:#F0EDE6;font-size:15px}
+.feat{background:#151515;border:1px solid #2E2B27;border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.feat-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.feat .big{font:800 clamp(44px,5vw,64px)/1 'Playfair Display',serif;color:var(--up)}
+.feat .k{font-size:14px;color:#A39A8B}
+/* waterfall */
+.wf{display:grid;gap:7px}
+.wr{display:grid;grid-template-columns:8.6em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.wl{color:var(--mut)}
+.wt{height:16px;position:relative}
+.wt i{display:block;height:100%;border-radius:3px;background:var(--wf-c)}
+.wr.b i{background:var(--wf-b)}
+.wr.p i{background:var(--up)}
+.wr.n i{background:var(--down)}
+.wr.v{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.wr.v i{background:transparent;border:1.5px solid var(--gold)}
+.wr.p .wl,.wr.p .wv{color:var(--up);font-weight:700}
+.wr.n .wl,.wr.n .wv{color:var(--down);font-weight:700}
+.wv{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:6.4em}
+@media(max-width:420px){.wr{grid-template-columns:7.4em minmax(0,1fr) auto;gap:6px;font-size:13px}}
+/* services */
+.svc{display:grid;gap:0;border-top:1px solid #2E2B27;margin-top:clamp(36px,5vw,64px)}
+.svc a{display:block;padding:18px 18px 18px 0;text-decoration:none;border-bottom:1px solid #2E2B27}
+.svc a b{display:block;font-size:16px;color:#F0EDE6}
+.svc a span{font-size:14px;color:#A39A8B}
+.svc a:hover b{color:#E8C97A}
+@media(min-width:680px){.svc{grid-template-columns:repeat(5,minmax(0,1fr))}.svc a{border-bottom:0;border-right:1px solid #2E2B27;padding:20px 16px}.svc a:last-child{border-right:0}.svc a:first-child{padding-left:0}}
+/* section head */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sample{font-size:13px;color:var(--mut);margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input[type=text],input[type=tel],input[type=number]{font:16px 'DM Sans',sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+/* lots */
+.grid3{display:grid;gap:22px}
+@media(min-width:620px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:16/10;background:#EFE4CF;overflow:hidden}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:12px;top:12px;background:rgba(14,14,14,.82);color:#F0EDE6;font-size:13px;font-weight:500;padding:5px 10px;border-radius:999px}
+.seal{position:absolute;right:12px;bottom:12px;background:#0E0E0E;color:#F0EDE6;border:1px solid #C9A84C;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.seal b{font:800 28px/1 'Playfair Display',serif;color:#E8C97A}
+.seal small{font-size:12px;line-height:1.25;color:#CFC8BA}
+.lb{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.code{font-size:13px;color:var(--mut)}
+.spec{display:flex;flex-wrap:wrap;gap:6px}
+.spec span{font-size:13px;background:var(--surf);border-radius:6px;padding:3px 8px}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-block:1px solid var(--line);padding-block:12px}
+.money dt{font-size:13px;color:var(--mut)}
+.money dd{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.money div:last-child dd{color:var(--gold)}
+.profit{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.profit span{font-size:14px;color:var(--mut)}
+.profit b{font-size:20px;color:var(--up);font-variant-numeric:tabular-nums;white-space:nowrap}
+.disc{font-size:13px;color:var(--mut)}
+.disc b{color:var(--ink)}
+.lf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;font-size:13px}
+.risk{padding:3px 9px;border-radius:999px;font-weight:700;font-size:12px;border:1px solid}
+.r-Baixo{color:var(--up)}.r-Médio{color:var(--warn)}.r-Alto{color:var(--down)}
+.when{color:var(--mut)}
+.when.hot{color:var(--down);font-weight:700}
+.btn-line{min-height:44px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 15px 'DM Sans',sans-serif;cursor:pointer}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.math{margin-top:28px;display:grid;gap:16px;background:var(--surf);border-radius:16px;padding:clamp(18px,3vw,28px)}
+@media(min-width:800px){.math{grid-template-columns:1.2fr 1fr 1fr;align-items:center}}
+.math .disp{font-size:24px}
+.math .n{font:800 36px/1 'Playfair Display',serif}
+/* steps */
+.route{display:grid;gap:0;counter-reset:s;list-style:none;padding:0}
+.route li{position:relative;padding:0 0 26px 52px}
+.route li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--goldbg);color:#141311;font-weight:700;display:grid;place-items:center}
+.route li::after{content:'';position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.route li:last-child::after{display:none}
+.route b{display:block;font-size:17px;margin-bottom:2px}
+.route p{color:var(--mut);font-size:15px}
+@media(min-width:900px){.route{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.route li{padding:52px 0 0}.route li::after{left:42px;right:-14px;top:17px;bottom:auto;width:auto;height:2px}}
+/* sims */
+.sims{display:grid;gap:22px}
+@media(min-width:860px){.sims{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,26px);background:var(--bg)}
+.shared{display:grid;gap:10px;margin-bottom:22px;background:var(--surf);border-radius:16px;padding:clamp(18px,2.6vw,26px)}
+.shared .disp{font-size:clamp(34px,4.4vw,48px)}
+.fld{display:grid;gap:6px;margin-bottom:16px}
+.fld label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
+.fld label b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--goldbg);height:28px;cursor:pointer}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.out dt{font-size:13px;color:var(--mut)}
+.out dd{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,26px)}
+.cbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;font-size:14px}
+.cbar .t{height:26px;display:flex;border-radius:5px;overflow:hidden}
+.cbar .t i:first-child{background:var(--wf-b)}
+.cbar .t i:last-child{background:var(--wf-c)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+/* homes */
+.home .ph{aspect-ratio:16/9}
+.home .price{font:800 24px 'Playfair Display',serif}
+.home .inst{font-size:14px;color:var(--mut)}
+.home .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.home .act button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer}
+.home .act button:hover{border-color:var(--gold)}
+/* invest */
+.inv{display:grid;gap:28px}
+@media(min-width:900px){.inv{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+.stack{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:16px 0 8px}
+.stack i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#141311;transition:flex-basis .4s}
+.bk{display:grid;gap:12px;margin-top:16px}
+@media(min-width:620px){.bk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bk div{border:1px solid var(--line);border-radius:14px;padding:16px}
+.bk b{display:block}
+.bk .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}
+.bk p{font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:16px;max-width:80ch}
+/* lead */
+.leadg{display:grid;gap:32px}
+@media(min-width:900px){.leadg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+form.lf2{display:grid;gap:12px;background:#151515;border:1px solid #2E2B27;border-radius:18px;padding:clamp(18px,3vw,28px)}
+form.lf2 label{font-size:14px;color:#A39A8B;display:grid;gap:6px}
+.row2{display:grid;gap:12px}
+@media(min-width:520px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chk{display:flex!important;gap:10px;align-items:center;flex-direction:row}
+.chk input{width:20px;height:20px;accent-color:#C9A84C}
+.ok{background:rgba(85,201,145,.12);border:1px solid #55C991;border-radius:12px;padding:14px;font-size:15px}
+.ok a{color:#55C991;font-weight:700}
+.bul{list-style:none;padding:0;display:grid;gap:10px;margin-top:18px}
+.bul li{padding-left:26px;position:relative;color:#CFC8BA}
+.bul li::before{content:'';position:absolute;left:0;top:.55em;width:12px;height:2px;background:#C9A84C}
+footer{font-size:14px;color:#A39A8B;border-top:1px solid #2E2B27}
+.fg{display:grid;gap:24px}
+@media(min-width:800px){.fg{grid-template-columns:1.2fr 1fr 1fr}}
+footer b{color:#F0EDE6;display:block;margin-bottom:6px}
+.legal{margin-top:28px;padding-top:20px;border-top:1px solid #2E2B27;font-size:13px;line-height:1.6}
+.wa{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#1FA855;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px}
+/* dialog */
+dialog{width:min(1100px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.62)}
+.mh{display:grid;gap:20px;padding:clamp(16px,2.6vw,26px);border-bottom:1px solid var(--line)}
+@media(min-width:820px){.mh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ba figure{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#EFE4CF;margin:0}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba figcaption{position:absolute;left:8px;bottom:8px;background:rgba(14,14,14,.82);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px}
+svg.old{filter:grayscale(.9) brightness(.92) contrast(.92)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;z-index:3}
+.mh h3{font-size:clamp(24px,3vw,32px);margin:4px 0 6px}
+.kp{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px clamp(16px,2.6vw,26px)}
+.kp dt{font-size:13px;color:var(--mut)}
+.kp dd{font-weight:700;font-size:clamp(17px,2.2vw,24px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{grid-column:1/-1;font-size:14px;font-weight:700}
+@media(max-width:560px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mg{display:grid;gap:26px;padding:clamp(16px,2.6vw,26px)}
+@media(min-width:820px){.mg{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bid{background:var(--surf);border-radius:12px;padding:14px;font-size:15px;display:grid;gap:8px}
+.bid b{font-size:22px;color:var(--gold)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.vs div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.vs .n{font:800 28px/1.1 'Playfair Display',serif}
+.vs p{font-size:13px;color:var(--mut)}
+.vs .bad .n{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.vs .good{border-color:var(--up)}
+.vs .good .n{color:var(--up)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{padding:7px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.t td{font-weight:700;border-bottom:2px solid var(--ink)}
+.chks{display:grid;gap:0;font-size:14px}
+.chks div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.chks dt{color:var(--mut)}
+.chks dd{font-weight:500;text-align:right}
+form.dossie{margin:0 clamp(16px,2.6vw,26px) 18px;background:#0E0E0E;color:#F0EDE6;border-radius:14px;padding:clamp(16px,2.6vw,24px);display:grid;gap:12px}
+form.dossie .row3{display:grid;gap:10px}
+@media(min-width:640px){form.dossie .row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}
+form.dossie input{background:#171717;color:#F0EDE6;border-color:#3a362f}
+.prem{font-size:12.5px;color:var(--mut);padding:0 clamp(16px,2.6vw,26px) 22px;line-height:1.55}
+@media(max-width:600px){dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
+@media(max-width:600px){.proof{display:none}.hero .cta{margin:20px 0 0}.hero h1{font-size:38px}.mh{padding-top:62px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stack i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="dark band" style="padding-block:12px">
+  <div class="wrap hd">
+    <a class="logo" href="#topo" aria-label="ELPIDA início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14L16 5l12 9v14" fill="none" stroke="#C9A84C" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 24l5-5 4 3 6-8" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ELPIDA
+    </a>
+    <nav class="main" aria-label="Principal">
+      <a href="#oportunidades">Oportunidades</a>
+      <a href="#imoveis">Imóveis</a>
+      <a href="#credito">Crédito e consórcio</a>
+      <a href="#investimentos">Investimentos</a>
+      <a href="#como">Como funciona</a>
+    </nav>
+    <a class="btn btn-gold" href="#contato">Falar com especialista</a>
+    <details class="menu"><summary>Menu</summary><div>
+      <a href="#oportunidades">Oportunidades</a><a href="#imoveis">Imóveis</a><a href="#credito">Crédito e consórcio</a><a href="#investimentos">Investimentos</a><a href="#como">Como funciona</a><a href="#contato">Falar com especialista</a>
+    </div></details>
+  </div>
+</header>
+
+<section class="dark band" id="topo">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Imóveis para morar. <span>Oportunidades para multiplicar.</span></h1>
+        <p class="lead-p" style="color:#CFC8BA">Compra, venda, crédito, consórcio e imóveis de investimento em Limeira, com a conta inteira na mesa: preço, reforma, impostos, prazo e lucro líquido.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#oportunidades">Ver oportunidades de investimento</a>
+          <a class="btn btn-out" href="#credito">Simular crédito</a>
+        </div>
+        <div class="proof">
+          <div><b>Lucro líquido na capa</b>Já descontados taxas, IR e corretagem</div>
+          <div><b>Comparado ao CDI</b>Você vê se o risco compensa</div>
+          <div><b>Do lance à venda</b>Análise, reforma e revenda</div>
+        </div>
+      </div>
+      <div class="feat" id="feat"></div>
+    </div>
+    <div class="svc">
+      <a href="#oportunidades"><b>Oportunidades</b><span>Leilões e imóveis abaixo do mercado</span></a>
+      <a href="#imoveis"><b>Imóveis à venda</b><span>Para morar ou alugar</span></a>
+      <a href="#credito"><b>Crédito imobiliário</b><span>Comparamos bancos por você</span></a>
+      <a href="#credito"><b>Consórcio</b><span>Carta de crédito sem juros</span></a>
+      <a href="#investimentos"><b>Investimentos</b><span>Renda fixa e fundos imobiliários</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="oportunidades">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <h2>Oportunidades de investimento</h2>
+        <p class="lead-p">Imóveis comprados abaixo do valor de mercado, com reforma orçada e preço de revenda estimado por comparáveis do bairro.</p>
+        <p class="sample">Dados ilustrativos para o protótipo.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar oportunidades">
+        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="leilao" aria-pressed="false">Leilão</button>
+        <button class="chip" data-f="banco" aria-pressed="false">Retomada bancária</button>
+        <button class="chip" data-f="direta" aria-pressed="false">Venda direta</button>
+        <select id="sort" aria-label="Ordenar">
+          <option value="roi">Maior lucro %</option>
+          <option value="inv">Menor investimento</option>
+          <option value="m">Menor prazo</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid3" id="lots"></div>
+    <div class="math">
+      <div><p class="disp">Por que mostramos o lucro líquido, e não o bruto</p><p class="mut" style="margin-top:6px;font-size:15px">Exemplo: comprar por R$ 200 mil, reformar com R$ 25 mil e vender por R$ 280 mil.</p></div>
+      <div><p class="mut" style="font-size:14px">Conta simples</p><p class="n mut" id="mathA"></p><p class="mut" style="font-size:14px">Ignora ITBI, registro, manutenção, corretagem e IR</p></div>
+      <div><p class="mut" style="font-size:14px">Conta ELPIDA, em 6 meses</p><p class="n" style="color:var(--up)" id="mathB"></p><p class="mut" style="font-size:14px" id="mathC"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como" style="background:var(--surf)">
+  <div class="wrap">
+    <h2>Do lance à revenda, com quem conhece Limeira</h2>
+    <p class="lead-p" style="margin-bottom:32px">Você entra com o capital. A gente cuida da parte que faz um bom negócio virar dor de cabeça quando ninguém olha.</p>
+    <ol class="route">
+      <li><b>Curadoria</b><p>Filtramos leilões, retomadas e vendas urgentes da região. Só publicamos o que passa no nosso teste de margem.</p></li>
+      <li><b>Análise jurídica</b><p>Matrícula, edital, débitos de IPTU e condomínio, ocupação e prazo de imissão na posse.</p></li>
+      <li><b>Compra assistida</b><p>Definimos o lance máximo com você e acompanhamos o arremate ou a negociação.</p></li>
+      <li><b>Reforma gerida</b><p>Orçamento fechado, cronograma e fotos semanais. Reforma para vender, não para morar.</p></li>
+      <li><b>Revenda</b><p>Anunciamos, filtramos compradores e cuidamos do financiamento de quem compra.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="imoveis">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <h2>Imóveis à venda</h2>
+        <p class="lead-p">Para morar, com a parcela estimada ao lado do preço. Toque em simular para ver o financiamento ou o consórcio.</p>
+        <p class="sample">Dados ilustrativos para o protótipo.</p>
+      </div>
+      <a class="btn btn-out" href="#contato">Quero vender meu imóvel</a>
+    </div>
+    <div class="grid3" id="homes"></div>
+  </div>
+</section>
+
+<section class="band" id="credito" style="background:var(--surf)">
+  <div class="wrap">
+    <h2>Financiamento ou consórcio?</h2>
+    <p class="lead-p" style="margin-bottom:26px">Mesmo crédito, dois caminhos. O financiamento entrega o imóvel agora e cobra juros. O consórcio cobra menos, mas você não escolhe quando recebe a carta.</p>
+    <div class="shared">
+      <div class="fld" style="margin:0"><label for="cv">Valor do crédito <b id="cvo"></b></label>
+      <input type="range" id="cv" min="80000" max="1500000" step="5000" value="300000"></div>
+    </div>
+    <div class="sims">
+      <div class="panel">
+        <h3 style="margin-bottom:16px">Financiamento (SAC)</h3>
+        <div class="fld"><label for="fp">Prazo <b id="fpo"></b></label><input type="range" id="fp" min="10" max="35" step="1" value="30"></div>
+        <div class="fld"><label for="ft">Juros ao ano <b id="fto"></b></label><input type="range" id="ft" min="8" max="14" step="0.1" value="11.5"></div>
+        <dl class="out" id="fo"></dl>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:16px">Consórcio imobiliário</h3>
+        <div class="fld"><label for="cp">Prazo <b id="cpo"></b></label><input type="range" id="cp" min="120" max="240" step="10" value="200"></div>
+        <div class="fld"><label for="ca">Taxa de administração total <b id="cao"></b></label><input type="range" id="ca" min="12" max="25" step="0.5" value="18"></div>
+        <dl class="out" id="co"></dl>
+      </div>
+    </div>
+    <div class="cmp">
+      <h4 id="cmpT"></h4>
+      <div id="cmpB"></div>
+      <div class="legend"><span><i style="background:var(--wf-b)"></i>Crédito</span><span><i style="background:var(--wf-c)"></i>Juros ou taxas</span></div>
+      <p class="note">Simulação sem seguros obrigatórios, TR e reajuste anual da carta (INCC). Crédito sujeito à análise do banco; consórcio por administradora autorizada pelo Banco Central, com contemplação por sorteio ou lance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="investimentos">
+  <div class="wrap inv">
+    <div>
+      <h2>Patrimônio em tijolo e em papel</h2>
+      <p class="lead-p">Nem todo capital deve ir para um imóvel. A parte que precisa de liquidez fica em renda fixa; a que busca renda vai para fundos imobiliários; a que aceita prazo vai para as oportunidades.</p>
+      <div class="filters" role="group" aria-label="Perfil" style="margin-top:22px">
+        <button class="chip" data-p="0" aria-pressed="false">Conservador</button>
+        <button class="chip" data-p="1" aria-pressed="true">Moderado</button>
+        <button class="chip" data-p="2" aria-pressed="false">Arrojado</button>
+      </div>
+      <div class="fld" style="margin-top:18px"><label for="ia">Capital disponível <b id="iao"></b></label><input type="range" id="ia" min="50000" max="2000000" step="10000" value="300000"></div>
+      <a class="btn btn-gold" href="#contato">Montar minha carteira</a>
+    </div>
+    <div>
+      <div class="stack" id="stk" aria-hidden="true"></div>
+      <div class="bk" id="bk"></div>
+      <p class="note">Alocação ilustrativa, não é recomendação. Produtos financeiros distribuídos por parceiro credenciado na CVM, após análise do seu perfil de investidor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark band" id="contato">
+  <div class="wrap leadg">
+    <div>
+      <h2>Receba as oportunidades antes de virarem anúncio</h2>
+      <p class="lead-p" style="color:#CFC8BA">Os melhores lotes saem em poucos dias. Quem está na lista recebe a análise completa no WhatsApp assim que o imóvel passa na nossa curadoria.</p>
+      <ul class="bul">
+        <li>Lucro líquido, lance máximo e riscos de cada lote</li>
+        <li>Simulação de crédito e consórcio para quem vai morar</li>
+        <li>Avaliação gratuita para quem quer vender</li>
+      </ul>
+    </div>
+    <form class="lf2" id="lform">
+      <label>Seu objetivo
+        <select id="lobj">
+          <option>Investir em oportunidades</option>
+          <option>Comprar imóvel para morar</option>
+          <option>Financiamento imobiliário</option>
+          <option>Consórcio</option>
+          <option>Investimentos financeiros</option>
+          <option>Vender meu imóvel</option>
+        </select>
+      </label>
+      <label>Faixa de valor
+        <select id="lval"><option>Até R$ 300 mil</option><option>R$ 300 a 600 mil</option><option>R$ 600 mil a 1 milhão</option><option>Acima de R$ 1 milhão</option></select>
+      </label>
+      <div class="row2">
+        <label>Nome<input type="text" id="lnome" required autocomplete="name"></label>
+        <label>WhatsApp<input type="tel" id="ltel" required placeholder="(19) 9 0000-0000" autocomplete="tel"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="lvip" checked> Quero entrar na lista VIP de oportunidades</label>
+      <button class="btn btn-gold" type="submit">Continuar no WhatsApp</button>
+      <div class="ok" id="lok" hidden></div>
+    </form>
+  </div>
+</section>
+
+<footer class="dark band">
+  <div class="wrap">
+    <div class="fg">
+      <div><b class="disp" style="font-size:22px">ELPIDA</b>Imóveis, crédito e investimentos em Limeira e região.</div>
+      <div><b>Atendimento</b>Limeira, SP<br>WhatsApp (19) 99999-0000<br>Seg. a sáb., 8h às 19h</div>
+      <div><b>Soluções</b>Oportunidades · Imóveis · Crédito imobiliário · Consórcio · Investimentos</div>
+    </div>
+    <p class="legal">CRECI e dados de contato ilustrativos. Valores de lucro são estimativas baseadas em premissas e não constituem promessa de rentabilidade. Leilões envolvem riscos de ocupação, débitos e prazo de imissão na posse; leia o edital. Crédito sujeito à análise. Consórcio operado por administradora autorizada pelo Banco Central. Investimentos financeiros via parceiro credenciado na CVM.</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5519999990000" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<dialog id="dlg" aria-label="Análise do lote"><div id="dlgc"></div></dialog>
+
+<script>
+{
+const WA='5519999990000', CDI=0.13;
+const brl=v=>Math.round(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const pct=(v,d=1)=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const $=s=>document.querySelector(s);
+const TIPO={leilao:'Leilão',banco:'Retomada bancária',direta:'Venda direta'};
+const t0=Date.now();
+const D=[
+ {id:'ELP-031',tipo:'leilao',sub:'Leilão extrajudicial, 2ª praça',titulo:'Casa térrea com edícula',bairro:'Vila Cláudia',area:142,dorm:3,vagas:2,kind:'casa',seed:7,C:200000,R:30000,V:310000,m:6,mensal:450,deb:0,aval:286000,ocup:'Desocupado',risco:'Baixo',dias:3.6,obra:'telhado, piso, cozinha e pintura geral',doc:'Matrícula sem ônus além da alienação fiduciária'},
+ {id:'ELP-029',tipo:'direta',sub:'Venda direta, herdeiros com urgência',titulo:'Casa 3 dorm. para modernizar',bairro:'Jardim Glória',area:118,dorm:3,vagas:2,kind:'casa',seed:21,C:200000,R:25000,V:280000,m:6,mensal:600,deb:0,ocup:'Desocupado',risco:'Baixo',obra:'banheiros, elétrica e fachada',doc:'Inventário concluído, escritura pronta para lavrar'},
+ {id:'ELP-027',tipo:'leilao',sub:'Leilão judicial',titulo:'Casa com quintal amplo',bairro:'Parque Egisto Ragazzo',area:165,dorm:3,vagas:3,kind:'casa',seed:33,C:145000,R:40000,V:255000,m:8,mensal:350,deb:6000,aval:232000,ocup:'Ocupado pelo antigo dono',risco:'Alto',dias:9.2,obra:'reforma completa e muro',doc:'Penhora a ser baixada pelo juízo após arremate'},
+ {id:'ELP-025',tipo:'direta',sub:'Venda direta, abaixo da avaliação',titulo:'Sobrado comercial e residencial',bairro:'Centro',area:240,dorm:4,vagas:2,kind:'sobrado',seed:4,C:320000,R:55000,V:470000,m:7,mensal:700,deb:0,ocup:'Desocupado',risco:'Médio',obra:'adequação do térreo para loja e pintura',doc:'Regular, com área construída a averbar'},
+ {id:'ELP-024',tipo:'banco',sub:'Imóvel retomado, venda direta do banco',titulo:'Apartamento 2 dorm. com sacada',bairro:'Jardim Morro Azul',area:62,dorm:2,vagas:1,kind:'apto',seed:12,C:168000,R:18000,V:235000,m:5,mensal:650,deb:0,ocup:'Desocupado',risco:'Baixo',obra:'piso, pintura e armários',doc:'Banco quita débitos anteriores à venda'},
+ {id:'ELP-022',tipo:'leilao',sub:'Leilão extrajudicial, 1ª praça',titulo:'Casa térrea de esquina',bairro:'Vila Queiroz',area:126,dorm:2,vagas:2,kind:'casa',seed:45,C:128000,R:22000,V:198000,m:6,mensal:300,deb:2500,aval:181000,ocup:'Ocupado por inquilino',risco:'Médio',dias:5.4,obra:'cobertura, hidráulica e pintura',doc:'IPTU em atraso por conta do arrematante'}
+];
+const HOMES=[
+ {t:'Casa 3 dorm. com piscina',b:'Jardim Morro Azul',p:690000,a:210,d:3,v:3,kind:'casa',seed:51},
+ {t:'Apartamento 2 dorm. mobiliado',b:'Centro',p:320000,a:68,d:2,v:1,kind:'apto',seed:3},
+ {t:'Sobrado 4 dorm. em condomínio',b:'Vila Cláudia',p:1150000,a:320,d:4,v:4,kind:'sobrado',seed:28},
+ {t:'Casa térrea 2 dorm.',b:'Vila Queiroz',p:265000,a:90,d:2,v:1,kind:'casa',seed:14},
+ {t:'Apartamento 3 dorm. com varanda',b:'Parque Egisto Ragazzo',p:455000,a:88,d:3,v:2,kind:'apto',seed:38},
+ {t:'Casa 3 dorm. reformada',b:'Jardim Glória',p:380000,a:130,d:3,v:2,kind:'casa',seed:9}
+];
+
+function calc(d){
+ const {C,R,V,m}=d;
+ const leil=d.tipo==='leilao'?C*.05:0, itbi=C*.02, reg=C*.015, deb=d.deb||0;
+ const aq=leil+itbi+reg+deb, cont=R*.1, man=m*d.mensal, cor=V*.06;
+ const inv=C+aq+R+cont+man, bruto=V-cor-inv, ir=Math.max(0,bruto)*.15, liq=bruto-ir;
+ const roi=liq/inv, aa=roi>-1?Math.pow(1+roi,12/m)-1:-1;
+ const dd=m*30, al=dd<=180?.225:dd<=360?.2:dd<=720?.175:.15;
+ const cdi=(Math.pow(1+CDI,m/12)-1)*(1-al);
+ return {C,R,V,m,leil,itbi,reg,deb,aq,cont,man,cor,inv,bruto,ir,liq,roi,aa,cdi,simples:(V-C-R)/(C+R)};
+}
+function maxBid(d,target){
+ let lo=0,hi=d.V;
+ for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(calc({...d,C:mid}).aa>=target)lo=mid;else hi=mid}
+ return Math.floor(lo/1000)*1000;
+}
+function verdict(r){
+ if(r.liq<=0)return ['var(--down)','Prejuízo estimado: não recomendado'];
+ if(r.roi>=r.cdi*2)return ['var(--up)',`Rende ${(r.roi/r.cdi).toLocaleString('pt-BR',{maximumFractionDigits:1})}x o CDI líquido no período`];
+ if(r.roi>=r.cdi)return ['var(--warn)','Supera o CDI, mas com margem apertada para o risco'];
+ return ['var(--down)','Rende menos que o CDI: não compensa o risco'];
+}
+function wrow(l,v,x,t,S){return `<div class="wr ${t}"><span class="wl">${l}</span><span class="wt"><i style="margin-left:${x/S*100}%;width:${Math.max(v/S*100,.5)}%"></i></span><span class="wv">${brl(v)}</span></div>`}
+function wf(r){
+ const rows=[['Compra',r.C,'b'],['Taxas de compra',r.aq,'c'],['Reforma + reserva',r.R+r.cont,'c'],[`Manutenção ${r.m}m`,r.man,'c'],['Corretagem venda',r.cor,'c'],['IR sobre ganho',r.ir,'c']];
+ const tot=r.inv+r.cor+r.ir, S=Math.max(r.V,tot); let x=0;
+ let h=rows.map(([l,v,t])=>{const s=wrow(l,v,x,t,S);x+=v;return s}).join('');
+ h+=r.liq>=0?wrow('Lucro líquido',r.liq,x,'p',S):wrow('Prejuízo',-r.liq,r.V,'n',S);
+ return h+wrow('Venda estimada',r.V,0,'v',S);
+}
+function rnd(seed){let s=seed*9301+49297;return()=>{s=s*16807%2147483647;return (s%10000)/10000}}
+function facade(seed,kind,cls){
+ const r=rnd(seed), pick=a=>a[Math.floor(r()*a.length)];
+ const wall=pick(['#E8DCC6','#D9C5A3','#CBD5CB','#E6CFC0','#D4CAB8','#C3CFD6']), roof=pick(['#8B5A3B','#6F4C3B','#5E5A55','#A0683F']);
+ const win='#9FBFCC', tr=60+r()*30;
+ let b='';
+ const tree=(x,s)=>`<rect x="${x-3}" y="${200-40*s}" width="6" height="${40*s}" fill="#6B4E36"/><circle cx="${x}" cy="${200-48*s}" r="${24*s}" fill="#5E7F4A"/><circle cx="${x+12*s}" cy="${200-38*s}" r="${17*s}" fill="#6F9256"/>`;
+ if(kind==='apto'){
+  b=`<rect x="236" y="70" width="86" height="130" fill="#E4DED2"/><rect x="134" y="38" width="118" height="162" fill="${wall}"/><rect x="226" y="38" width="26" height="162" fill="#000" opacity=".08"/>`;
+  for(let rr=0;rr<6;rr++)for(let c=0;c<3;c++)b+=`<rect x="${146+c*32}" y="${50+rr*24}" width="22" height="14" fill="${win}"/>`;
+  for(let rr=0;rr<6;rr++)b+=`<rect x="140" y="${66+rr*24}" width="106" height="2.5" fill="#fff" opacity=".7"/>`;
+  b+=`<rect x="178" y="180" width="30" height="20" fill="#5B4636"/>`;
+ }else{
+  const top=kind==='sobrado'?82:120, h=200-top;
+  b=`<rect x="118" y="${top}" width="176" height="${h}" fill="${wall}"/><rect x="252" y="${top}" width="42" height="${h}" fill="#000" opacity=".08"/>`
+   +`<polygon points="104,${top+2} 206,${top-44} 308,${top+2}" fill="${roof}"/><polygon points="206,${top-44} 308,${top+2} 206,${top+2}" fill="#000" opacity=".14"/>`
+   +`<rect x="190" y="158" width="26" height="42" fill="#6B4A35"/><rect x="136" y="140" width="36" height="26" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="236" y="140" width="36" height="26" fill="${win}" stroke="#fff" stroke-width="3"/>`;
+  if(kind==='sobrado')b+=`<rect x="118" y="124" width="176" height="4" fill="#fff" opacity=".6"/><rect x="136" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="188" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/><rect x="240" y="94" width="36" height="22" fill="${win}" stroke="#fff" stroke-width="3"/>`;
+ }
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" class="${cls||''}" aria-hidden="true"><defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DDB4"/><stop offset="1" stop-color="#FBF3E4"/></linearGradient></defs><rect width="400" height="240" fill="url(#sk${seed})"/><circle cx="${300+r()*60}" cy="52" r="20" fill="#F7C873"/><path d="M0 170 Q100 ${130+r()*20} 200 160 T400 150 V240 H0z" fill="#C9D3AE"/>${tree(tr,1)}${b}${tree(340,.8)}<rect y="200" width="400" height="12" fill="#8FA86C"/><rect y="212" width="400" height="28" fill="#D8D0C0"/></svg>`;
+}
+function status(d){
+ if(d.tipo!=='leilao')return [d.tipo==='banco'?'Venda direta do banco':'Aceita proposta',''];
+ const ms=t0+d.dias*864e5-Date.now(), dd=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5);
+ return [`Leilão em ${dd}d ${hh}h`,dd<5?'hot':''];
+}
+function card(d){
+ const r=calc(d), [st,hot]=status(d);
+ const disc=d.aval?`<p class="disc">Avaliação ${brl(d.aval)}: lance <b>${pct((d.aval-d.C)/d.aval,0)} abaixo</b></p>`:'';
+ return `<article class="lot"><div class="ph">${facade(d.seed,d.kind)}<span class="tag">${TIPO[d.tipo]}</span><span class="seal"><b>${r.liq>0?'+':''}${pct(r.roi)}</b><small>lucro líquido<br>em ${d.m} meses</small></span></div>
+ <div class="lb"><p class="code">Lote ${d.id} · ${d.bairro}</p><h3>${d.titulo}</h3>
+ <div class="spec"><span>${d.area} m²</span><span>${d.dorm} dorm.</span><span>${d.vagas} vagas</span><span>${d.ocup}</span></div>${disc}
+ <dl class="money"><div><dt>Compra</dt><dd>${brl(d.C)}</dd></div><div><dt>Reforma</dt><dd>${brl(d.R)}</dd></div><div><dt>Venda est.</dt><dd>${brl(d.V)}</dd></div></dl>
+ <div class="profit"><span>Lucro líquido estimado</span><b>${brl(r.liq)}</b></div>
+ <div class="lf"><span class="risk r-${d.risco}">Risco ${d.risco.toLowerCase()}</span><span class="when ${hot}">${st}</span></div>
+ <button class="btn-line" data-open="${d.id}">Ver análise completa</button></div></article>`;
+}
+let filt='todos', sortBy='roi';
+function renderLots(){
+ const list=D.filter(d=>filt==='todos'||d.tipo===filt).map(d=>({d,r:calc(d)}));
+ list.sort((a,b)=>sortBy==='roi'?b.r.roi-a.r.roi:sortBy==='inv'?a.r.inv-b.r.inv:a.d.m-b.d.m);
+ $('#lots').innerHTML=list.map(x=>card(x.d)).join('');
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLots()});
+$('#sort').onchange=e=>{sortBy=e.target.value;renderLots()};
+
+// featured
+{const d=D[0], r=calc(d), [c,v]=verdict(r);
+ $('#feat').innerHTML=`<div class="feat-top"><div><p class="k">Lote em destaque · ${d.id} · ${d.bairro}</p><p style="font-size:18px;font-weight:700;margin-top:2px">${d.titulo}</p><p class="k">${TIPO[d.tipo]} · compra ${brl(d.C)} · venda est. ${brl(d.V)}</p></div><div style="text-align:right"><p class="big">+${pct(r.roi)}</p><p class="k">líquido em ${d.m} meses · ${pct(r.aa)} ao ano</p></div></div>
+ <p class="k" style="margin-bottom:10px">Para onde vai cada real da venda</p><div class="wf">${wf(r)}</div>
+ <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px"><span style="color:${c};font-weight:700;font-size:14px">${v}</span><button class="btn btn-out" data-open="${d.id}" style="min-height:40px">Ver análise completa</button></div>`;}
+// math example
+{const r=calc({tipo:'direta',C:200000,R:25000,V:280000,m:6,mensal:600,deb:0});
+ $('#mathA').textContent=pct(r.simples); $('#mathB').textContent=pct(r.roi);
+ $('#mathC').textContent=`${brl(r.liq)} no bolso. O mesmo negócio comprado em leilão cai para ${pct(calc({tipo:'leilao',C:200000,R:25000,V:280000,m:6,mensal:600,deb:0}).roi)}.`;}
+
+// modal
+const dlg=$('#dlg'); let st=null, base=null;
+const SCN={pess:{V:.92,R:1.2,m:3},base:{V:1,R:1,m:0},otim:{V:1.05,R:1,m:-1}};
+function openDeal(id){
+ base=D.find(x=>x.id===id); st={...base};
+ const d=base, [s1]=status(d);
+ const sl=(k,l,min,max,step,v)=>`<div class="fld"><label for="s${k}">${l} <b id="o${k}"></b></label><input type="range" id="s${k}" min="${min}" max="${max}" step="${step}" value="${v}"></div>`;
+ $('#dlgc').innerHTML=`<button class="x" id="xb" aria-label="Fechar">×</button>
+ <div class="mh"><div class="ba"><figure>${facade(d.seed,d.kind,'old')}<figcaption>Hoje</figcaption></figure><figure>${facade(d.seed,d.kind)}<figcaption>Após a reforma</figcaption></figure></div>
+ <div><p class="code">Lote ${d.id} · ${d.bairro} · ${s1}</p><h3>${d.titulo}</h3><p class="mut">${d.sub}. ${d.area} m², ${d.dorm} dorm., ${d.vagas} vagas.</p><p style="margin-top:8px">Obra prevista: ${d.obra}.</p></div></div>
+ <dl class="kp" id="mk"></dl>
+ <div class="mg"><div>
+  <h4>Cenário</h4><div class="seg" role="group" aria-label="Cenário"><button data-s="pess" aria-pressed="false">Pessimista</button><button data-s="base" aria-pressed="true">Base</button><button data-s="otim" aria-pressed="false">Otimista</button></div>
+  ${sl('C',d.tipo==='leilao'?'Lance':'Preço de compra',Math.round(d.C*.7/1000)*1000,Math.round(d.C*1.2/1000)*1000,1000,d.C)}
+  ${sl('R','Reforma',0,Math.round(d.R*2.5/1000)*1000,1000,d.R)}
+  ${sl('V','Venda estimada',Math.round(d.V*.8/1000)*1000,Math.round(d.V*1.2/1000)*1000,1000,d.V)}
+  ${sl('M','Prazo até vender',3,18,1,d.m)}
+  <div class="bid"><label for="tg">Lance máximo para render pelo menos
+   <select id="tg"><option value=".15">15% ao ano</option><option value=".2" selected>20% ao ano</option><option value=".25">25% ao ano</option><option value=".3">30% ao ano</option></select></label><b id="mb"></b></div>
+ </div><div>
+  <h4>Para onde vai cada real da venda</h4><div class="wf" id="mw"></div>
+  <div class="vs" id="mv"></div>
+ </div></div>
+ <div class="mg" style="padding-top:0"><div><h4>Checagens de risco</h4><dl class="chks">
+  <div><dt>Ocupação</dt><dd>${d.ocup}</dd></div><div><dt>Documentação</dt><dd>${d.doc}</dd></div>
+  <div><dt>Débitos assumidos</dt><dd>${d.deb?brl(d.deb):'Nenhum'}</dd></div><div><dt>Risco geral</dt><dd class="r-${d.risco}" style="font-weight:700">${d.risco}</dd></div>
+  ${d.aval?`<div><dt>Avaliação oficial</dt><dd>${brl(d.aval)}</dd></div>`:''}</dl></div>
+  <div><h4>Detalhamento</h4><table class="tbl" id="mt"></table></div></div>
+ <form class="dossie" id="mf"><p class="disp" style="font-size:22px">Receba o dossiê completo deste lote</p><p style="color:#CFC8BA;font-size:15px">Matrícula, edital, vistoria com fotos, orçamento da reforma e comparáveis de venda do bairro.</p>
+  <div class="row3"><input type="text" id="dn" placeholder="Seu nome" required aria-label="Seu nome"><input type="tel" id="dt" placeholder="WhatsApp" required aria-label="WhatsApp"><button class="btn btn-gold" type="submit">Quero o dossiê</button></div><div class="ok" id="dok" hidden></div></form>
+ <p class="prem">Premissas: ITBI 2%, escritura e registro 1,5%, comissão do leiloeiro 5% (só em leilão), reserva de obra de 10%, corretagem de venda 6%, IR de 15% sobre o ganho de capital (pessoa física, simplificado). CDI de 13% ao ano com IR pela tabela regressiva. Estimativas, não promessa de rentabilidade; confirme alíquotas com seu contador.</p>`;
+ ['C','R','V','M'].forEach(k=>$('#s'+k).oninput=e=>{st[k==='M'?'m':k]=+e.target.value;setSeg(null);upd()});
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=SCN[b.dataset.s];st={...base,V:Math.round(base.V*s.V/1000)*1000,R:Math.round(base.R*s.R/1000)*1000,m:Math.max(3,base.m+s.m)};
+  $('#sC').value=st.C;$('#sR').value=st.R;$('#sV').value=st.V;$('#sM').value=st.m;setSeg(b);upd()});
+ $('#tg').onchange=upd; $('#xb').onclick=()=>dlg.close();
+ $('#mf').onsubmit=e=>{e.preventDefault();const msg=`Olá, sou ${$('#dn').value}. Quero o dossiê completo do lote ${d.id} (${d.titulo}, ${d.bairro}).`;
+  const ok=$('#dok');ok.hidden=false;ok.innerHTML=`Mensagem pronta. <a href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Abrir conversa no WhatsApp</a>`};
+ upd(); dlg.showModal(); dlg.scrollTop=0;
+}
+function setSeg(b){document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+function upd(){
+ const r=calc(st), [c,v]=verdict(r);
+ $('#oC').textContent=brl(st.C);$('#oR').textContent=brl(st.R);$('#oV').textContent=brl(st.V);$('#oM').textContent=st.m+' meses';
+ $('#mk').innerHTML=`<div><dt>Lucro líquido</dt><dd style="color:${r.liq>0?'var(--up)':'var(--down)'}">${brl(r.liq)}</dd></div><div><dt>Retorno em ${r.m} meses</dt><dd>${pct(r.roi)}</dd></div><div><dt>Equivale ao ano</dt><dd>${pct(r.aa)}</dd></div><div><dt>CDI líquido no período</dt><dd>${pct(r.cdi)}</dd></div><p class="verdict" style="color:${c}">${v}</p>`;
+ $('#mw').innerHTML=wf(r);
+ $('#mv').innerHTML=`<div class="bad"><p>Conta simples</p><p class="n">${pct(r.simples)}</p><p>(venda − compra − reforma) ÷ investimento</p></div><div class="good"><p>Conta ELPIDA</p><p class="n">${pct(r.roi)}</p><p>Com taxas, prazo, corretagem e IR</p></div>`;
+ const tg=+$('#tg').value, mb=maxBid(st,tg);
+ $('#mb').textContent=mb>0?brl(mb):'Inviável com esta venda';
+ const T=(l,v,cls)=>`<tr class="${cls||''}"><td>${l}</td><td>${brl(v)}</td></tr>`;
+ $('#mt').innerHTML=T(st.tipo==='leilao'?'Lance':'Compra',r.C)+(r.leil?T('Comissão do leiloeiro (5%)',r.leil):'')+T('ITBI (2%)',r.itbi)+T('Escritura e registro (1,5%)',r.reg)+(r.deb?T('Débitos assumidos',r.deb):'')
+  +T('Reforma',r.R)+T('Reserva de obra (10%)',r.cont)+T(`IPTU, condomínio e contas (${r.m} meses)`,r.man)+T('Capital total investido',r.inv,'t')
+  +T('Venda estimada',r.V)+T('Corretagem (6%)',-r.cor)+T('Lucro antes do IR',r.bruto)+T('IR ganho de capital (15%)',-r.ir)+T('Lucro líquido',r.liq,'t');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDeal(b.dataset.open)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// homes
+function sac(P,anos,taxa){const n=anos*12,i=Math.pow(1+taxa/100,1/12)-1,a=P/n;return {n,first:a+P*i,last:a+a*i,juros:i*a*n*(n+1)/2}}
+$('#homes').innerHTML=HOMES.map((h,i)=>{const f=sac(h.p*.8,30,11.5);return `<article class="lot home"><div class="ph">${facade(h.seed,h.kind)}<span class="tag">${h.b}</span></div><div class="lb">
+ <h3>${h.t}</h3><div class="spec"><span>${h.a} m²</span><span>${h.d} dorm.</span><span>${h.v} vagas</span></div>
+ <p class="price">${brl(h.p)}</p><p class="inst">Parcela inicial estimada de <b class="num">${brl(f.first)}</b> com 20% de entrada em 30 anos</p>
+ <div class="act"><button data-sim="${i}">Simular crédito</button><button data-sim="${i}">Ver no consórcio</button></div></div></article>`}).join('');
+document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{$('#cv').value=Math.round(HOMES[b.dataset.sim].p*.8/5000)*5000;sims();$('#credito').scrollIntoView()});
+
+// simulators
+function sims(){
+ const P=+$('#cv').value, an=+$('#fp').value, tx=+$('#ft').value, cm=+$('#cp').value, ad=+$('#ca').value;
+ $('#cvo').textContent=brl(P);$('#fpo').textContent=an+' anos';$('#fto').textContent=tx.toLocaleString('pt-BR')+'%';$('#cpo').textContent=cm+' meses';$('#cao').textContent=ad.toLocaleString('pt-BR')+'%';
+ const f=sac(P,an,tx), ct=P*(ad/100+.02), cpar=(P+ct)/cm;
+ $('#fo').innerHTML=`<div><dt>Primeira parcela</dt><dd>${brl(f.first)}</dd></div><div><dt>Última parcela</dt><dd>${brl(f.last)}</dd></div><div><dt>Total de juros</dt><dd>${brl(f.juros)}</dd></div><div><dt>Renda familiar mínima</dt><dd>${brl(f.first/.3)}</dd></div>`;
+ $('#co').innerHTML=`<div><dt>Parcela mensal</dt><dd>${brl(cpar)}</dd></div><div><dt>Taxas + fundo de reserva</dt><dd>${brl(ct)}</dd></div><div><dt>Total pago</dt><dd>${brl(P+ct)}</dd></div><div><dt>Juros</dt><dd>R$ 0</dd></div>`;
+ const S=Math.max(P+f.juros,P+ct), bar=(l,c)=>`<div class="cbar"><span class="mut">${l}</span><span class="t"><i style="width:${P/S*100}%"></i><i style="width:${c/S*100}%"></i></span><span class="num" style="font-weight:700">${brl(P+c)}</span></div>`;
+ $('#cmpT').textContent=`No consórcio você paga ${brl(f.juros-ct)} a menos, mas espera a contemplação. No financiamento, mora já.`;
+ $('#cmpB').innerHTML=bar('Financiamento',f.juros)+bar('Consórcio',ct);
+}
+['#cv','#fp','#ft','#cp','#ca'].forEach(s=>$(s).oninput=sims); sims();
+
+// invest
+const PROF=[[60,30,10],[35,40,25],[15,35,50]], BK=[
+ {n:'Reserva',c:'#CFC6B4',p:'Liquidez e proteção: Tesouro Selic, CDB com liquidez diária, LCI e LCA.'},
+ {n:'Renda',c:'#E8C97A',p:'Renda mensal imobiliária sem inquilino: fundos imobiliários e CRI.'},
+ {n:'Multiplicação',c:'#55C991',p:'Imóveis com desconto: leilões, retomadas e vendas urgentes ELPIDA.'}];
+let prof=1;
+function inv(){
+ const A=+$('#ia').value, p=PROF[prof]; $('#iao').textContent=brl(A);
+ $('#stk').innerHTML=p.map((v,i)=>`<i style="flex-basis:${v}%;background:${BK[i].c}">${v}%</i>`).join('');
+ $('#bk').innerHTML=BK.map((b,i)=>`<div><b><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${b.c};margin-right:8px"></span>${b.n}</b><p class="v">${brl(A*p[i]/100)}</p><p>${b.p}</p></div>`).join('');
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prof=+b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));inv()});
+$('#ia').oninput=inv; inv();
+
+// lead
+$('#lform').onsubmit=e=>{e.preventDefault();
+ const msg=`Olá, sou ${$('#lnome').value}. Objetivo: ${$('#lobj').value}. Faixa: ${$('#lval').value}.${$('#lvip').checked?' Quero entrar na lista VIP de oportunidades.':''}`;
+ const ok=$('#lok');ok.hidden=false;ok.innerHTML=`Tudo pronto. <a href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Abrir conversa no WhatsApp</a> para enviar sua mensagem.`};
+
+renderLots();
+setInterval(renderLots,60000);
+}
+</script>
+</body>
+</html>
